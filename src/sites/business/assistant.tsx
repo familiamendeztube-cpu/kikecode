@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Phone, Quote, MessageCircle, Calendar, Clock, Send, X } from "lucide-react";
+import { Phone, MessageCircle, Calendar, Clock, Send, X } from "lucide-react";
 import type { BusinessTemplate, Lang } from "@/templates/types";
 import { pick } from "@/lib/i18n";
 import { leadOutcomeMessage, previewNotice, useLeadForm } from "@/sites/shared/lead-form";
@@ -18,43 +18,28 @@ const SLIDE_IN = {
 /* The assistant greets in text only: the spoken greeting was removed (owner decision 2026-11-09).
    It is virtual, so it shows its initial, never a person's photo: the team portrait it once
    borrowed gave "Sofía" a man's face, a roof or a beetle. */
-export function AssistantStrip({ template, brand, p, lang }: SiteProps) {
+export function AssistantStrip({ template, brand, lang }: SiteProps) {
   const assistant = template.assistant;
   if (!assistant) return null;
   return (
-    <section id="assistant" className="border-b border-slate-200 bg-gradient-to-br from-slate-50 to-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid md:grid-cols-[auto_1fr_auto] gap-6 items-center">
-        <div className="flex items-center gap-4">
-          <div className="relative shrink-0">
-            <div className="w-20 h-20 rounded-full grid place-items-center text-white font-extrabold text-2xl shadow-lg" style={{ background: `linear-gradient(135deg, ${p.primaryDark}, ${p.primary})` }}>{assistant.name.charAt(0)}</div>
-            <span className="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white" title="online" />
-            {brand.logo && (
-              <img src={brand.logo} alt="" className="absolute -top-1.5 -left-1.5 w-8 h-8 rounded-full object-contain bg-white ring-2 ring-white shadow-md" />
-            )}
-          </div>
+    <section id="assistant" className="asst p2" aria-label={pick(lang, "Virtual assistant", "Asistente virtual")}>
+      <div className="wrap">
+        <div className="asst-who">
+          <span className="avatar" aria-hidden="true">{assistant.name.charAt(0)}</span>
           <div>
-            <div className="text-xs font-bold uppercase tracking-widest mb-0.5" style={{ color: p.primary }}>
-              {pick(lang, "Virtual assistant", "Asistente virtual")}
-            </div>
-            <div className="font-extrabold text-xl tracking-tight">{assistant.name}</div>
-            <div className="text-xs text-slate-500">{pick(lang, assistant.roleEn, assistant.roleEs)} · {brand.name}</div>
+            <small className="mono">{pick(lang, "Virtual assistant", "Asistente virtual")}</small>
+            <b>{assistant.name}</b>
+            <small>{pick(lang, assistant.roleEn, assistant.roleEs)} · {brand.name}</small>
           </div>
         </div>
-
-        <div className="bg-white rounded-2xl border border-slate-200 px-5 py-4 shadow-sm">
-          <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
-            <Quote className="inline w-4 h-4 mr-1 -mt-1" style={{ color: p.primary }} />
-            {buildGreeting(assistant, lang, brand.name)}
-          </p>
-        </div>
-
-        {/* Computers only (md+), where a tel: link does nothing: a chat with the business on WhatsApp. */}
+        <p className="asst-quote">{buildGreeting(assistant, lang, brand.name)}</p>
+        {/* Computers only, where a tel: link does nothing: a chat with the business on WhatsApp. */}
         <a
           href={whatsappLink(brand, pick(lang, `Hi ${brand.name}! I'd like to talk to someone.`, `¡Hola ${brand.name}! Quisiera hablar con una persona.`))}
           target="_blank" rel="noopener noreferrer"
-          className={`hidden md:inline-flex items-center justify-center gap-2 text-white font-bold px-5 py-3 rounded-xl shadow-md hover:opacity-90 ${PRESS}`} style={{ backgroundColor: p.primaryDark }}
+          className="btn solid asst-human"
         >
-          <MessageCircle className="w-4 h-4" />
+          <MessageCircle />
           {pick(lang, "Talk to a human", "Hable con una persona")}
         </a>
       </div>
@@ -63,13 +48,12 @@ export function AssistantStrip({ template, brand, p, lang }: SiteProps) {
 }
 
 export function FloatingAssistant({
-  assistant, brandName, phone, phoneHref, palette, lang, services, siteId,
+  assistant, brandName, phone, phoneHref, lang, services, siteId,
 }: {
   assistant: NonNullable<BusinessTemplate["assistant"]>;
   brandName: string;
   phone: string;
   phoneHref: string;
-  palette: BusinessTemplate["brand"]["palette"];
   lang: Lang;
   services: string[];
   /** Published sites only: the request is sent to PLW as a lead. */
@@ -164,7 +148,7 @@ export function FloatingAssistant({
         className="fixed bottom-5 right-5 z-50 w-16 h-16 rounded-full shadow-2xl ring-4 ring-white/80 overflow-hidden hover:scale-105 active:scale-95 transition-[scale,opacity] duration-200 starting:scale-90 starting:opacity-0 hidden lg:block"
         aria-label={pick(lang, "Open assistant", "Abrir asistente")}
       >
-        <div className="w-full h-full grid place-items-center text-white font-extrabold text-xl" style={{ background: `linear-gradient(135deg, ${palette.primaryDark}, ${palette.primary})` }}>
+        <div className="w-full h-full grid place-items-center text-white font-extrabold text-xl" style={{ background: "var(--slate)" }}>
           {assistant.name.charAt(0)}
         </div>
         <span className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white" />
@@ -175,9 +159,9 @@ export function FloatingAssistant({
   return (
     // Grows out of the launcher's corner.
     <div className="fixed bottom-5 right-5 z-50 w-[min(370px,calc(100vw-2.5rem))] hidden lg:block origin-bottom-right transition-[scale,opacity] duration-200 starting:scale-95 starting:opacity-0">
-      <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[80vh]">
+      <div className="bg-white rounded-sm shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[80vh]">
         {/* header */}
-        <div className="px-4 py-3 flex items-center gap-3 text-white shrink-0" style={{ background: `linear-gradient(135deg, ${palette.primaryDark}, ${palette.primary})` }}>
+        <div className="px-4 py-3 flex items-center gap-3 text-white shrink-0" style={{ background: "var(--slate)" }}>
           <div className="relative">
             <div className="w-11 h-11 rounded-full grid place-items-center bg-white/20 font-extrabold">{assistant.name.charAt(0)}</div>
             <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white" />
@@ -199,7 +183,7 @@ export function FloatingAssistant({
 
         {/* chat transcript */}
         <div ref={scrollRef} aria-live="polite" className="p-4 space-y-3 overflow-y-auto">
-          <div className="bg-slate-50 rounded-2xl rounded-tl-md px-4 py-3 text-sm text-slate-700 leading-relaxed">
+          <div className="bg-slate-50 rounded-sm  px-4 py-3 text-sm text-slate-700 leading-relaxed">
             {buildGreeting(assistant, lang, brandName)}
           </div>
 
@@ -208,10 +192,10 @@ export function FloatingAssistant({
               <div
                 className={
                   m.from === "user"
-                    ? "max-w-[85%] rounded-2xl rounded-br-md px-4 py-2.5 text-sm text-white"
-                    : "max-w-[85%] rounded-2xl rounded-tl-md px-4 py-2.5 text-sm text-slate-700 bg-slate-50"
+                    ? "max-w-[85%] rounded-sm px-4 py-2.5 text-sm"
+                    : "max-w-[85%] rounded-sm  px-4 py-2.5 text-sm text-slate-700 bg-slate-50"
                 }
-                style={m.from === "user" ? { backgroundColor: palette.primary } : undefined}
+                style={m.from === "user" ? { backgroundColor: "var(--accent)", color: "var(--accent-ink)" } : undefined}
               >
                 {m.text}
               </div>
@@ -231,7 +215,7 @@ export function FloatingAssistant({
                       key={s}
                       onClick={() => submitNeed(s)}
                       className={`text-xs font-semibold rounded-full border border-slate-200 px-3 py-1.5 hover:bg-slate-50 ${PRESS}`}
-                      style={{ color: palette.primary }}
+                      style={{ color: "var(--accent-text)" }}
                     >
                       {s}
                     </button>
@@ -244,9 +228,9 @@ export function FloatingAssistant({
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder={L.needPh}
                   aria-label={L.needPh}
-                  className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200"
+                  className="flex-1 rounded-sm border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200"
                 />
-                <button type="submit" aria-label={L.send} className={`shrink-0 w-10 grid place-items-center rounded-xl text-white ${PRESS}`} style={{ backgroundColor: palette.primary }}>
+                <button type="submit" aria-label={L.send} className={`shrink-0 w-10 grid place-items-center rounded-sm ${PRESS}`} style={{ backgroundColor: "var(--accent)", color: "var(--accent-ink)" }}>
                   <Send className="w-4 h-4" />
                 </button>
               </form>
@@ -260,10 +244,10 @@ export function FloatingAssistant({
                   <button
                     key={option}
                     onClick={() => submitWhen(option)}
-                    className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50 ${PRESS}`}
-                    style={{ borderColor: `${palette.primary}40` }}
+                    className={`inline-flex items-center gap-2 rounded-sm border px-3 py-2.5 text-left text-xs font-semibold text-slate-700 hover:bg-slate-50 ${PRESS}`}
+                    style={{ borderColor: "color-mix(in srgb, var(--accent-text) 30%, transparent)" }}
                   >
-                    <Calendar className="w-4 h-4 shrink-0" style={{ color: palette.primary }} /> {option}
+                    <Calendar className="w-4 h-4 shrink-0" style={{ color: "var(--accent-text)" }} /> {option}
                   </button>
                 ))}
               </div>
@@ -273,9 +257,9 @@ export function FloatingAssistant({
                   onChange={(e) => setDraft(e.target.value)}
                   placeholder={B.whenPh}
                   aria-label={B.whenPh}
-                  className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200"
+                  className="flex-1 rounded-sm border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200"
                 />
-                <button type="submit" aria-label={L.send} className={`shrink-0 w-10 grid place-items-center rounded-xl text-white ${PRESS}`} style={{ backgroundColor: palette.primary }}>
+                <button type="submit" aria-label={L.send} className={`shrink-0 w-10 grid place-items-center rounded-sm ${PRESS}`} style={{ backgroundColor: "var(--accent)", color: "var(--accent-ink)" }}>
                   <Send className="w-4 h-4" />
                 </button>
               </form>
@@ -291,9 +275,9 @@ export function FloatingAssistant({
                 placeholder={L.contactPh}
                 aria-label={L.contactPh}
                 disabled={lead.sending}
-                className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200"
+                className="flex-1 rounded-sm border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-200"
               />
-              <button type="submit" disabled={lead.sending} aria-busy={lead.sending} aria-label={L.send} className={`shrink-0 w-10 grid place-items-center rounded-xl text-white disabled:opacity-60 disabled:cursor-wait ${PRESS}`} style={{ backgroundColor: palette.primary }}>
+              <button type="submit" disabled={lead.sending} aria-busy={lead.sending} aria-label={L.send} className={`shrink-0 w-10 grid place-items-center rounded-sm disabled:opacity-60 disabled:cursor-wait ${PRESS}`} style={{ backgroundColor: "var(--accent)", color: "var(--accent-ink)" }}>
                 <Send className="w-4 h-4" />
               </button>
             </form>
@@ -302,19 +286,19 @@ export function FloatingAssistant({
           {step === "done" && (
             <div className="space-y-2">
               {lead.state.status === "sent" ? (
-                <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2.5 text-sm font-bold text-emerald-800">
+                <div className="flex items-center gap-2 rounded-sm bg-emerald-50 border border-emerald-200 px-3 py-2.5 text-sm font-bold text-emerald-800">
                   <Clock className="w-4 h-4" /> {B.doneBadge}
                 </div>
               ) : (
-                <div className="flex items-center gap-2 rounded-xl bg-amber-50 border border-amber-200 px-3 py-2.5 text-sm font-bold text-amber-900">
+                <div className="flex items-center gap-2 rounded-sm bg-amber-50 border border-amber-200 px-3 py-2.5 text-sm font-bold text-amber-900">
                   <Clock className="w-4 h-4" /> {B.previewBadge}
                 </div>
               )}
               <div className="grid grid-cols-2 gap-2">
-                <a href={phoneHref} className={`inline-flex items-center justify-center gap-2 bg-slate-900 text-white text-sm font-bold px-3 py-2.5 rounded-xl shadow-sm hover:opacity-90 ${PRESS}`}>
+                <a href={phoneHref} className={`inline-flex items-center justify-center gap-2 bg-slate-900 text-white text-sm font-bold px-3 py-2.5 rounded-sm shadow-sm hover:opacity-90 ${PRESS}`}>
                   <Phone className="w-4 h-4" /> {L.callNow}
                 </a>
-                <button onClick={reset} className={`inline-flex items-center justify-center gap-2 border border-slate-200 text-slate-700 text-sm font-bold px-3 py-2.5 rounded-xl hover:bg-slate-50 ${PRESS}`}>
+                <button onClick={reset} className={`inline-flex items-center justify-center gap-2 border border-slate-200 text-slate-700 text-sm font-bold px-3 py-2.5 rounded-sm hover:bg-slate-50 ${PRESS}`}>
                   {B.startOver}
                 </button>
               </div>

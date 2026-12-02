@@ -320,11 +320,11 @@ export default function Customizer({
         <SiteRenderer template={tpl} />
       </EditProvider>
 
-      {/* Floating launcher — sits below the marquee + top bar (top-20) so it never overlaps. */}
+      {/* Floating launcher — below the shared site's availability bar and nav (114px together), so it never covers them. */}
       {editing && !open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed top-20 right-4 z-[60] flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white text-sm font-semibold shadow-2xl shadow-fuchsia-500/30 hover:scale-105 active:scale-[0.97] transition"
+          className="fixed top-32 right-4 z-[60] flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white text-sm font-semibold shadow-2xl shadow-fuchsia-500/30 hover:scale-105 active:scale-[0.97] transition"
           data-testid="button-open-customizer"
         >
           <Sparkles className="w-4 h-4" />

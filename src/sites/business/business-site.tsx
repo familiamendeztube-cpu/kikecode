@@ -1,14 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { BusinessTemplate, Lang } from "@/templates/types";
-import { readablePalette, type SiteProps } from "./ui";
-import { AvailabilityBar, SiteHeader, Hero, BrandFilm } from "./hero";
-import { StatsStrip, TrustStrip, Offers, Guarantee, Testimonials, Certifications } from "./proof";
+import { usePreviewBannerHeight } from "@/sites/shared/preview-banner";
+import { readablePalette, SiteRoot, type SiteProps } from "./ui";
+import { siteTheme } from "./theme";
+import { useSiteMotion } from "./motion";
+import { AvailabilityBar, SiteHeader, Hero, Statement } from "./hero";
 import { AssistantStrip, FloatingAssistant } from "./assistant";
 import { VideoGallery, InAction, Transformation, Gallery, ClientTrust, Heritage } from "./media";
 import { InventorySection, FinancingBand, FloatingWhatsApp } from "./inventory";
-import { Services, MeetTheCrew, Why, Process, ServiceAreas, Faq } from "./services";
-import { ProjectSelector, FoodBand, EmergencyBand, Contact, ClosingCta, Footer, MobileActionBar } from "./contact";
+import { Services, Offers, Why, Process, Guarantee, Testimonials, ServiceAreas, Faq } from "./services";
+import { ProjectSelector, FoodBand, EmergencyBand, Contact, Footer, MobileActionBar } from "./contact";
 import { SecretariaSection } from "./secretaria";
+import "./site.css";
+
+/** Archivo (its width axis draws the display face) and IBM Plex Mono for the kickers. */
+const FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap";
 
 /** The shared site for every template without its own `siteVariant`. Each
  *  section takes the same props and renders nothing when the template has no
@@ -26,60 +32,62 @@ export default function BusinessSite({ template, draftToken }: { template: Busin
     document.documentElement.lang = lang;
   }, [lang]);
 
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  useSiteMotion(root);
+  const banner = usePreviewBannerHeight();
   const { brand, assistant } = template;
-  // Every brand color moved just far enough to read where the site draws it (ui.tsx).
+  // The design's tokens from the brand's colors, each moved just far enough to read (theme.ts).
+  const style = useMemo(() => ({ ...siteTheme(brand.palette), ["--pv" as never]: `${banner}px` }), [brand.palette, banner]);
   const site: SiteProps = { template, brand, p: readablePalette(brand.palette), t: template.content[lang], lang };
 
   return (
-    // Anchored sections stop below the sticky header; selected text takes the brand's tint.
-    <div
-      className="min-h-dvh bg-white text-slate-900 antialiased [&_section[id]]:scroll-mt-16 selection:bg-[color-mix(in_oklab,var(--brand)_25%,white)] selection:text-slate-900"
-      style={{ fontFamily: "'Inter', system-ui, sans-serif", ["--brand" as never]: site.p.primary }}
-    >
-      <AvailabilityBar {...site} />
-      <SiteHeader {...site} setLang={setLang} />
-      <Hero {...site} />
-      <BrandFilm {...site} />
-      <StatsStrip {...site} />
-      <TrustStrip {...site} />
-      <AssistantStrip {...site} />
-      <Offers {...site} />
-      <VideoGallery {...site} />
-      {template.inventory && <InventorySection inv={template.inventory} lang={lang} p={site.p} brand={brand} />}
-      <FinancingBand {...site} />
-      <Services {...site} />
-      <InAction {...site} />
-      <Transformation {...site} />
-      <Gallery {...site} />
-      <ClientTrust {...site} />
-      <Heritage {...site} />
-      <Guarantee {...site} />
-      <MeetTheCrew {...site} />
-      <Why {...site} />
-      <Process {...site} />
-      <SecretariaSection {...site} draftToken={draftToken} />
-      <ServiceAreas {...site} />
-      <Testimonials {...site} />
-      <Certifications {...site} />
-      <Faq {...site} />
-      <ProjectSelector {...site} />
-      <FoodBand {...site} />
-      <EmergencyBand {...site} />
-      <Contact {...site} />
-      <ClosingCta {...site} />
-      <Footer {...site} />
-      <FloatingWhatsApp {...site} />
-      <MobileActionBar {...site} />
-      {assistant && <FloatingAssistant
-        assistant={assistant}
-        brandName={brand.name}
-        phone={brand.phone}
-        phoneHref={brand.phoneHref}
-        palette={site.p}
-        lang={lang}
-        services={site.t.services.items.map((s) => s.title)}
-        siteId={template.plwSiteId}
-      />}
+    <div ref={setRoot} className={`bz${template.availability ? " has-bar" : ""}`} style={style}>
+      <link rel="stylesheet" href={FONTS} precedence="default" />
+      <SiteRoot.Provider value={root}>
+        <AvailabilityBar {...site} />
+        <SiteHeader {...site} setLang={setLang} />
+        <main>
+          {/* The hero holds still while the statement slides up over it. */}
+          <div className="hero-wrap">
+            <Hero {...site} />
+            <Statement {...site} />
+          </div>
+          <AssistantStrip {...site} />
+          {template.inventory && <InventorySection inv={template.inventory} lang={lang} p={site.p} brand={brand} />}
+          <FinancingBand {...site} />
+          <Services {...site} />
+          <Offers {...site} />
+          <VideoGallery {...site} />
+          <Transformation {...site} />
+          <Gallery {...site} />
+          <InAction {...site} />
+          <Process {...site} />
+          <Why {...site} />
+          <Guarantee {...site} />
+          <ClientTrust {...site} />
+          <Heritage {...site} />
+          <SecretariaSection {...site} draftToken={draftToken} />
+          <Testimonials {...site} />
+          <ServiceAreas {...site} />
+          <ProjectSelector {...site} />
+          <Faq {...site} />
+          <FoodBand {...site} />
+          <EmergencyBand {...site} />
+          <Contact {...site} />
+        </main>
+        <Footer {...site} />
+        <FloatingWhatsApp {...site} />
+        <MobileActionBar {...site} />
+        {assistant && <FloatingAssistant
+          assistant={assistant}
+          brandName={brand.name}
+          phone={brand.phone}
+          phoneHref={brand.phoneHref}
+          lang={lang}
+          services={site.t.services.items.map((s) => s.title)}
+          siteId={template.plwSiteId}
+        />}
+      </SiteRoot.Provider>
     </div>
   );
 }

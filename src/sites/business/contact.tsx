@@ -3,53 +3,29 @@ import { Phone, Mail, MapPin, Clock, Check, ArrowRight, MessageCircle, CheckCirc
 import { leadOutcomeMessage, previewNotice, useLeadForm } from "@/sites/shared/lead-form";
 import { whatsappLink, WhatsAppButton } from "@/sites/shared/whatsapp";
 import { pick } from "@/lib/i18n";
-import { SectionHeader, FormField, Eyebrow, PRESS, scrimFor, dimmed, onColor, type SiteProps } from "./ui";
+import { SecHead, Text, type SiteProps } from "./ui";
 import { categoryExtraField } from "./data";
+import { Tiles } from "./effects";
 
-/* PROJECT SELECTOR — interactive */
-export function ProjectSelector({ template, p, lang }: SiteProps) {
-  const [selProject, setSelProject] = useState<number | null>(null);
-  if (!template.projectSelector?.options.length) return null;
+/* PROJECT SELECTOR — the visitor picks what they need; the template recommends. */
+export function ProjectSelector({ template, lang }: SiteProps) {
+  const [sel, setSel] = useState<number | null>(null);
+  const ps = template.projectSelector;
+  if (!ps?.options.length) return null;
   return (
-    <section id="selector" className="py-20 sm:py-24 bg-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        <SectionHeader
-          eyebrow={pick(lang, "Find your fit", "Encuentre su opción")}
-          title={template.projectSelector.title[lang]}
-          blurb={template.projectSelector.blurb[lang]}
-          accent={p.primary}
-        />
-        <div className="mt-12 flex flex-wrap justify-center gap-3">
-          {template.projectSelector.options.map((o, i) => {
-            const active = selProject === i;
-            return (
-              <button
-                key={o.en}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setSelProject(i)}
-                className="text-sm font-semibold px-4 py-2.5 rounded-full border transition-colors"
-                style={active
-                  ? { backgroundColor: p.primary, borderColor: p.primary, color: "#fff" }
-                  : { backgroundColor: "#fff", borderColor: "#e2e8f0", color: "#334155" }}
-              >
-                {o[lang]}
-              </button>
-            );
-          })}
+    <section id="selector" className="pad p2">
+      <div className="wrap">
+        <SecHead kicker={pick(lang, "Find your fit", "Encuentre su opción")} title={ps.title[lang]} lede={ps.blurb[lang]} />
+        <div className="tabs" role="group" aria-label={ps.title[lang]} data-reveal="">
+          {ps.options.map((o, i) => (
+            <button key={o.en} type="button" aria-pressed={sel === i} onClick={() => setSel(i)}>{o[lang]}</button>
+          ))}
         </div>
-        {selProject !== null && (
-          <div className="mt-8 rounded-2xl border p-6 sm:p-8 text-center" style={{ borderColor: `${p.primary}40`, backgroundColor: `${p.primary}0D` }}>
-            <div className="inline-flex items-center gap-2 font-bold mb-2" style={{ color: p.primary }}>
-              <CheckCircle2 className="w-5 h-5" />
-              {template.projectSelector.options[selProject]![lang]}
-            </div>
-            <p className="text-slate-700 max-w-2xl mx-auto leading-relaxed">
-              {template.projectSelector.recommendation[lang]}
-            </p>
-            <a href="#contact" className={`inline-flex items-center justify-center gap-2 mt-5 text-white font-bold px-6 py-3 rounded-lg shadow-md hover:opacity-90 ${PRESS}`} style={{ backgroundColor: p.primary }}>
-              {pick(lang, "Request a Quote", "Solicite una Cotización")} <ArrowRight className="w-4 h-4" />
-            </a>
+        {sel !== null && (
+          <div className="note pick-note" aria-live="polite">
+            <b><CheckCircle2 aria-hidden="true" /> {ps.options[sel]![lang]}</b>
+            <p>{ps.recommendation[lang]}</p>
+            <a href="#contact" className="btn">{pick(lang, "Request a quote", "Solicite una cotización")} <ArrowRight /></a>
           </div>
         )}
       </div>
@@ -57,153 +33,168 @@ export function ProjectSelector({ template, p, lang }: SiteProps) {
   );
 }
 
-/* INDUSTRY WOW BAND — food: order by WhatsApp */
+/* INDUSTRY BAND — food: order by WhatsApp. */
 export function FoodBand({ template, brand, lang }: SiteProps) {
   if (template.category !== "food") return null;
   return (
-    <section className="py-14 bg-slate-900 text-white">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+    <section className="band dk">
+      <div className="wrap">
         <div>
-          <h3 className="text-2xl font-extrabold tracking-tight">
-            {pick(lang, "Hungry? Order in seconds", "¿Con hambre? Pida en segundos")}
-          </h3>
-          <p className="mt-1 text-white/70">
-            {pick(lang, "Message us on WhatsApp to order for pickup or delivery.", "Escríbanos por WhatsApp para pedir, recoger o recibir a domicilio.")}
-          </p>
+          <h2 className="disp">{pick(lang, "Hungry? Order in seconds", "¿Con hambre? Pida en segundos")}</h2>
+          <p>{pick(lang, "Message us on WhatsApp to order for pickup or delivery.", "Escríbanos por WhatsApp para pedir, recoger o recibir a domicilio.")}</p>
         </div>
-        <WhatsAppButton
-          href={whatsappLink(brand, pick(lang, `Hi ${brand.name}! I'd like to place an order.`, `¡Hola ${brand.name}! Quisiera hacer un pedido.`))}
-          className={`shrink-0 inline-flex items-center justify-center gap-2 font-bold px-7 py-4 rounded-lg text-white shadow-xl hover:-translate-y-0.5 ${PRESS}`}
-        >
-          <MessageCircle className="w-5 h-5" /> {pick(lang, "Order on WhatsApp", "Ordenar por WhatsApp")}
+        <WhatsAppButton href={whatsappLink(brand, pick(lang, `Hi ${brand.name}! I'd like to place an order.`, `¡Hola ${brand.name}! Quisiera hacer un pedido.`))} className="btn wa">
+          <MessageCircle /> {pick(lang, "Order on WhatsApp", "Ordenar por WhatsApp")}
         </WhatsAppButton>
       </div>
     </section>
   );
 }
 
-/* INDUSTRY WOW BAND — emergency trades: reach the business now (no promise of response times) */
-export function EmergencyBand({ template, brand, p, lang }: SiteProps) {
+/* INDUSTRY BAND — emergency trades: reach the business now (no promise of response times). */
+export function EmergencyBand({ template, brand, lang }: SiteProps) {
   if (template.category !== "emergency") return null;
   return (
-    <section className="py-14 text-white" style={{ background: `linear-gradient(135deg, ${p.primaryDark}, ${p.primary})` }}>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-        <div className="flex items-center gap-4">
-          <span className="grid place-items-center w-14 h-14 rounded-2xl bg-white/15 shrink-0"><Clock className="w-7 h-7" /></span>
-          <div>
-            <h3 className="text-2xl font-extrabold tracking-tight">
-              {pick(lang, "Need help urgently?", "¿Necesita ayuda urgente?")}
-            </h3>
-            <p className="mt-1 text-white/80">
-              {pick(lang, "Call or message us now and tell us what happened.", "Llámenos o escríbanos ahora y cuéntenos qué pasó.")}
-            </p>
-          </div>
+    <section className="band hot">
+      <div className="wrap">
+        <div>
+          <h2 className="disp">{pick(lang, "Need help urgently?", "¿Necesita ayuda urgente?")}</h2>
+          <p>{pick(lang, "Call or message us now and tell us what happened.", "Llámenos o escríbanos ahora y cuéntenos qué pasó.")}</p>
         </div>
-        <a href={brand.phoneHref} className={`shrink-0 inline-flex items-center justify-center gap-2 bg-white font-bold px-7 py-4 rounded-lg shadow-xl hover:-translate-y-0.5 ${PRESS}`} style={{ color: p.primaryDark }}>
-          <Phone className="w-5 h-5" /> {brand.phone}
-        </a>
+        <a href={brand.phoneHref} className="btn"><Phone /> {brand.phone}</a>
       </div>
     </section>
   );
 }
 
-export function Contact({ template, brand, p, t, lang }: SiteProps) {
+type Step = 0 | 1 | 2;
+
+/* CONTACT — the request in three short steps on a light card: what, the details, who.
+   Every value is kept in state, so stepping back loses nothing. */
+export function Contact({ template, brand, t, lang }: SiteProps) {
   const extraField = categoryExtraField(template.category ?? "trades");
-  // 16px text: a smaller input makes iOS zoom the page on focus.
-  const input = "w-full h-11 rounded-lg border border-slate-300 px-3 text-base outline-none focus:ring-2";
-  const ring = { ["--tw-ring-color" as never]: p.primary };
-  const availability = template.availability;
   const lead = useLeadForm(template.plwSiteId, lang);
   const outcome = leadOutcomeMessage(lead.state, lang, brand.phone);
-  const icon = "w-5 h-5 shrink-0 mt-px";
-  const row = "flex items-start gap-3 py-1.5";
-  // A light brand color (amber, gold, cyan) under white text gets just enough dimming to read at 4.5:1.
-  const scrim = Math.max(scrimFor(p.contactFrom), scrimFor(p.contactTo));
-  const ink = onColor(p.accent, [dimmed(p.contactFrom, scrim), dimmed(p.contactTo, scrim)]);
-  const overlay = scrim ? `linear-gradient(rgb(0 0 0 / ${scrim.toFixed(2)}), rgb(0 0 0 / ${scrim.toFixed(2)})), ` : "";
+  const [step, setStep] = useState<Step>(0);
+  const [v, setV] = useState({ service: "", extra: "", message: "", name: "", phone: "" });
+  const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((cur) => ({ ...cur, [k]: e.target.value }));
+  const steps = [pick(lang, "Service", "Servicio"), pick(lang, "Details", "Detalles"), pick(lang, "Contact", "Contacto")];
+  const icon = { "aria-hidden": true } as const;
+  const sent = lead.state.status === "sent";
   return (
-    // Two brand hues blended in sRGB go gray in the middle; oklab keeps the blend clean.
-    // The flat color is the fallback where `in oklab` is not supported.
-    <section id="contact" className="py-20 sm:py-24 text-white" style={{ backgroundColor: p.contactFrom, backgroundImage: `${overlay}linear-gradient(135deg in oklab, ${p.contactFrom}, ${p.contactTo})` }}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-start">
-        <div>
-          <Eyebrow color={ink}>{t.nav.contact}</Eyebrow>
-          <h2 className="text-balance font-extrabold text-4xl sm:text-5xl leading-tight tracking-tight mb-4">{t.contact.title}</h2>
-          <p className="text-white/90 mb-8 text-lg">{t.contact.blurb}</p>
-          {/* Phone and email rows are the links themselves, so the tap target is the whole 32px row. */}
-          <div className="text-sm">
-            <a href={brand.phoneHref} className={`${row} w-fit hover:underline`}><Phone className={icon} style={{ color: ink }} /> {brand.phone}</a>
-            {brand.phoneAlt && (
-              <a href={brand.phoneAltHref ?? `tel:${brand.phoneAlt.replace(/[^\d+]/g, "")}`} className={`${row} w-fit hover:underline`}><Phone className={icon} style={{ color: ink }} /> {brand.phoneAlt}</a>
-            )}
-            <a href={`mailto:${brand.email}`} className={`${row} w-fit max-w-full wrap-anywhere hover:underline`}><Mail className={icon} style={{ color: ink }} /> {brand.email}</a>
-            <div className={row}><MapPin className={icon} style={{ color: ink }} /> {brand.address}</div>
-            <div className={row}><Clock className={icon} style={{ color: ink }} /> {availability ? availability[lang] : t.footer.hours}</div>
-          </div>
+    <section id="contact" className="pad dk notch">
+      <div className="wrap book-grid">
+        <div className="book-copy" data-reveal="">
+          <div className="kicker mono"><Text path={["content", lang, "nav", "contact"]} value={t.nav.contact} /></div>
+          <h2 className="disp"><Text path={["content", lang, "contact", "title"]} value={t.contact.title} /></h2>
+          <Text as="p" path={["content", lang, "contact", "blurb"]} value={t.contact.blurb} className="lede" multiline />
+          <ul className="checks">
+            <li><Phone {...icon} /><a href={brand.phoneHref}>{brand.phone}</a></li>
+            {brand.phoneAlt && <li><Phone {...icon} /><a href={brand.phoneAltHref ?? `tel:${brand.phoneAlt.replace(/[^\d+]/g, "")}`}>{brand.phoneAlt}</a></li>}
+            <li><Mail {...icon} /><Email email={brand.email} /></li>
+            <li><MapPin {...icon} />{brand.address}</li>
+            <li><Clock {...icon} />{template.availability ? template.availability[lang] : t.footer.hours}</li>
+          </ul>
         </div>
 
         <form
-          className="bg-white rounded-2xl p-6 sm:p-8 text-slate-900 shadow-2xl space-y-4"
+          className="form lt"
+          data-reveal="2"
+          noValidate={step < 2}
           onSubmit={async (e) => {
             e.preventDefault();
-            const form = new FormData(e.currentTarget);
-            const field = (key: string) => String(form.get(key) ?? "").trim();
-            const extra = field("extra");
+            // Enter in an earlier step moves on; only the last step sends.
+            if (step < 2) return setStep((step + 1) as Step);
             await lead.submit({
               form: "contact",
-              name: field("name"),
-              phone: field("phone"),
-              service: field("service"),
-              message: [extra && extraField ? `${extraField[lang]}: ${extra}` : "", field("message")].filter(Boolean).join("\n"),
+              name: v.name.trim(),
+              phone: v.phone.trim(),
+              service: v.service,
+              message: [v.extra.trim() && extraField ? `${extraField[lang]}: ${v.extra.trim()}` : "", v.message.trim()].filter(Boolean).join("\n"),
             });
           }}
         >
-          {lead.state.status === "sent" ? (
-            <div className="text-center py-8">
-              <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 grid place-items-center mx-auto mb-4">
-                <Check className="w-7 h-7" />
-              </div>
-              <p className="font-semibold">{t.contact.success}</p>
+          {sent ? (
+            <div role="status">
+              <div className="done-mark"><Check aria-hidden="true" /></div>
+              <h3 className="disp h3">{t.contact.success}</h3>
             </div>
           ) : (
             <>
-              <FormField label={t.contact.name}>
-                <input name="name" required className={input} style={ring} />
-              </FormField>
-              <FormField label={t.contact.phone}>
-                <input name="phone" required type="tel" className={input} style={ring} />
-              </FormField>
-              <FormField label={t.contact.service}>
-                <select name="service" className="w-full h-11 rounded-lg border border-slate-300 px-3 text-base bg-white outline-none focus:ring-2" style={ring}>
-                  <option value="">{t.contact.pick}</option>
-                  {t.contact.services.map((s) => <option key={s}>{s}</option>)}
-                </select>
-              </FormField>
-              {extraField && (
-                <FormField label={extraField[lang]}>
-                  <input name="extra" type={extraField.type} className={input} style={ring} />
-                </FormField>
+              <ol className="prog mono" style={{ ["--n" as never]: 3 }}>
+                {steps.map((s, i) => <li key={s} data-done={i < step ? "" : undefined} aria-current={i === step ? "step" : undefined}>{s}</li>)}
+              </ol>
+              {step === 0 && (
+                <fieldset className="step" key="s0">
+                  <legend className="disp">{t.contact.service}</legend>
+                  <div className="opts">
+                    {t.contact.services.map((s, i) => (
+                      <div className="opt" key={s}>
+                        <input type="radio" name="service" id={`svc-${i}`} value={s} checked={v.service === s} onChange={set("service")} />
+                        <label htmlFor={`svc-${i}`}>{s}</label>
+                      </div>
+                    ))}
+                  </div>
+                </fieldset>
               )}
-              <FormField label={t.contact.message}>
-                <textarea name="message" rows={4} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-base outline-none focus:ring-2" style={ring} />
-              </FormField>
-              {lead.isPreview && (
-                <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">{previewNotice(lang)}</p>
+              {step === 1 && (
+                <fieldset className="step" key="s1">
+                  <legend className="disp">{pick(lang, "Tell us a little more", "Cuéntenos un poco más")}</legend>
+                  <div className="fields">
+                    {extraField && (
+                      <div className="field full">
+                        <label htmlFor="c-extra">{extraField[lang]}</label>
+                        <input id="c-extra" name="extra" type={extraField.type} value={v.extra} onChange={set("extra")} />
+                      </div>
+                    )}
+                    <div className="field full">
+                      <label htmlFor="c-msg">{t.contact.message}</label>
+                      <textarea id="c-msg" name="message" value={v.message} onChange={set("message")} />
+                    </div>
+                  </div>
+                </fieldset>
               )}
-              {outcome && (
-                <p role={lead.state.status === "failed" ? "alert" : "status"} className={`text-sm ${lead.state.status === "failed" ? "text-red-600" : "text-amber-800"}`}>
-                  {outcome}
-                </p>
+              {step === 2 && (
+                <fieldset className="step" key="s2">
+                  <legend className="disp">{pick(lang, "How do we reach you?", "¿Cómo le contactamos?")}</legend>
+                  <div className="fields">
+                    <div className="field">
+                      <label htmlFor="c-name">{t.contact.name}</label>
+                      <input id="c-name" name="name" required autoComplete="name" value={v.name} onChange={set("name")} />
+                    </div>
+                    <div className="field">
+                      <label htmlFor="c-phone">{t.contact.phone}</label>
+                      <input id="c-phone" name="phone" type="tel" required autoComplete="tel" value={v.phone} onChange={set("phone")} />
+                    </div>
+                  </div>
+                  {(v.service || v.extra) && (
+                    <dl className="summary">
+                      {v.service && <div><dt>{steps[0]}</dt><dd>{v.service}</dd></div>}
+                      {v.extra && extraField && <div><dt>{extraField[lang]}</dt><dd>{v.extra}</dd></div>}
+                    </dl>
+                  )}
+                </fieldset>
               )}
-              <button type="submit" disabled={lead.sending} aria-busy={lead.sending} className={`w-full h-12 rounded-lg text-white font-bold shadow-md hover:opacity-90 disabled:opacity-60 disabled:cursor-wait ${PRESS}`} style={{ backgroundColor: p.primary }}>
-                {lead.sending ? (lang === "en" ? "Sending…" : "Enviando…") : t.contact.submit}
-              </button>
+              <div className="form-nav">
+                {step > 0 ? <button type="button" className="back" onClick={() => setStep((step - 1) as Step)}>{pick(lang, "Back", "Atrás")}</button> : <span />}
+                <button type="submit" className="btn" disabled={lead.sending} aria-busy={lead.sending}>
+                  {step < 2 ? <>{pick(lang, "Next", "Siguiente")} <ArrowRight /></> : lead.sending ? pick(lang, "Sending…", "Enviando…") : <>{t.contact.submit} <Send /></>}
+                </button>
+              </div>
+              {outcome && <p role={lead.state.status === "failed" ? "alert" : "status"} className={`form-msg ${lead.state.status === "failed" ? "bad" : "warn"}`}>{outcome}</p>}
             </>
           )}
+          {lead.isPreview && <p className="notice">{previewNotice(lang)}</p>}
         </form>
       </div>
     </section>
   );
+}
+
+/** An email address that wraps after its @ in a narrow column, not inside the name. */
+function Email({ email }: { email: string }) {
+  const at = email.indexOf("@") + 1;
+  return <a href={`mailto:${email}`}>{email.slice(0, at)}<wbr />{email.slice(at)}</a>;
 }
 
 /* The WhatsApp greeting the closing band and the phone bar start with. Neutral,
@@ -212,37 +203,23 @@ function hello(brand: SiteProps["brand"], lang: SiteProps["lang"]): string {
   return pick(lang, `Hi ${brand.name}! I have a question.`, `¡Hola ${brand.name}! Tengo una consulta.`);
 }
 
-/* CLOSING CTA — the last ask, after the form: call or message. */
-export function ClosingCta({ brand, p, lang }: SiteProps) {
+/* CLOSING CTA — the last ask, at the top of the footer: call or message. */
+export function ClosingCta({ brand, lang }: SiteProps) {
   return (
-    <section className="py-16 sm:py-20 text-white" style={{ background: `linear-gradient(135deg, ${p.primaryDark}, ${p.primary})` }}>
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <h2 className="text-balance font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-4 drop-shadow-[0_2px_16px_rgba(0,0,0,0.3)]">
-          {pick(lang, "Questions? Talk to us", "¿Tiene preguntas? Hablemos")}
-        </h2>
-        <p className="text-white/90 text-lg max-w-2xl mx-auto mb-8">
-          {pick(lang, `Call or message ${brand.name.replace(/\.$/, "")} today.`, `Llame o escriba hoy a ${brand.name.replace(/\.$/, "")}.`)}
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <a href={brand.phoneHref} className={`inline-flex items-center justify-center gap-2 bg-white font-bold px-7 py-4 rounded-lg shadow-2xl hover:-translate-y-0.5 ${PRESS}`} style={{ color: p.primaryDark }}>
-            {/* The number shows: on a computer a tel: link does nothing, so the visitor reads it. */}
-            <Phone className="w-4 h-4" /> {pick(lang, "Call", "Llamar al")} {brand.phone}
-          </a>
-          <WhatsAppButton
-            href={whatsappLink(brand, hello(brand, lang))}
-            className={`inline-flex items-center justify-center gap-2 font-bold px-7 py-4 rounded-lg shadow-2xl text-white hover:-translate-y-0.5 ${PRESS}`}
-          >
-            <MessageCircle className="w-4 h-4" /> WhatsApp
-          </WhatsAppButton>
-        </div>
+    <div className="foot-cta">
+      <h2 className="disp" data-reveal="">{pick(lang, "Questions? ", "¿Tiene preguntas? ")}<a href="#contact">{pick(lang, "Talk to us.", "Hablemos.")}</a></h2>
+      <div className="act" data-reveal="2">
+        {/* The number shows: on a computer a tel: link does nothing, so the visitor reads it. */}
+        <a href={brand.phoneHref} className="btn"><Phone /> {pick(lang, "Call", "Llamar al")} {brand.phone}</a>
+        <WhatsAppButton href={whatsappLink(brand, hello(brand, lang))} className="btn wa"><MessageCircle /> WhatsApp</WhatsAppButton>
       </div>
-    </section>
+    </div>
   );
 }
 
-/* FOOTER */
-export function Footer({ template, brand, p, t, lang }: SiteProps) {
-  const availability = template.availability;
+/* FOOTER — the closing ask, the columns, and a field of tiles that lift under the pointer. */
+export function Footer(props: SiteProps) {
+  const { template, brand, t, lang } = props;
   const HeroIcon = brand.heroIcon;
   const socials = [
     { href: brand.socials?.tiktok, label: "TikTok", Icon: Music2 },
@@ -250,79 +227,60 @@ export function Footer({ template, brand, p, t, lang }: SiteProps) {
     { href: brand.socials?.instagram, label: "Instagram", Icon: Instagram },
   ].filter((s) => s.href);
   return (
-    // Under lg the fixed action bar sits over the last 5rem of the page.
-    <footer className="bg-slate-950 text-slate-300 pt-12 pb-28 lg:pb-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div>
-          <div className="flex items-center gap-2 mb-3">
-            {brand.logo ? (
-              <img src={brand.logo} alt={brand.name} className="w-11 h-11 rounded-full object-contain bg-white" />
-            ) : (
-              <div className="w-9 h-9 rounded-lg grid place-items-center text-white" style={{ backgroundColor: p.primary }}><HeroIcon className="w-5 h-5" /></div>
-            )}
-            <span className="font-bold text-white">{brand.name}</span>
-          </div>
-          <p className="text-sm text-slate-400">{t.footer.tagline}</p>
-        </div>
-        <div>
-          <div className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">{t.nav.services}</div>
-          <ul className="space-y-2 text-sm">
-            {t.services.items.map((s) => <li key={s.title}>{s.title}</li>)}
-          </ul>
-        </div>
-        <div>
-          <div className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">{t.nav.contact}</div>
-          <ul className="space-y-2 text-sm">
-            <li><a href={brand.phoneHref} className="hover:text-white">{brand.phone}</a></li>
-            {brand.phoneAlt && (
-              <li><a href={brand.phoneAltHref ?? `tel:${brand.phoneAlt.replace(/[^\d+]/g, "")}`} className="hover:text-white">{brand.phoneAlt}</a></li>
-            )}
-            <li className="wrap-anywhere"><a href={`mailto:${brand.email}`} className="hover:text-white">{brand.email}</a></li>
-            <li>{brand.address}</li>
-          </ul>
-          {socials.length > 0 && (
-            <div className="flex items-center gap-3 mt-4">
-              {socials.map(({ href, label, Icon }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
-                  className="w-9 h-9 grid place-items-center rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white transition-colors">
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
+    <footer className="foot dk">
+      <div className="wrap">
+        <ClosingCta {...props} />
+        <div className="foot-cols">
+          <div>
+            <div className="brand">
+              {brand.logo ? <img src={brand.logo} alt="" /> : <span className="mark-icon"><HeroIcon aria-hidden="true" /></span>}
+              {brand.name}
             </div>
-          )}
-        </div>
-        <div>
-          <div className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-3">{t.footer.hoursLabel}</div>
-          <p className="text-sm">{availability ? availability[lang] : t.footer.hours}</p>
+            <p className="muted">{t.footer.tagline}</p>
+            {socials.length > 0 && (
+              <ul className="socials">
+                {socials.map(({ href, label, Icon }) => (
+                  <li key={label}><a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="square-btn"><Icon /></a></li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <div>
+            <h3 className="mono">{t.nav.services}</h3>
+            <ul>{t.services.items.map((s) => <li key={s.title}><a href="#services">{s.title}</a></li>)}</ul>
+          </div>
+          <div>
+            <h3 className="mono">{t.nav.contact}</h3>
+            <ul>
+              <li><a href={brand.phoneHref}>{brand.phone}</a></li>
+              {brand.phoneAlt && <li><a href={brand.phoneAltHref ?? `tel:${brand.phoneAlt.replace(/[^\d+]/g, "")}`}>{brand.phoneAlt}</a></li>}
+              <li><Email email={brand.email} /></li>
+              <li>{brand.address}</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="mono">{t.footer.hoursLabel}</h3>
+            <p>{template.availability ? template.availability[lang] : t.footer.hours}</p>
+          </div>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-slate-800 text-xs text-slate-500 flex flex-col sm:flex-row gap-2 justify-between">
-        <div>© {new Date().getFullYear()} {brand.name.replace(/\.$/, "")}. {t.footer.rights}</div>
-        <div>{brand.city}</div>
+      <Tiles />
+      <div className="wrap legal">
+        <span>© {new Date().getFullYear()} {brand.name.replace(/\.$/, "")}. {t.footer.rights}</span>
+        <span>{brand.city}</span>
       </div>
     </footer>
   );
 }
 
-/* MOBILE STICKY ACTION BAR — Call / WhatsApp / Quote */
-export function MobileActionBar({ brand, p, t, lang }: SiteProps) {
-  const button = `text-sm font-bold py-3.5 rounded-xl shadow-2xl flex items-center justify-center gap-1.5 ${PRESS}`;
+/* PHONE BAR — narrow screens, once the hero is behind: call, WhatsApp, the form. */
+export function MobileActionBar({ brand, t, lang }: SiteProps) {
   return (
-    <div className="lg:hidden fixed bottom-3 left-3 right-3 grid grid-cols-3 gap-2 z-40 pb-[env(safe-area-inset-bottom)]">
-      <a href={brand.phoneHref} className={`text-white ${button}`} style={{ backgroundColor: p.primary, boxShadow: `0 18px 36px -12px ${p.primary}80` }}>
-        <Phone className="w-4 h-4" /> {pick(lang, "Call", "Llamar")}
-      </a>
-      <WhatsAppButton
-        href={whatsappLink(brand, hello(brand, lang))}
-        className={`text-white ${button}`}
-        style={{ boxShadow: "0 18px 36px -12px rgba(37,211,102,0.5)" }}
-      >
-        <MessageCircle className="w-4 h-4" /> WhatsApp
-      </WhatsAppButton>
+    <div className="callbar">
+      <a href={brand.phoneHref} className="btn"><Phone /> {pick(lang, "Call", "Llamar")}</a>
+      <WhatsAppButton href={whatsappLink(brand, hello(brand, lang))} className="btn wa"><MessageCircle /> WhatsApp</WhatsAppButton>
       {/* "Quote" fits a roofer, not a barbershop or a bakery: the form's own name fits all. */}
-      <a href="#contact" className={`text-slate-900 bg-white ring-1 ring-slate-200 ${button}`}>
-        <Send className="w-4 h-4" /> {t.nav.contact}
-      </a>
+      <a href="#contact" className="btn solid"><Send /> {t.nav.contact}</a>
     </div>
   );
 }

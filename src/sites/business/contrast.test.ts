@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TEMPLATES } from "@/templates";
-import { contrast, dimmed, readablePalette, scrimFor, whiteContrast } from "./ui";
+import { contrast, readablePalette, whiteContrast } from "./ui";
 
 describe("the palette the shared site draws with", () => {
   it("gives every template white button text and accent text on the hero at 4.5:1 or better", () => {
@@ -18,17 +18,5 @@ describe("the palette the shared site draws with", () => {
   it("leaves a color that already reads untouched", () => {
     const nica = TEMPLATES.find((t) => t.slug === "nicaraguan-restaurant")!.brand.palette;
     expect(readablePalette(nica)).toEqual(nica);
-  });
-});
-
-describe("white text on the contact section", () => {
-  it("needs no overlay on a dark color", () => {
-    expect(scrimFor("#0A1A29")).toBe(0);
-  });
-
-  it("reads at 4.5:1 or better on every template's contact colors once dimmed", () => {
-    const colors = TEMPLATES.flatMap((t) => [t.brand.palette.contactFrom, t.brand.palette.contactTo]);
-    const failing = colors.filter((c) => whiteContrast(dimmed(c, scrimFor(c))) < 4.5);
-    expect(failing).toEqual([]);
   });
 });
