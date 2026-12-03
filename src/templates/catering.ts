@@ -9,14 +9,14 @@ const catering: BusinessTemplate = {
   industry: "Catering & Food Truck",
   industryEs: "Banquetes y Food Truck",
   websiteType: "Food & Events Website",
-  defaultServicesField: "Taco bar & bocas catering, Private parties, Corporate events, Weddings & quinceañeras, Food truck rentals",
+  defaultServicesField: "Taco bar & taquiza catering, Private parties, Corporate events, Weddings & quinceañeras, Food truck rentals",
   brand: {
     name: "Sabor Sobre Ruedas",
-    city: "Heredia",
-    phone: "+506 0000-0000",
-    phoneHref: "tel:+50600000000",
+    city: "Santa Ana, CA",
+    phone: "(714) 555-0124",
+    phoneHref: "tel:+17145550124",
     email: "hola@saborsobreruedas.com",
-    address: "Del Correos de Costa Rica, 100 m norte y 50 m este, Heredia centro, Heredia",
+    address: "312 E 4th St, Santa Ana, CA 92701",
     heroIcon: Star,
     palette: {
       primary: "#E11D48", primaryDark: "#9f1239", accent: "#F59E0B",
@@ -32,10 +32,10 @@ const catering: BusinessTemplate = {
     en: {
       nav: { services: "Services", why: "Why Us", process: "Process", testimonials: "Reviews", faq: "FAQ", contact: "Contact", call: "Call" },
       hero: {
-        eyebrow: "Catering events across Heredia since 2012",
-        title1: "Tacos, Bocas & Full Catering for",
+        eyebrow: "Catering events across Orange County since 2012",
+        title1: "Tacos, Birria & Full Catering for",
         title2: "Parties, Weddings & Corporate Events",
-        subtitle: "Live taco bars, bocas, arroz con pollo, full-service catering, and our food truck for any event. Bilingual team. Free tastings. Health permit up to date.",
+        subtitle: "Live taco bars, carne asada, birria, pozole, full-service catering, and our food truck for any event. Bilingual team. Free tastings. Health permit up to date.",
         cta1: "Get a Free Quote", cta2: "Call Now",
         badges: ["Live Taco Bar", "Bilingual EN/ES", "Free Tastings", "Health Permit Up to Date"],
         ratingTitle: "4.9 / 5", ratingSubtitle: "400+ events served",
@@ -44,8 +44,8 @@ const catering: BusinessTemplate = {
       services: {
         title: "How We Serve You", blurb: "From a party at home to a 300-guest gala.",
         items: [
-          { title: "Full-Service Catering", blurb: "Buffets, plated dinners, bocas, and arroz con pollo. We set up, serve, and clean up." },
-          { title: "Food Truck Rentals", blurb: "Book our truck for your event. Fresh-made tacos, sides, and natural fruit drinks on site." },
+          { title: "Full-Service Catering", blurb: "Buffets, plated dinners, taquizas, and homemade tamales. We set up, serve, and clean up." },
+          { title: "Food Truck Rentals", blurb: "Book our truck for your event. Fresh-made tacos, sides, and aguas frescas on site." },
           { title: "Parties & Corporate", blurb: "Weddings, quinceañeras, office lunches. Custom menus for any group size." },
         ],
       },
@@ -54,7 +54,7 @@ const catering: BusinessTemplate = {
         items: [
           { title: "On time, every event", blurb: "We arrive early and serve on schedule — no stress for you." },
           { title: "Bilingual: English & Spanish", blurb: "Clear planning that respects you and your guests." },
-          { title: "Health permit up to date", blurb: "Permitted kitchen, staff insured with the INS, food handled safely." },
+          { title: "Health permit up to date", blurb: "Permitted kitchen, insured staff, food handled safely." },
           { title: "Fresh, made-to-order food", blurb: "Real ingredients, cooked on site — never reheated." },
         ],
       },
@@ -70,18 +70,18 @@ const catering: BusinessTemplate = {
       testimonials: {
         title: "What Clients Say",
         items: [
-          { name: "María José M.", role: "Quinceañera mom, San Pablo", quote: "The taco bar was the hit of the night. Everyone asked who catered. So worth it!" },
-          { name: "Esteban P.", role: "Office manager, Belén", quote: "They fed 120 employees on time and the line moved fast. We book them every quarter now." },
-          { name: "Melissa C.", role: "Bride, Santa Bárbara", quote: "Fresh, delicious, and beautifully set up. Our wedding guests are still talking about it." },
+          { name: "Rosa M.", role: "Quinceañera mom, Santa Ana", quote: "The taco bar was the hit of the night. Everyone asked who catered. So worth it!" },
+          { name: "Greg P.", role: "Office manager, Irvine", quote: "They fed 120 employees on time and the line moved fast. We book them every quarter now." },
+          { name: "Yesenia C.", role: "Bride, Garden Grove", quote: "Fresh, delicious, and beautifully set up. Our wedding guests are still talking about it." },
         ],
       },
       faq: {
         title: "Frequently Asked Questions",
         items: [
-          { q: "How much does catering cost?", a: "Most events run ₡7 000–₡14 000 per guest depending on the menu. We give a free written quote after a quick chat." },
+          { q: "How much does catering cost?", a: "Most events run $18–$35 per guest depending on the menu. We give a free written quote after a quick chat." },
           { q: "How far in advance should I book?", a: "We recommend 3–4 weeks for large events, but we often handle smaller parties on short notice." },
           { q: "Do you offer tastings?", a: "Yes — free tastings for events of 50+ guests so you can pick your menu with confidence." },
-          { q: "Can the food truck come to my location?", a: "Absolutely. We travel all over Heredia and the Greater Metropolitan Area; a small travel fee is charged for far locations." },
+          { q: "Can the food truck come to my location?", a: "Absolutely. We travel all over Orange County and nearby Los Angeles County; a small travel fee is charged for far locations." },
         ],
       },
       contact: {
@@ -91,15 +91,15 @@ const catering: BusinessTemplate = {
         pick: "— Pick an event type —",
         services: ["Private party", "Wedding / quinceañera", "Corporate event", "Food truck rental", "Other"],
       },
-      footer: { tagline: "Tacos, bocas, and full catering for every celebration.", hours: "Tue–Sun · 9:00 a.m.–9:00 p.m.", rights: "All rights reserved.", hoursLabel: "Hours" },
+      footer: { tagline: "Tacos, birria, and full catering for every celebration.", hours: "Tue–Sun · 9:00 a.m.–9:00 p.m.", rights: "All rights reserved.", hoursLabel: "Hours" },
     },
     es: {
       nav: { services: "Servicios", why: "Por Qué", process: "Proceso", testimonials: "Reseñas", faq: "FAQ", contact: "Contacto", call: "Llame" },
       hero: {
-        eyebrow: "Atendiendo eventos en Heredia desde 2012",
-        title1: "Tacos, Bocas y Banquetes para",
+        eyebrow: "Atendiendo eventos en el Condado de Orange desde 2012",
+        title1: "Tacos, Birria y Banquetes para",
         title2: "Fiestas, Bodas y Eventos de Empresa",
-        subtitle: "Barras de tacos en vivo, bocas, arroz con pollo, banquetes completos y nuestro food truck para cualquier evento. Equipo bilingüe. Degustaciones gratis. Permiso sanitario al día.",
+        subtitle: "Barras de tacos en vivo, carne asada, birria, pozole, banquetes completos y nuestro food truck para cualquier evento. Equipo bilingüe. Degustaciones gratis. Permiso sanitario al día.",
         cta1: "Cotización Gratis", cta2: "Llame Ahora",
         badges: ["Barra de Tacos en Vivo", "Bilingüe EN/ES", "Degustaciones Gratis", "Permiso Sanitario al Día"],
         ratingTitle: "4.9 / 5", ratingSubtitle: "400+ eventos atendidos",
@@ -108,8 +108,8 @@ const catering: BusinessTemplate = {
       services: {
         title: "Cómo Lo Atendemos", blurb: "Desde una fiesta en la casa hasta una gala de 300 invitados.",
         items: [
-          { title: "Banquetes Completos", blurb: "Bufés, cenas servidas, bocas y arroz con pollo. Montamos, servimos y limpiamos." },
-          { title: "Alquiler de Food Truck", blurb: "Reserve nuestro food truck para su evento. Tacos recién hechos, acompañamientos y frescos naturales en el lugar." },
+          { title: "Banquetes Completos", blurb: "Bufés, cenas servidas, taquizas y tamales caseros. Montamos, servimos y limpiamos." },
+          { title: "Alquiler de Food Truck", blurb: "Reserve nuestro food truck para su evento. Tacos recién hechos, acompañamientos y aguas frescas en el lugar." },
           { title: "Fiestas y Empresas", blurb: "Bodas, quince años, almuerzos de oficina. Menús a la medida para cualquier grupo." },
         ],
       },
@@ -118,7 +118,7 @@ const catering: BusinessTemplate = {
         items: [
           { title: "Puntuales en cada evento", blurb: "Llegamos temprano y servimos a tiempo — sin estrés para usted." },
           { title: "Bilingüe: Inglés y Español", blurb: "Planeación clara que lo respeta a usted y a sus invitados." },
-          { title: "Permiso sanitario al día", blurb: "Cocina con permiso, personal asegurado ante el INS, comida manejada con higiene." },
+          { title: "Permiso sanitario al día", blurb: "Cocina con permiso, personal asegurado, comida manejada con higiene." },
           { title: "Comida fresca y al momento", blurb: "Ingredientes reales, cocinados en el lugar — nunca recalentados." },
         ],
       },
@@ -134,18 +134,18 @@ const catering: BusinessTemplate = {
       testimonials: {
         title: "Lo Que Dicen Los Clientes",
         items: [
-          { name: "María José M.", role: "Mamá de quinceañera en San Pablo", quote: "La barra de tacos fue el éxito de la noche. Todos preguntaron quién hizo la comida. ¡Valió la pena!" },
-          { name: "Esteban P.", role: "Gerente de oficina en Belén", quote: "Alimentaron a 120 empleados a tiempo y la fila avanzó rápido. Ahora los contratamos cada trimestre." },
-          { name: "Melissa C.", role: "Novia en Santa Bárbara", quote: "Fresco, delicioso y bellamente montado. Nuestros invitados de boda todavía hablan de eso." },
+          { name: "Rosa M.", role: "Mamá de quinceañera en Santa Ana", quote: "La barra de tacos fue el éxito de la noche. Todos preguntaron quién hizo la comida. ¡Valió la pena!" },
+          { name: "Greg P.", role: "Gerente de oficina en Irvine", quote: "Alimentaron a 120 empleados a tiempo y la fila avanzó rápido. Ahora los contratamos cada trimestre." },
+          { name: "Yesenia C.", role: "Novia en Garden Grove", quote: "Fresco, delicioso y bellamente montado. Nuestros invitados de boda todavía hablan de eso." },
         ],
       },
       faq: {
         title: "Preguntas Frecuentes",
         items: [
-          { q: "¿Cuánto cuesta el banquete?", a: "La mayoría de eventos cuestan entre ₡7 000 y ₡14 000 por invitado según el menú. Le damos una cotización gratis por escrito tras una breve conversación." },
+          { q: "¿Cuánto cuesta el banquete?", a: "La mayoría de eventos cuestan entre $18 y $35 por invitado según el menú. Le damos una cotización gratis por escrito tras una breve conversación." },
           { q: "¿Con cuánta anticipación debo reservar?", a: "Recomendamos 3–4 semanas para eventos grandes, pero a menudo atendemos fiestas pequeñas con poco aviso." },
           { q: "¿Ofrecen degustaciones?", a: "Sí — degustaciones gratis para eventos de 50+ invitados, para que elija su menú con confianza." },
-          { q: "¿El food truck puede ir a mi lugar?", a: "Por supuesto. Vamos a toda Heredia y la Gran Área Metropolitana; para lugares lejanos cobramos un pequeño cargo de traslado." },
+          { q: "¿El food truck puede ir a mi lugar?", a: "Por supuesto. Vamos a todo el Condado de Orange y zonas cercanas del Condado de Los Ángeles; para lugares lejanos cobramos un pequeño cargo de traslado." },
         ],
       },
       contact: {
@@ -155,7 +155,7 @@ const catering: BusinessTemplate = {
         pick: "— Elija un tipo de evento —",
         services: ["Fiesta privada", "Boda / quince años", "Evento de empresa", "Alquiler de food truck", "Otro"],
       },
-      footer: { tagline: "Tacos, bocas y banquetes completos para cada celebración.", hours: "Mar a dom · 9:00 a. m. – 9:00 p. m.", rights: "Todos los derechos reservados.", hoursLabel: "Horario" },
+      footer: { tagline: "Tacos, birria y banquetes completos para cada celebración.", hours: "Mar a dom · 9:00 a. m. – 9:00 p. m.", rights: "Todos los derechos reservados.", hoursLabel: "Horario" },
     },
   },
   category: "food",
@@ -186,8 +186,8 @@ const catering: BusinessTemplate = {
     ],
   },
   galleryCaptions: {
-    en: ["Event buffet", "Food-truck tacos", "Bocas platter", "Grilled board for groups", "House-style meats"],
-    es: ["Bufé para eventos", "Tacos del food truck", "Bandeja de bocas", "Parrillada para grupos", "Carnes de la casa"],
+    en: ["Event buffet", "Food-truck tacos", "Antojitos platter", "Grilled board for groups", "House-style meats"],
+    es: ["Bufé para eventos", "Tacos del food truck", "Bandeja de antojitos", "Parrillada para grupos", "Carnes de la casa"],
   },
 };
 

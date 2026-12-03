@@ -151,7 +151,7 @@ export default function Demos({ mine = false }: { mine?: boolean }) {
           {rows?.map((row) => {
             const tpl = getTemplate(row.slug);
             const live = row.status === "published";
-            const locale = lang === "es" ? "es-CR" : "en-US";
+            const locale = lang === "es" ? "es-US" : "en-US";
             const dateStr = new Date(row.created_at).toLocaleDateString(locale, {
               year: "numeric",
               month: "short",

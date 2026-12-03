@@ -1,5 +1,5 @@
 import { contentWithTourServices } from "@/templates/tour-services";
-import { crPhone } from "@/lib/cr";
+import { formatPhone } from "@/lib/phone";
 import { callFn } from "@/lib/plw";
 import { previewUrl, uploadedPhotos, type SiteStatus } from "@/lib/saved-site";
 import { templateVersion } from "@/templates";
@@ -57,9 +57,9 @@ export function sitePayload(slug: string, fields: BrandFields, tpl: BusinessTemp
   return {
     slug,
     template_version: templateVersion(slug),
-    // Apply any pending form-field edits before saving; the phone in Costa Rican format.
+    // Apply any pending form-field edits before saving; the phone with its country code.
     // Trimmed: kike-sites rejects an email with a pasted space before or after it.
-    brand: { ...fields, email: fields.email.trim(), ...crPhone(fields.phone) },
+    brand: { ...fields, email: fields.email.trim(), ...formatPhone(fields.phone) },
     // PLW's Secretaria IA reads the services list: a tour operator's is rebuilt from its tours.
     content: contentWithTourServices(tpl),
     photos: uploadedPhotos(tpl.media),

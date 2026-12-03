@@ -1,11 +1,11 @@
 import type { CSSProperties, ReactNode } from "react";
-import { waDigits } from "@/lib/cr";
+import { waDigits } from "@/lib/phone";
 import type { BrandConfig } from "@/templates/types";
 
-/** PLW's own sales WhatsApp (+506 4010 6198, as on PLW's site): where a preview's "Contáctenos" goes. */
-export const PLW_WHATSAPP = "50640106198";
+/** PLW's own sales line (1-888-400-8759): where a preview's "Contáctenos" goes. */
+export const PLW_WHATSAPP = "18884008759";
 
-/** wa.me link; without a number WhatsApp opens the contact picker. A Costa Rican number gets its 506. */
+/** wa.me link; without a number WhatsApp opens the contact picker. Always with the country code. */
 export function waLink(digits: string, text?: string): string {
   const query = text ? `?text=${encodeURIComponent(text)}` : "";
   return `https://wa.me/${waDigits(digits)}${query}`;

@@ -493,7 +493,7 @@ export function PublishPanel({ lifecycle, previewLink, publicLink, templateNotic
             <div key={rev.id} className="flex items-center gap-2 text-[11px] text-slate-300">
               <span className="w-6 shrink-0 font-semibold">#{rev.number}</span>
               <span className="min-w-0 flex-1 truncate" title={rev.note ?? undefined}>
-                {new Date(rev.created_at).toLocaleDateString(lang === "es" ? "es-CR" : "en-US")} {rev.note ? `· ${rev.note}` : ""}
+                {new Date(rev.created_at).toLocaleDateString(lang === "es" ? "es-US" : "en-US")} {rev.note ? `· ${rev.note}` : ""}
                 {rev.approved_at ? pick(lang, " · ✓ approved", " · ✓ aprobada") : ""}
               </span>
               {rev.id === live ? (
@@ -520,8 +520,8 @@ export function AiChatLog({ chat, sending, error }: { chat: ChatMsg[]; sending: 
       <p className="text-[11px] text-slate-500">
         {pick(
           lang,
-          "Tell the AI what to change in plain language: text, colors, photos, prices, anything on the site. \"Make the main color blue\", \"use the second gallery photo as the main one\", \"a haircut costs ₡6 000\", \"make it sound more elegant\"…",
-          "Dígale a la IA qué cambiar, en palabras sencillas: textos, colores, fotos, precios, cualquier cosa del sitio. \"Cambie el color principal a azul\", \"ponga la segunda foto de la galería como la principal\", \"el corte cuesta ₡6 000\", \"que suene más elegante\"…",
+          "Tell the AI what to change in plain language: text, colors, photos, prices, anything on the site. \"Make the main color blue\", \"use the second gallery photo as the main one\", \"a haircut costs $25\", \"make it sound more elegant\"…",
+          "Dígale a la IA qué cambiar, en palabras sencillas: textos, colores, fotos, precios, cualquier cosa del sitio. \"Cambie el color principal a azul\", \"ponga la segunda foto de la galería como la principal\", \"el corte cuesta $25\", \"que suene más elegante\"…",
         )}
       </p>
 

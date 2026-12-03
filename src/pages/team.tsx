@@ -122,7 +122,7 @@ export default function Team() {
     if (!p.is_active) return pick(lang, "Switched off", "Desactivado");
     if (!p.last_used_at) return pick(lang, "Has not signed in yet", "Todavía no ha entrado");
     const days = Math.floor((Date.now() - Date.parse(p.last_used_at)) / DAY_MS);
-    const ago = new Intl.RelativeTimeFormat(lang === "es" ? "es-CR" : "en-US", { numeric: "auto" }).format(-days, "day");
+    const ago = new Intl.RelativeTimeFormat(lang === "es" ? "es-US" : "en-US", { numeric: "auto" }).format(-days, "day");
     return pick(lang, `Signed in ${ago}`, `Entró ${ago}`);
   }
 

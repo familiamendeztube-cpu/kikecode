@@ -12,11 +12,11 @@ const nails: BusinessTemplate = {
   defaultServicesField: "Manicures, Pedicures, Acrylics, Gel & dip, Nail art, Spa treatments",
   brand: {
     name: "Bella Uñas Studio",
-    city: "Moravia",
-    phone: "+506 0000-0000",
-    phoneHref: "tel:+50600000000",
+    city: "Newark, NJ",
+    phone: "(973) 555-0126",
+    phoneHref: "tel:+19735550126",
     email: "hola@bellaunasstudio.com",
-    address: "Del parque central, 200 m este y 50 m norte, San Vicente, Moravia, San José",
+    address: "182 Ferry St, Newark, NJ 07105",
     heroIcon: Sparkles,
     palette: {
       primary: "#C026D3", primaryDark: "#86198f", accent: "#F472B6",
@@ -39,7 +39,7 @@ const nails: BusinessTemplate = {
         cta1: "Book Now", cta2: "Call Now",
         badges: ["Walk-Ins Welcome", "Bilingual EN/ES", "Sanitized Tools", "Custom Nail Art"],
         ratingTitle: "4.9 / 5", ratingSubtitle: "800+ happy clients",
-        trustTitle: "Health Permit Up to Date", trustSubtitle: "Hospital-grade sanitation",
+        trustTitle: "Licensed Nail Techs", trustSubtitle: "Hospital-grade sanitation",
       },
       services: {
         title: "What We Offer", blurb: "Relax, refresh, and leave glowing.",
@@ -70,16 +70,16 @@ const nails: BusinessTemplate = {
       testimonials: {
         title: "What Clients Say",
         items: [
-          { name: "Daniela V.", role: "Regular client, Moravia", quote: "My gel set lasts three weeks with zero chips. The art is always exactly what I picture. Obsessed!" },
-          { name: "Karla B.", role: "Bride, Guadalupe", quote: "They did my entire bridal party. Gorgeous, on time, and so relaxing. Everyone loved it." },
-          { name: "Melissa S.", role: "Busy mom, Tibás", quote: "Spotless studio, friendly techs, and my pedicure felt like a mini vacation. My new go-to spot." },
+          { name: "Daniela V.", role: "Regular client, Ironbound", quote: "My gel set lasts three weeks with zero chips. The art is always exactly what I picture. Obsessed!" },
+          { name: "Karen B.", role: "Bride, Elizabeth", quote: "They did my entire bridal party. Gorgeous, on time, and so relaxing. Everyone loved it." },
+          { name: "Melissa S.", role: "Busy mom, North Ward", quote: "Spotless studio, friendly techs, and my pedicure felt like a mini vacation. My new go-to spot." },
         ],
       },
       faq: {
         title: "Frequently Asked Questions",
         items: [
           { q: "Do you take walk-ins?", a: "Yes! Walk-ins are welcome, though booking ahead guarantees your preferred time and tech." },
-          { q: "How much is a full set?", a: "Acrylic and gel full sets start at ₡22 500; pedicures from ₡17 500. Nail art is priced by design." },
+          { q: "How much is a full set?", a: "Acrylic and gel full sets start at $50; pedicures from $40. Nail art is priced by design." },
           { q: "How long does gel last?", a: "Gel typically lasts 2–3 weeks without chipping. We also offer safe, gentle removal." },
           { q: "Are your tools sanitized?", a: "Always. We use fresh files per client and hospital-grade sterilization for all reusable tools." },
         ],
@@ -103,7 +103,7 @@ const nails: BusinessTemplate = {
         cta1: "Reserve Ahora", cta2: "Llame Ahora",
         badges: ["Sin Cita, Bienvenidas", "Bilingüe EN/ES", "Herramientas Esterilizadas", "Arte Personalizado"],
         ratingTitle: "4.9 / 5", ratingSubtitle: "800+ clientas felices",
-        trustTitle: "Permiso Sanitario al Día", trustSubtitle: "Higiene de grado hospitalario",
+        trustTitle: "Técnicas con Licencia", trustSubtitle: "Higiene de grado hospitalario",
       },
       services: {
         title: "Lo Que Ofrecemos", blurb: "Relájese, renuévese y salga radiante.",
@@ -134,16 +134,16 @@ const nails: BusinessTemplate = {
       testimonials: {
         title: "Lo Que Dicen Las Clientas",
         items: [
-          { name: "Daniela V.", role: "Clienta frecuente en Moravia", quote: "Mi set de gel dura tres semanas sin descascararse. El arte siempre es justo lo que imagino. ¡Encantada!" },
-          { name: "Karla B.", role: "Novia en Guadalupe", quote: "Atendieron a todo mi cortejo de boda. Hermosas, puntuales y muy relajante. A todas les encantó." },
-          { name: "Melissa S.", role: "Mamá ocupada en Tibás", quote: "Estudio impecable, técnicas amables y mi pedicura se sintió como unas mini vacaciones. Mi nuevo lugar favorito." },
+          { name: "Daniela V.", role: "Clienta frecuente en el Ironbound", quote: "Mi set de gel dura tres semanas sin descascararse. El arte siempre es justo lo que imagino. ¡Encantada!" },
+          { name: "Karen B.", role: "Novia en Elizabeth", quote: "Atendieron a todo mi cortejo de boda. Hermosas, puntuales y muy relajante. A todas les encantó." },
+          { name: "Melissa S.", role: "Mamá ocupada en el North Ward", quote: "Estudio impecable, técnicas amables y mi pedicura se sintió como unas mini vacaciones. Mi nuevo lugar favorito." },
         ],
       },
       faq: {
         title: "Preguntas Frecuentes",
         items: [
           { q: "¿Atienden sin cita?", a: "¡Sí! Son bienvenidas sin cita, aunque reservar antes garantiza su hora y técnica preferidas." },
-          { q: "¿Cuánto cuesta un set completo?", a: "Los sets de acrílico y gel desde ₡22 500; las pedicuras desde ₡17 500. El arte se cotiza según el diseño." },
+          { q: "¿Cuánto cuesta un set completo?", a: "Los sets de acrílico y gel desde $50; las pedicuras desde $40. El arte se cotiza según el diseño." },
           { q: "¿Cuánto dura el gel?", a: "El gel suele durar 2–3 semanas sin descascararse. También ofrecemos remoción segura y delicada." },
           { q: "¿Esterilizan sus herramientas?", a: "Siempre. Usamos limas nuevas por clienta y esterilización de grado hospitalario para todo lo reutilizable." },
         ],

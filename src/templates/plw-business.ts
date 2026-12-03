@@ -35,8 +35,8 @@ type Kind = {
 
 const KINDS: Kind[] = [
   {
-    slug: "plw-restaurant", industry: "Restaurant", industryEs: "Restaurante / soda", icon: UtensilsCrossed,
-    name: "Restaurante Costa Rica", eyebrow: "Restaurante", title1: "Su mesa", title2: "lo espera",
+    slug: "plw-restaurant", industry: "Restaurant", industryEs: "Restaurante / fonda", icon: UtensilsCrossed,
+    name: "Restaurante Ejemplo", eyebrow: "Restaurante", title1: "Su mesa", title2: "lo espera",
     servicesTitle: "Menú y servicios",
     servicesBlurb: "Esto es lo que ofrecemos. Escríbanos para reservar una mesa o hacer su pedido.",
     contactTitle: "Reserve o haga su pedido",
@@ -52,7 +52,7 @@ const KINDS: Kind[] = [
   },
   {
     slug: "plw-clinic", industry: "Clinic", industryEs: "Clínica", icon: Stethoscope,
-    name: "Clínica Costa Rica", eyebrow: "Clínica", title1: "Atención cercana,", title2: "con cita previa",
+    name: "Clínica Ejemplo", eyebrow: "Clínica", title1: "Atención cercana,", title2: "con cita previa",
     servicesTitle: "Servicios de la clínica",
     servicesBlurb: "Estos son los servicios que ofrecemos. Escríbanos para agendar su cita.",
     contactTitle: "Agende su cita",
@@ -65,7 +65,7 @@ const KINDS: Kind[] = [
   },
   {
     slug: "plw-shop", industry: "Shop", industryEs: "Tienda", icon: ShoppingBag,
-    name: "Tienda Costa Rica", eyebrow: "Tienda", title1: "Lo que busca,", title2: "cerca de usted",
+    name: "Tienda Ejemplo", eyebrow: "Tienda", title1: "Lo que busca,", title2: "cerca de usted",
     servicesTitle: "Productos y servicios",
     servicesBlurb: "Esto es lo que ofrecemos. Escríbanos para consultar disponibilidad.",
     contactTitle: "Consulte disponibilidad",
@@ -78,7 +78,7 @@ const KINDS: Kind[] = [
   },
   {
     slug: "plw-gym", industry: "Gym", industryEs: "Gimnasio", icon: Dumbbell,
-    name: "Gimnasio Costa Rica", eyebrow: "Gimnasio", title1: "Entrene", title2: "a su ritmo",
+    name: "Gimnasio Ejemplo", eyebrow: "Gimnasio", title1: "Entrene", title2: "a su ritmo",
     servicesTitle: "Clases y servicios",
     servicesBlurb: "Esto es lo que ofrecemos. Escríbanos para agendar una clase de prueba.",
     contactTitle: "Agende su clase de prueba",
@@ -91,7 +91,7 @@ const KINDS: Kind[] = [
   },
   {
     slug: "plw-real-estate", industry: "Real estate", industryEs: "Bienes raíces", icon: House,
-    name: "Bienes Raíces Costa Rica", eyebrow: "Bienes raíces", title1: "Su próximo lugar", title2: "empieza aquí",
+    name: "Bienes Raíces Ejemplo", eyebrow: "Bienes raíces", title1: "Su próximo lugar", title2: "empieza aquí",
     servicesTitle: "Propiedades y servicios",
     servicesBlurb: "Esto es lo que ofrecemos. Escríbanos para agendar una visita.",
     contactTitle: "Agende una visita",
@@ -104,7 +104,7 @@ const KINDS: Kind[] = [
   },
   {
     slug: "plw-auto", industry: "Auto shop or dealership", industryEs: "Taller o agencia de autos", icon: Car,
-    name: "Autos Costa Rica", eyebrow: "Taller y autos", title1: "Su carro,", title2: "en buenas manos",
+    name: "Autos Ejemplo", eyebrow: "Taller y autos", title1: "Su carro,", title2: "en buenas manos",
     servicesTitle: "Servicios y vehículos",
     servicesBlurb: "Esto es lo que ofrecemos. Escríbanos para agendar una cita o cotizar un vehículo.",
     contactTitle: "Agende o cotice",
@@ -120,7 +120,7 @@ const KINDS: Kind[] = [
   },
   {
     slug: "plw-business", industry: "Local business", industryEs: "Negocio local", icon: Store,
-    name: "Negocio Costa Rica", eyebrow: "Negocio local", title1: "Atención directa,", title2: "a un mensaje de distancia",
+    name: "Negocio Ejemplo", eyebrow: "Negocio local", title1: "Atención directa,", title2: "a un mensaje de distancia",
     servicesTitle: "Nuestros servicios",
     servicesBlurb: "Esto es lo que ofrecemos. Escríbanos para más información.",
     contactTitle: "Contáctenos",
@@ -165,7 +165,8 @@ function plwTemplate(k: Kind): BusinessTemplate {
     industryEs: k.industryEs,
     websiteType: `${k.industry} Website`,
     defaultServicesField: k.defaultServices,
-    brand: { ...tourismBrand({ name: k.name, city: "San José", phone: "", phoneHref: "", logo: "" }), heroIcon: k.icon },
+    // A US business: the draft brings its own city; no ", Costa Rica" (tourismBrand's default).
+    brand: { ...tourismBrand({ name: k.name, city: "Houston", phone: "", phoneHref: "", logo: "" }), address: "Houston, TX", heroIcon: k.icon },
     serviceIcons: [k.icon],
     whyIcons: [k.icon],
     realBusiness: true,

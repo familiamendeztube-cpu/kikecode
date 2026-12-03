@@ -1,6 +1,6 @@
 import { callFn } from "@/lib/plw";
 import { mergeReplaceArrays } from "@/lib/saved-site";
-import { crPhone } from "@/lib/cr";
+import { formatPhone } from "@/lib/phone";
 import type { BusinessTemplate } from "@/templates/types";
 import { IMG_ARRAY_PARENTS, IMG_KEYS, VIDEO_KEYS, getByPath, looksLikeImage, setByPath, type EditPath } from "./edit-path";
 import { siteOverrides } from "./save";
@@ -68,8 +68,8 @@ export function applyAiEdits(cur: BusinessTemplate, edits: AiChange[] = []): { t
     }
     tpl = setByPath(tpl, path, mergeReplaceArrays(getByPath(tpl, path), edit.value));
   }
-  // The call link always follows the phone shown, in Costa Rican format.
-  if (tpl.brand.phone !== cur.brand.phone) tpl = { ...tpl, brand: { ...tpl.brand, ...crPhone(tpl.brand.phone) } };
+  // The call link always follows the phone shown, with its country code.
+  if (tpl.brand.phone !== cur.brand.phone) tpl = { ...tpl, brand: { ...tpl.brand, ...formatPhone(tpl.brand.phone) } };
   return { tpl, skipped };
 }
 

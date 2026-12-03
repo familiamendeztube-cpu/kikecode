@@ -12,11 +12,11 @@ const auto: BusinessTemplate = {
   defaultServicesField: "Oil change, Brakes, Engine diagnostics, AC repair, Tires, Transmission, Pre-purchase inspection",
   brand: {
     name: "Ramirez Auto Repair",
-    city: "Alajuela",
-    phone: "+506 0000-0000",
-    phoneHref: "tel:+50600000000",
+    city: "Houston, TX",
+    phone: "(832) 555-0105",
+    phoneHref: "tel:+18325550105",
     email: "servicio@ramirezauto.com",
-    address: "Del parque central, 400 m oeste y 50 m sur, Alajuela, Alajuela",
+    address: "7110 Harrisburg Blvd, Houston, TX 77011",
     heroIcon: Car,
     palette: {
       primary: "#E5BA2E", primaryDark: "#b89425", accent: "#1f2937",
@@ -32,7 +32,7 @@ const auto: BusinessTemplate = {
     en: {
       nav: { services: "Services", why: "Why Us", process: "Process", testimonials: "Reviews", faq: "FAQ", contact: "Contact", call: "Call" },
       hero: {
-        eyebrow: "Mechanics in Alajuela since 2005",
+        eyebrow: "Mechanics in Magnolia Park since 2005",
         title1: "Honest Auto Repair",
         title2: "Done Right the First Time",
         subtitle: "Brakes, engines, AC, tires and more. Bilingual team. Free diagnostics. Warranty on every repair.",
@@ -54,7 +54,7 @@ const auto: BusinessTemplate = {
         items: [
           { title: "Same-day service",            blurb: "Most repairs done the day you drop off." },
           { title: "Bilingual: English & Spanish", blurb: "We explain in your language — no surprises." },
-          { title: "12-month / 20,000 km warranty", blurb: "Every repair backed in writing." },
+          { title: "12-month / 12,000-mile warranty", blurb: "Every repair backed in writing." },
           { title: "No upsells, ever",            blurb: "We only fix what needs fixing. Period." },
         ],
       },
@@ -70,16 +70,16 @@ const auto: BusinessTemplate = {
       testimonials: {
         title: "What Customers Say",
         items: [
-          { name: "Andrés L.",         role: "Pickup owner, Grecia",       quote: "Two other shops missed the issue. These guys found it in 20 minutes and fixed it for half the quote." },
-          { name: "Karla M.",          role: "Neighbor in Alajuela",       quote: "They never push extras. Just honest work at a fair price. I send my whole family here." },
-          { name: "Luis Diego T.",     role: "Fleet manager, El Coyol",    quote: "We trust them with our entire delivery fleet. Reliable, fast, fair." },
+          { name: "Greg L.",           role: "Pickup owner, Pasadena",      quote: "Two other shops missed the issue. These guys found it in 20 minutes and fixed it for half the quote." },
+          { name: "Sandra M.",         role: "Neighbor in Magnolia Park",   quote: "They never push extras. Just honest work at a fair price. I send my whole family here." },
+          { name: "Javier T.",         role: "Fleet manager, Galena Park",  quote: "We trust them with our entire delivery fleet. Reliable, fast, fair." },
         ],
       },
       faq: {
         title: "Frequently Asked Questions",
         items: [
           { q: "Do you give free estimates?",       a: "Yes — diagnostics and written estimates are always free. You decide before any work starts." },
-          { q: "What kind of warranty?",            a: "12 months / 20,000 km on parts and labor — in writing — on every repair." },
+          { q: "What kind of warranty?",            a: "12 months / 12,000 miles on parts and labor — in writing — on every repair." },
           { q: "Do you work on my car?",            a: "We service cars, pickups and vans of every make. Hybrids too." },
           { q: "Do you offer financing?",           a: "Yes — flexible 6-month and 12-month plans available for larger repairs." },
         ],
@@ -96,7 +96,7 @@ const auto: BusinessTemplate = {
     es: {
       nav: { services: "Servicios", why: "Por Qué", process: "Proceso", testimonials: "Reseñas", faq: "Preguntas", contact: "Contacto", call: "Llame" },
       hero: {
-        eyebrow: "Mecánicos en Alajuela desde 2005",
+        eyebrow: "Mecánicos en Magnolia Park desde 2005",
         title1: "Mecánica Honesta",
         title2: "Bien Hecha a la Primera",
         subtitle: "Frenos, motor, aire acondicionado, llantas y más. Equipo bilingüe. Diagnóstico gratis. Garantía en cada reparación.",
@@ -106,11 +106,11 @@ const auto: BusinessTemplate = {
         trustTitle: "Garantía 12 Meses", trustSubtitle: "En cada reparación",
       },
       services: {
-        title: "Lo Que Reparamos", blurb: "Todas las marcas. Carros, pick-ups y microbuses.",
+        title: "Lo Que Reparamos", blurb: "Todas las marcas. Carros, camionetas y vans.",
         items: [
-          { title: "Frenos y Suspensión",         blurb: "Pastillas, discos, amortiguadores, alineamiento. Manejo suave y seguro." },
+          { title: "Frenos y Suspensión",         blurb: "Balatas, discos, amortiguadores, alineación. Manejo suave y seguro." },
           { title: "Motor y Diagnóstico",         blurb: "Check engine, fugas, fallas. Diagnóstico real — no adivinanzas." },
-          { title: "Aire, Eléctrico y Llantas",   blurb: "Carga de aire acondicionado, burros de arranque, alternadores, baterías, montaje y balanceo." },
+          { title: "Aire, Eléctrico y Llantas",   blurb: "Carga de aire acondicionado, motores de arranque, alternadores, baterías, montaje y balanceo." },
         ],
       },
       why: {
@@ -118,7 +118,7 @@ const auto: BusinessTemplate = {
         items: [
           { title: "Servicio el mismo día",       blurb: "La mayoría de las reparaciones, listas el mismo día." },
           { title: "Bilingüe: Inglés y Español",  blurb: "Le explicamos en su idioma — sin sorpresas." },
-          { title: "Garantía de 12 meses / 20 000 km", blurb: "Cada reparación respaldada por escrito." },
+          { title: "Garantía de 12 meses / 12,000 millas", blurb: "Cada reparación respaldada por escrito." },
           { title: "Nunca le vendemos de más",    blurb: "Solo arreglamos lo que hace falta. Punto." },
         ],
       },
@@ -128,23 +128,23 @@ const auto: BusinessTemplate = {
           { title: "Traiga su carro o agende cita", blurb: "Lo atendemos sin cita. También puede reservar en línea." },
           { title: "Diagnóstico gratis",          blurb: "Encontramos el problema real antes de cobrarle." },
           { title: "Cotización por escrito",      blurb: "Usted aprueba cada cobro antes de cualquier reparación." },
-          { title: "Arreglado y garantizado",     blurb: "12 meses de garantía en repuestos y mano de obra." },
+          { title: "Arreglado y garantizado",     blurb: "12 meses de garantía en piezas y mano de obra." },
         ],
       },
       testimonials: {
         title: "Lo Que Dicen Los Clientes",
         items: [
-          { name: "Andrés L.",       role: "Dueño de pick-up, Grecia",  quote: "Otros dos talleres no encontraron el problema. Ellos lo encontraron en 20 minutos y lo arreglaron por la mitad de lo que me cotizaron." },
-          { name: "Karla M.",        role: "Vecina de Alajuela",        quote: "Nunca le venden a uno de más. Trabajo honesto a precio justo. Aquí traigo a toda mi familia." },
-          { name: "Luis Diego T.",   role: "Gerente de flota, El Coyol", quote: "Les confiamos toda nuestra flotilla de reparto. Cumplidos, rápidos y justos." },
+          { name: "Greg L.",         role: "Dueño de camioneta, Pasadena", quote: "Otros dos talleres no encontraron el problema. Ellos lo encontraron en 20 minutos y lo arreglaron por la mitad de lo que me cotizaron." },
+          { name: "Sandra M.",       role: "Vecina de Magnolia Park",      quote: "Nunca le venden a uno de más. Trabajo honesto a precio justo. Aquí traigo a toda mi familia." },
+          { name: "Javier T.",       role: "Gerente de flota, Galena Park", quote: "Les confiamos toda nuestra flotilla de reparto. Cumplidos, rápidos y justos." },
         ],
       },
       faq: {
         title: "Preguntas Frecuentes",
         items: [
           { q: "¿Dan cotizaciones gratis?",     a: "Sí — el diagnóstico y la cotización por escrito son siempre gratis. Usted decide antes de cualquier trabajo." },
-          { q: "¿Qué garantía ofrecen?",        a: "12 meses / 20 000 km en repuestos y mano de obra — por escrito — en cada reparación." },
-          { q: "¿Le dan servicio a mi carro?",  a: "Atendemos carros, pick-ups y microbuses de todas las marcas. Híbridos también." },
+          { q: "¿Qué garantía ofrecen?",        a: "12 meses / 12,000 millas en piezas y mano de obra — por escrito — en cada reparación." },
+          { q: "¿Le dan servicio a mi carro?",  a: "Atendemos carros, camionetas y vans de todas las marcas. Híbridos también." },
           { q: "¿Ofrecen financiamiento?",      a: "Sí — planes flexibles de 6 y 12 meses para reparaciones grandes." },
         ],
       },
@@ -162,12 +162,12 @@ const auto: BusinessTemplate = {
   facts: {
     stats: [
       { value: "20+", labelEn: "Years under the hood", labelEs: "Años bajo el capó" },
-      { value: "12 000+", labelEn: "Cars repaired", labelEs: "Carros reparados" },
+      { value: "12,000+", labelEn: "Cars repaired", labelEs: "Carros reparados" },
       { value: "4.8★", labelEn: "Google rating", labelEs: "Calificación en Google" },
-      { value: "12mo", valueEs: "12 meses", labelEn: "Parts & labor warranty", labelEs: "Garantía en repuestos y mano de obra" },
+      { value: "12mo", valueEs: "12 meses", labelEn: "Parts & labor warranty", labelEs: "Garantía en piezas y mano de obra" },
     ],
-    areasEn: ["Alajuela", "San Rafael", "San Antonio", "La Guácima", "Río Segundo", "Turrúcares", "Carrizal", "El Coyol", "Ciruelas", "Grecia", "Atenas", "Heredia"],
-    areasEs: ["Alajuela", "San Rafael", "San Antonio", "La Guácima", "Río Segundo", "Turrúcares", "Carrizal", "El Coyol", "Ciruelas", "Grecia", "Atenas", "Heredia"],
+    areasEn: ["Magnolia Park", "East End", "Second Ward", "Harrisburg", "Manchester", "Denver Harbor", "Pecan Park", "Gulfgate", "Park Place", "Pasadena", "Galena Park", "South Houston"],
+    areasEs: ["Magnolia Park", "East End", "Second Ward", "Harrisburg", "Manchester", "Denver Harbor", "Pecan Park", "Gulfgate", "Park Place", "Pasadena", "Galena Park", "South Houston"],
     certsEn: ["Mechanics Since 2005", "Free Diagnostics", "Written Estimates", "Google Reviews", "Recommended by Neighbors", "12-Month Warranty"],
     certsEs: ["Mecánicos Desde 2005", "Diagnóstico Gratis", "Cotización por Escrito", "Reseñas en Google", "Recomendados por Vecinos", "12 Meses de Garantía"],
     guaranteeEn: { title: "Fixed right or your money back", blurb: "If the same problem comes back within 90 days, we re-do the work or refund the labor. In writing." },
@@ -196,10 +196,10 @@ const auto: BusinessTemplate = {
       { icon: "BadgeCheck",  title: "Honest pricing",       blurb: "Photo proof of every needed repair." },
     ],
     es: [
-      { icon: "Clock",       title: "Grúa 24/7",             blurb: "¿Varado en carretera? Llegamos en 45 min." },
+      { icon: "Clock",       title: "Grúa 24/7",             blurb: "¿Se quedó varado? Llegamos en 45 min." },
       { icon: "Wrench",      title: "Mecánicos con experiencia", blurb: "Diagnóstico en todas las marcas." },
       { icon: "Banknote",    title: "Diagnóstico gratis",    blurb: "¿Luz de check engine? Se la escaneamos gratis." },
-      { icon: "ShieldCheck", title: "12 meses de garantía",  blurb: "Garantía en repuestos y mano de obra." },
+      { icon: "ShieldCheck", title: "12 meses de garantía",  blurb: "Garantía en piezas y mano de obra." },
       { icon: "Languages",   title: "Bilingüe EN/ES",        blurb: "Le explicamos el problema sin tecnicismos." },
       { icon: "BadgeCheck",  title: "Precios honestos",      blurb: "Foto de cada reparación necesaria." },
     ],

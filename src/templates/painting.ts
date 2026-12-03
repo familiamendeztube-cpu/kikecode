@@ -12,11 +12,11 @@ const painting: BusinessTemplate = {
   defaultServicesField: "Residential interior & exterior, Commercial, Industrial coatings, Cabinet refinishing, Color consultation",
   brand: {
     name: "Carlos Painting",
-    city: "Coronado",
-    phone: "+506 0000-0000",
-    phoneHref: "tel:+50600000000",
+    city: "Los Angeles, CA",
+    phone: "(323) 555-0101",
+    phoneHref: "tel:+13235550101",
     email: "hola@carlospainting.com",
-    address: "Del parque central de San Isidro, 200 m norte y 50 m este, San Isidro, Vázquez de Coronado, San José",
+    address: "2418 E Cesar E Chavez Ave, Los Angeles, CA 90033",
     heroIcon: Brush,
     palette: {
       primary: "#FAA94C", primaryDark: "#d97706", accent: "#F93262",
@@ -32,14 +32,14 @@ const painting: BusinessTemplate = {
     en: {
       nav: { services: "Services", why: "Why Us", process: "Process", testimonials: "Reviews", faq: "FAQ", contact: "Contact", call: "Call" },
       hero: {
-        eyebrow: "Serving Coronado and nearby towns since 2010",
+        eyebrow: "Serving East L.A. and nearby neighborhoods since 2010",
         title1: "Premium Painting for",
         title2: "Homes, Offices & Industrial Spaces",
-        subtitle: "15 years of professional painting. Bilingual team. Free estimates. INS-insured crew.",
+        subtitle: "15 years of professional painting. Bilingual team. Free estimates. Licensed & insured.",
         cta1: "Get Free Estimate", cta2: "Call Now",
-        badges: ["15+ Years", "Bilingual EN/ES", "Free Estimates", "INS-Insured Crew"],
+        badges: ["15+ Years", "Bilingual EN/ES", "Free Estimates", "Licensed & Insured"],
         ratingTitle: "4.9 / 5", ratingSubtitle: "200+ happy customers",
-        trustTitle: "Insured Crew", trustSubtitle: "Covered by the INS",
+        trustTitle: "Licensed & Insured", trustSubtitle: "Fully covered crew",
       },
       services: {
         title: "What We Paint", blurb: "Three specialties. One trusted crew.",
@@ -52,9 +52,9 @@ const painting: BusinessTemplate = {
       why: {
         title: "Why Customers Trust Us",
         items: [
-          { title: "15 years of experience",        blurb: "Hundreds of finished projects in Coronado and nearby towns." },
+          { title: "15 years of experience",        blurb: "Hundreds of finished projects in East L.A. and nearby neighborhoods." },
           { title: "Bilingual: English & Spanish",  blurb: "Clear communication that respects you." },
-          { title: "Insured with the INS",          blurb: "Your home and business are fully protected." },
+          { title: "Licensed & insured",            blurb: "Your home and business are fully protected." },
           { title: "Free, honest estimates",        blurb: "No hidden fees. Quote in writing." },
         ],
       },
@@ -70,18 +70,18 @@ const painting: BusinessTemplate = {
       testimonials: {
         title: "What Customers Say",
         items: [
-          { name: "María José G.", role: "Neighbor in Coronado",            quote: "They repainted our entire house in 3 days. Clean, on time, beautiful work." },
-          { name: "Andrés R.",     role: "Restaurant owner in Moravia",     quote: "They worked overnight so we didn't lose a single day of business. True pros." },
-          { name: "Karla V.",      role: "Apartment manager in Guadalupe",  quote: "We call them every time an apartment is vacated. Reliable, fast, fair price." },
+          { name: "Verónica G.", role: "Homeowner in Boyle Heights",          quote: "They repainted our entire house in 3 days. Clean, on time, beautiful work." },
+          { name: "Daniel R.",   role: "Restaurant owner in Highland Park",   quote: "They worked overnight so we didn't lose a single day of business. True pros." },
+          { name: "Linda K.",    role: "Apartment manager in Huntington Park", quote: "We call them every time an apartment is vacated. Reliable, fast, fair price." },
         ],
       },
       faq: {
         title: "Frequently Asked Questions",
         items: [
-          { q: "How much does painting cost?",     a: "Every job is different — that's why we give free written estimates. Most interior rooms range from ₡200 000–₡450 000." },
+          { q: "How much does painting cost?",     a: "Every job is different — that's why we give free written estimates. Most interior rooms range from $400–$900." },
           { q: "How long will it take?",           a: "A single room: 1–2 days. Whole home interior: 3–5 days. Exterior: 4–7 days." },
-          { q: "Are you insured?",                 a: "Yes — our crew is covered by an INS workers' risk policy, and we carry liability insurance." },
-          { q: "What paint do you use?",           a: "Only quality brands sold in Costa Rica, such as Sherwin-Williams, Sur and Lanco. Low-VOC options available." },
+          { q: "Are you insured?",                 a: "Yes — we're a licensed California contractor, our crew is covered by workers' comp, and we carry liability insurance." },
+          { q: "What paint do you use?",           a: "Only quality brands, such as Sherwin-Williams, Benjamin Moore and Dunn-Edwards. Low-VOC options available." },
         ],
       },
       contact: {
@@ -91,34 +91,34 @@ const painting: BusinessTemplate = {
         pick: "— Pick a service —",
         services: ["Residential interior", "Residential exterior", "Commercial", "Industrial", "Other"],
       },
-      footer: { tagline: "Premium painting in Coronado and nearby towns.", hours: "Mon–Sat · 7:00 a.m.–7:00 p.m.", rights: "All rights reserved.", hoursLabel: "Hours" },
+      footer: { tagline: "Premium painting in East L.A. and nearby neighborhoods.", hours: "Mon–Sat · 7:00 a.m.–7:00 p.m.", rights: "All rights reserved.", hoursLabel: "Hours" },
     },
     es: {
       nav: { services: "Servicios", why: "Por Qué", process: "Proceso", testimonials: "Reseñas", faq: "Preguntas", contact: "Contacto", call: "Llame" },
       hero: {
-        eyebrow: "Sirviendo a Coronado y alrededores desde 2010",
+        eyebrow: "Sirviendo al Este de Los Ángeles y alrededores desde 2010",
         title1: "Pintura Premium para",
         title2: "Casas, Oficinas y Espacios Industriales",
-        subtitle: "15 años de pintura profesional. Equipo bilingüe. Cotización gratis. Personal asegurado ante el INS.",
+        subtitle: "15 años de pintura profesional. Equipo bilingüe. Cotización gratis. Con licencia y seguro.",
         cta1: "Cotización Gratis", cta2: "Llame Ahora",
-        badges: ["15+ Años", "Bilingüe EN/ES", "Cotización Gratis", "Personal Asegurado"],
+        badges: ["15+ Años", "Bilingüe EN/ES", "Cotización Gratis", "Licencia y Seguro"],
         ratingTitle: "4.9 / 5", ratingSubtitle: "200+ clientes felices",
-        trustTitle: "Personal Asegurado", trustSubtitle: "Cobertura del INS",
+        trustTitle: "Licencia y Seguro", trustSubtitle: "Personal totalmente cubierto",
       },
       services: {
         title: "Lo Que Pintamos", blurb: "Tres especialidades. Un equipo de confianza.",
         items: [
-          { title: "Industrial",  blurb: "Bodegas, fábricas, plantas. Recubrimientos resistentes, demarcación de seguridad y pisos epóxicos." },
+          { title: "Industrial",  blurb: "Bodegas, fábricas, plantas. Recubrimientos resistentes, señalización de seguridad y pisos epóxicos." },
           { title: "Comercial",   blurb: "Oficinas, tiendas, restaurantes. Trabajamos fuera de horario para que su negocio no pare." },
-          { title: "Residencial", blurb: "Interior, exterior, muebles de cocina, molduras. Preparación cuidadosa y acabados hermosos." },
+          { title: "Residencial", blurb: "Interior, exterior, gabinetes de cocina, molduras. Preparación cuidadosa y acabados hermosos." },
         ],
       },
       why: {
         title: "Por Qué Los Clientes Confían en Nosotros",
         items: [
-          { title: "15 años de experiencia",        blurb: "Cientos de proyectos terminados en Coronado y alrededores." },
+          { title: "15 años de experiencia",        blurb: "Cientos de proyectos terminados en el Este de Los Ángeles y alrededores." },
           { title: "Bilingüe: inglés y español",    blurb: "Comunicación clara que lo respeta." },
-          { title: "Asegurados ante el INS",        blurb: "Su casa y su negocio están totalmente protegidos." },
+          { title: "Con licencia y seguro",         blurb: "Su casa y su negocio están totalmente protegidos." },
           { title: "Cotizaciones gratis y honestas", blurb: "Sin cobros ocultos. Cotización por escrito." },
         ],
       },
@@ -134,18 +134,18 @@ const painting: BusinessTemplate = {
       testimonials: {
         title: "Lo Que Dicen Los Clientes",
         items: [
-          { name: "María José G.", role: "Vecina de Coronado",                         quote: "Pintaron toda la casa en 3 días. Limpios, puntuales, un trabajo hermoso." },
-          { name: "Andrés R.",     role: "Dueño de restaurante en Moravia",            quote: "Trabajaron de noche y no perdimos ni un día de negocio. Verdaderos profesionales." },
-          { name: "Karla V.",      role: "Administradora de apartamentos en Guadalupe", quote: "Los llamamos cada vez que se desocupa un apartamento. Confiables, rápidos, precio justo." },
+          { name: "Verónica G.", role: "Dueña de casa en Boyle Heights",                quote: "Pintaron toda la casa en 3 días. Limpios, puntuales, un trabajo hermoso." },
+          { name: "Daniel R.",   role: "Dueño de restaurante en Highland Park",         quote: "Trabajaron de noche y no perdimos ni un día de negocio. Verdaderos profesionales." },
+          { name: "Linda K.",    role: "Administradora de apartamentos en Huntington Park", quote: "Los llamamos cada vez que se desocupa un apartamento. Confiables, rápidos, precio justo." },
         ],
       },
       faq: {
         title: "Preguntas Frecuentes",
         items: [
-          { q: "¿Cuánto cuesta pintar?",         a: "Cada trabajo es diferente — por eso damos cotizaciones gratis por escrito. Un cuarto interior suele costar entre ₡200 000 y ₡450 000." },
+          { q: "¿Cuánto cuesta pintar?",         a: "Cada trabajo es diferente — por eso damos cotizaciones gratis por escrito. Un cuarto interior suele costar entre $400 y $900." },
           { q: "¿Cuánto tiempo tarda?",          a: "Un cuarto: 1–2 días. Casa entera por dentro: 3–5 días. Exterior: 4–7 días." },
-          { q: "¿Tienen seguro?",                a: "Sí — nuestro personal tiene póliza de riesgos del trabajo del INS y contamos con póliza de responsabilidad civil." },
-          { q: "¿Qué pintura usan?",             a: "Solo marcas de calidad que se venden en Costa Rica, como Sherwin-Williams, Sur y Lanco. Opciones bajas en VOC." },
+          { q: "¿Tienen seguro?",                a: "Sí — somos contratistas con licencia en California, nuestro personal tiene seguro de compensación laboral (workers' comp) y contamos con seguro de responsabilidad civil." },
+          { q: "¿Qué pintura usan?",             a: "Solo marcas de calidad, como Sherwin-Williams, Benjamin Moore y Dunn-Edwards. Opciones bajas en VOC." },
         ],
       },
       contact: {
@@ -155,7 +155,7 @@ const painting: BusinessTemplate = {
         pick: "— Elija un servicio —",
         services: ["Interior residencial", "Exterior residencial", "Comercial", "Industrial", "Otro"],
       },
-      footer: { tagline: "Pintura premium en Coronado y alrededores.", hours: "Lun a sáb · 7:00 a. m. – 7:00 p. m.", rights: "Todos los derechos reservados.", hoursLabel: "Horario" },
+      footer: { tagline: "Pintura premium en el Este de Los Ángeles y alrededores.", hours: "Lun a sáb · 7:00 a. m. – 7:00 p. m.", rights: "Todos los derechos reservados.", hoursLabel: "Horario" },
     },
   },
   facts: {
@@ -165,10 +165,10 @@ const painting: BusinessTemplate = {
       { value: "4.9★", labelEn: "Google rating", labelEs: "Calificación en Google" },
       { value: "100%", labelEn: "Bilingual crews", labelEs: "Cuadrillas bilingües" },
     ],
-    areasEn: ["Coronado", "Patalillo", "Dulce Nombre", "Cascajal", "Moravia", "Guadalupe", "Ipís", "Tibás", "San Pedro", "Sabanilla", "Curridabat", "Santo Domingo"],
-    areasEs: ["Coronado", "Patalillo", "Dulce Nombre", "Cascajal", "Moravia", "Guadalupe", "Ipís", "Tibás", "San Pedro", "Sabanilla", "Curridabat", "Santo Domingo"],
-    certsEn: ["INS-Insured Crew", "INS Workers' Risk Policy", "Quality Name-Brand Paints", "Low-VOC Options", "Recommended by Neighbors", "Liability Insurance"],
-    certsEs: ["Personal asegurado ante el INS", "Póliza de riesgos del trabajo", "Pinturas de marcas reconocidas", "Opciones bajas en VOC", "Recomendados por vecinos", "Póliza de responsabilidad civil"],
+    areasEn: ["Boyle Heights", "East Los Angeles", "Lincoln Heights", "El Sereno", "Highland Park", "Eagle Rock", "Montebello", "Monterey Park", "Alhambra", "Huntington Park", "Downey", "Whittier"],
+    areasEs: ["Boyle Heights", "Este de Los Ángeles", "Lincoln Heights", "El Sereno", "Highland Park", "Eagle Rock", "Montebello", "Monterey Park", "Alhambra", "Huntington Park", "Downey", "Whittier"],
+    certsEn: ["Licensed California Contractor", "Workers' Comp Coverage", "Quality Name-Brand Paints", "Low-VOC Options", "Recommended by Neighbors", "Liability Insurance"],
+    certsEs: ["Contratista con licencia en California", "Seguro de compensación laboral", "Pinturas de marcas reconocidas", "Opciones bajas en VOC", "Recomendados por vecinos", "Seguro de responsabilidad civil"],
     guaranteeEn: { title: "5-year written workmanship guarantee", blurb: "If anything peels, cracks, or fades within 5 years, we come back and fix it — free. Written into every contract." },
     guaranteeEs: { title: "Garantía escrita de 5 años en mano de obra", blurb: "Si algo se descascara, se agrieta o se decolora en 5 años, regresamos y lo arreglamos — gratis. Por escrito en cada contrato." },
   },
@@ -190,7 +190,7 @@ const painting: BusinessTemplate = {
     en: [
       { icon: "Clock",      title: "24/7 service",         blurb: "Call or message any hour, any day. Real humans answer." },
       { icon: "Banknote",   title: "Free estimates",       blurb: "On-site quotes in 24 hours, no obligation." },
-      { icon: "ShieldCheck",title: "Insured crew",         blurb: "INS workers' risk policy · liability coverage." },
+      { icon: "ShieldCheck",title: "Licensed & insured",   blurb: "Workers' comp · liability coverage." },
       { icon: "Languages",  title: "Bilingual EN/ES",      blurb: "We speak English and Spanish. Same crew, two languages." },
       { icon: "BadgeCheck", title: "5-year workmanship",   blurb: "Written warranty on every interior & exterior job." },
       { icon: "Truck",      title: "Same-week start",      blurb: "Most jobs scheduled within 5 business days." },
@@ -198,7 +198,7 @@ const painting: BusinessTemplate = {
     es: [
       { icon: "Clock",      title: "Servicio 24/7",         blurb: "Llame o escriba a cualquier hora. Le contesta una persona real." },
       { icon: "Banknote",   title: "Cotización gratis",     blurb: "Cotización en sitio en 24 horas, sin compromiso." },
-      { icon: "ShieldCheck",title: "Personal asegurado",    blurb: "Póliza de riesgos del trabajo del INS · responsabilidad civil." },
+      { icon: "ShieldCheck",title: "Licencia y seguro",     blurb: "Compensación laboral · responsabilidad civil." },
       { icon: "Languages",  title: "Bilingüe EN/ES",        blurb: "Hablamos inglés y español. Misma cuadrilla, dos idiomas." },
       { icon: "BadgeCheck", title: "Garantía de 5 años",    blurb: "Garantía escrita en cada trabajo interior y exterior." },
       { icon: "Truck",      title: "Inicio en la misma semana", blurb: "La mayoría de trabajos se programan en 5 días hábiles." },

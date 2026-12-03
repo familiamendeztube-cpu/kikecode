@@ -12,18 +12,18 @@ describe("the editor AI's changes", () => {
       { path: ["content", "es", "hero", "title1"], value: "Cortes con estilo" },
       { path: ["brand", "palette"], value: { primary: "#1D4ED8", heroGlow1: "rgba(29,78,216,0.45)" } },
       { path: ["media", "hero"], value: second },
-      { path: ["offers", "es", 0, "title"], value: "Corte: ₡6 000" },
+      { path: ["offers", "es", 0, "title"], value: "Corte: $25" },
       { path: ["brand", "socials"], value: { facebook: "https://facebook.com/barberia" } },
-      { path: ["brand", "phone"], value: "8888 1234" },
+      { path: ["brand", "phone"], value: "713 555 0123" },
     ]);
     expect(skipped).toBe(0);
     expect(tpl.content.es.hero.title1).toBe("Cortes con estilo");
     expect(tpl.brand.palette.primary).toBe("#1D4ED8");
     expect(tpl.brand.palette.accent).toBe(barber.brand.palette.accent); // objects merge
     expect(tpl.media!.hero).toBe(second);
-    expect(tpl.offers!.es[0].title).toBe("Corte: ₡6 000");
+    expect(tpl.offers!.es[0].title).toBe("Corte: $25");
     expect(tpl.brand.socials?.facebook).toBe("https://facebook.com/barberia");
-    expect(tpl.brand).toMatchObject({ phone: "+506 8888-1234", phoneHref: "tel:+50688881234" });
+    expect(tpl.brand).toMatchObject({ phone: "(713) 555-0123", phoneHref: "tel:+17135550123" });
   });
 
   it("replaces a whole list, so items can be removed or added", () => {

@@ -12,11 +12,11 @@ const autoDetailing: BusinessTemplate = {
   defaultServicesField: "Full detail, Interior deep clean, Ceramic coating, Paint correction, Headlight restoration, Hand wash & wax",
   brand: {
     name: "Brillo Auto Detailing",
-    city: "Santa Ana",
-    phone: "+506 0000-0000",
-    phoneHref: "tel:+50600000000",
+    city: "San Jose, CA",
+    phone: "(408) 555-0128",
+    phoneHref: "tel:+14085550128",
     email: "hola@brilloautodetailing.com",
-    address: "De la iglesia católica de Santa Ana, 300 m oeste y 50 m norte, Santa Ana, San José",
+    address: "2140 Alum Rock Ave, San Jose, CA 95116",
     heroIcon: Car,
     palette: {
       primary: "#0EA5E9", primaryDark: "#0369a1", accent: "#22D3EE",
@@ -32,7 +32,7 @@ const autoDetailing: BusinessTemplate = {
     en: {
       nav: { services: "Services", why: "Why Us", process: "Process", testimonials: "Reviews", faq: "FAQ", contact: "Contact", call: "Call" },
       hero: {
-        eyebrow: "Mobile detailing across the Central Valley",
+        eyebrow: "Mobile detailing across San Jose & the South Bay",
         title1: "A Showroom Shine,",
         title2: "Inside & Out",
         subtitle: "Full details, ceramic coatings, paint correction and interior deep cleans. We come to you. Bilingual crew.",
@@ -53,7 +53,7 @@ const autoDetailing: BusinessTemplate = {
         title: "Why Drivers Choose Us",
         items: [
           { title: "We come to you", blurb: "Home or office — we bring water, power and everything we need." },
-          { title: "Insured with the INS", blurb: "Your vehicle is protected from arrival to final wipe-down." },
+          { title: "Fully insured", blurb: "Your vehicle is protected from arrival to final wipe-down." },
           { title: "Pro-grade products", blurb: "Certified ceramic coatings and safe, premium chemicals." },
           { title: "Bilingual: English & Spanish", blurb: "Clear service and respect in your language." },
         ],
@@ -70,9 +70,9 @@ const autoDetailing: BusinessTemplate = {
       testimonials: {
         title: "What Customers Say",
         items: [
-          { name: "Daniel R.", role: "Pickup owner, Escazú", quote: "They came to my house and my pickup looked better than the day I bought it. The ceramic coating is unreal." },
-          { name: "Melissa M.", role: "SUV owner, Lindora", quote: "Got the kids' mess out of every seat. Smells brand new and they were so professional." },
-          { name: "Luis G.", role: "Car enthusiast, Ciudad Colón", quote: "Best paint correction around. Swirl marks gone, deep gloss, fair price." },
+          { name: "Daniel R.", role: "Truck owner, Evergreen", quote: "They came to my house and my truck looked better than the day I bought it. The ceramic coating is unreal." },
+          { name: "Karen M.", role: "SUV owner, Milpitas", quote: "Got the kids' mess out of every seat. Smells brand new and they were so professional." },
+          { name: "Luis G.", role: "Car enthusiast, Alum Rock", quote: "Best paint correction around. Swirl marks gone, deep gloss, fair price." },
         ],
       },
       faq: {
@@ -96,7 +96,7 @@ const autoDetailing: BusinessTemplate = {
     es: {
       nav: { services: "Servicios", why: "Por Qué", process: "Proceso", testimonials: "Reseñas", faq: "Preguntas", contact: "Contacto", call: "Llame" },
       hero: {
-        eyebrow: "Detallado a domicilio en todo el Valle Central",
+        eyebrow: "Detallado a domicilio en San José y todo el South Bay",
         title1: "Brillo de Exhibición,",
         title2: "Por Dentro y Por Fuera",
         subtitle: "Detallado completo, recubrimiento cerámico, corrección de pintura y limpieza interior profunda. Llegamos hasta usted. Equipo bilingüe.",
@@ -117,7 +117,7 @@ const autoDetailing: BusinessTemplate = {
         title: "Por Qué Nos Eligen",
         items: [
           { title: "Llegamos hasta usted", blurb: "Casa u oficina — llevamos agua, electricidad y todo lo necesario." },
-          { title: "Asegurados ante el INS", blurb: "Su vehículo está protegido de principio a fin." },
+          { title: "Totalmente asegurados", blurb: "Su vehículo está protegido de principio a fin." },
           { title: "Productos profesionales", blurb: "Recubrimientos cerámicos certificados y químicos seguros de calidad." },
           { title: "Bilingüe: Inglés y Español", blurb: "Servicio claro y respeto en su idioma." },
         ],
@@ -134,9 +134,9 @@ const autoDetailing: BusinessTemplate = {
       testimonials: {
         title: "Lo Que Dicen Los Clientes",
         items: [
-          { name: "Daniel R.", role: "Dueño de pick-up, Escazú", quote: "Vinieron a mi casa y mi pick-up quedó mejor que el día que la compré. El cerámico es increíble." },
-          { name: "Melissa M.", role: "Dueña de SUV, Lindora", quote: "Sacaron el desorden de los chiquitos de cada asiento. Huele a nuevo y fueron muy profesionales." },
-          { name: "Luis G.", role: "Aficionado a los carros, Ciudad Colón", quote: "La mejor corrección de pintura de la zona. Sin rayones, brillo profundo, precio justo." },
+          { name: "Daniel R.", role: "Dueño de camioneta, Evergreen", quote: "Vinieron a mi casa y mi camioneta quedó mejor que el día que la compré. El cerámico es increíble." },
+          { name: "Karen M.", role: "Dueña de SUV, Milpitas", quote: "Sacaron el desorden de los niños de cada asiento. Huele a nuevo y fueron muy profesionales." },
+          { name: "Luis G.", role: "Aficionado a los carros, Alum Rock", quote: "La mejor corrección de pintura de la zona. Sin rayones, brillo profundo, precio justo." },
         ],
       },
       faq: {
@@ -187,7 +187,7 @@ const autoDetailing: BusinessTemplate = {
   },
   galleryCaptions: {
     en: ["Foam wash", "Polish & coating", "Interior like new", "Headlights & paint that shine", "Spotless wheels", "Hand wash"],
-    es: ["Lavado con espuma", "Pulido y recubrimiento", "Interior como nuevo", "Focos y pintura con brillo", "Aros impecables", "Lavado a mano"],
+    es: ["Lavado con espuma", "Pulido y recubrimiento", "Interior como nuevo", "Faros y pintura con brillo", "Rines impecables", "Lavado a mano"],
   },
 };
 

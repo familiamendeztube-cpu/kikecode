@@ -605,7 +605,9 @@ export default function TourismSite({ template, previewToken }: { template: Busi
     ? approved
     : (media?.gallery ?? []).slice(0, 3).map((url, i) => ({ url, alt: template.galleryCaptions?.[lang]?.[i] ?? "", kind: "business" as const }));
   const place = brand.address || brand.city;
-  const fullPlace = place && !/costa rica/i.test(place) ? `${place}, Costa Rica` : place;
+  // The tourism demos sell trips to Costa Rica; the other PLW types are US businesses.
+  const inCostaRica = template.slug.startsWith("plw-tourism-");
+  const fullPlace = place && inCostaRica && !/costa rica/i.test(place) ? `${place}, Costa Rica` : place;
   const hasAbout = !!demo.description || demo.details.length > 0;
   const steps = t.process.items.length > 0 ? t.process.items : [
     { title: pick(lang, "Write to us", "Escríbanos"), blurb: phone ? pick(lang, "By WhatsApp or phone, tell us what you need.", "Por WhatsApp o por teléfono, cuéntenos qué necesita.") : pick(lang, "Tell us what you need.", "Cuéntenos qué necesita.") },

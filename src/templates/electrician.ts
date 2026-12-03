@@ -12,11 +12,11 @@ const electrician: BusinessTemplate = {
   defaultServicesField: "Wiring & rewiring, Panel upgrades, Lighting install, EV charger install, Outlets & switches, Troubleshooting",
   brand: {
     name: "BrightVolt Electric",
-    city: "Tres Ríos",
-    phone: "+506 0000-0000",
-    phoneHref: "tel:+50600000000",
+    city: "Denver, CO",
+    phone: "(303) 555-0114",
+    phoneHref: "tel:+13035550114",
     email: "hola@brightvoltelectric.com",
-    address: "Costado sur de la iglesia católica, 150 m este, Tres Ríos, La Unión, Cartago",
+    address: "4140 Morrison Rd, Denver, CO 80219",
     heroIcon: Zap,
     palette: {
       primary: "#F59E0B", primaryDark: "#b45309", accent: "#1E293B",
@@ -32,14 +32,14 @@ const electrician: BusinessTemplate = {
     en: {
       nav: { services: "Services", why: "Why Us", process: "Process", testimonials: "Reviews", faq: "FAQ", contact: "Contact", call: "Call" },
       hero: {
-        eyebrow: "Powering local homes since 2011",
+        eyebrow: "Powering Denver homes since 2011",
         title1: "Safe, Code-Compliant Electrical for",
         title2: "Homes & Businesses",
-        subtitle: "Wiring, panel upgrades, lighting and EV chargers. Bilingual electricians. Free estimates. CFIA-registered professionals and INS-insured staff.",
+        subtitle: "Wiring, panel upgrades, lighting and EV chargers. Bilingual electricians. Free estimates. Licensed & insured, led by a master electrician.",
         cta1: "Get Free Estimate", cta2: "Call Now",
-        badges: ["CFIA-Registered Professionals", "Bilingual EN/ES", "Free Estimates", "Up-front Pricing"],
+        badges: ["Licensed Electricians", "Bilingual EN/ES", "Free Estimates", "Up-front Pricing"],
         ratingTitle: "4.9 / 5", ratingSubtitle: "450+ safe installs",
-        trustTitle: "CFIA Registered", trustSubtitle: "Code compliant",
+        trustTitle: "Licensed & Insured", trustSubtitle: "Code compliant",
       },
       services: {
         title: "What We Do", blurb: "From a flickering light to a full panel upgrade.",
@@ -53,7 +53,7 @@ const electrician: BusinessTemplate = {
         title: "Why Customers Trust Us",
         items: [
           { title: "On-time, every time", blurb: "We arrive when promised and respect your home." },
-          { title: "CFIA-registered & insured", blurb: "Professionals registered with the CFIA, staff insured with the INS, work up to code." },
+          { title: "Licensed & insured", blurb: "Work led by a licensed master electrician, fully insured and permitted to code." },
           { title: "Up-front flat pricing", blurb: "You approve the price before we touch a wire." },
           { title: "Bilingual: English & Spanish", blurb: "Clear, honest answers in your language." },
         ],
@@ -70,18 +70,18 @@ const electrician: BusinessTemplate = {
       testimonials: {
         title: "What Customers Say",
         items: [
-          { name: "Andrés P.", role: "Neighbor in Tres Ríos", quote: "Upgraded our old panel and installed an EV charger in one day. Clean, safe, and fairly priced." },
-          { name: "Lucía F.", role: "Neighbor in Concepción", quote: "Found and fixed a wiring problem two other companies missed. Honest and professional." },
-          { name: "Esteban V.", role: "Shop owner, San Diego", quote: "Rewired our entire storefront over a weekend so we never lost a business day. Excellent." },
+          { name: "Andrés P.", role: "Homeowner in Westwood", quote: "Upgraded our old panel and installed an EV charger in one day. Clean, safe, and fairly priced." },
+          { name: "Lucía F.", role: "Homeowner in Aurora", quote: "Found and fixed a wiring problem two other companies missed. Honest and professional." },
+          { name: "David W.", role: "Shop owner on Federal Blvd", quote: "Rewired our entire storefront over a weekend so we never lost a business day. Excellent." },
         ],
       },
       faq: {
         title: "Frequently Asked Questions",
         items: [
-          { q: "How much does an electrician cost?", a: "Most small jobs are ₡75 000–₡225 000 flat. Larger projects get a free written estimate before any work." },
-          { q: "How much is a panel upgrade?", a: "A typical breaker panel upgrade runs ₡900 000–₡1 750 000 depending on your home and permits." },
+          { q: "How much does an electrician cost?", a: "Most small jobs are $150–$450 flat. Larger projects get a free written estimate before any work." },
+          { q: "How much is a panel upgrade?", a: "A typical 200-amp panel upgrade runs $2,000–$4,000 depending on your home and permits." },
           { q: "Can you install an EV charger?", a: "Yes. We install Level 2 chargers and handle the permit and any needed panel capacity." },
-          { q: "Are you registered and insured?", a: "Yes — our professionals are registered with the CFIA, our staff is insured with the INS, and all work follows the electrical code." },
+          { q: "Are you licensed and insured?", a: "Yes — our work is led by a licensed master electrician, we're fully insured, and every job is permitted and done to the electrical code." },
         ],
       },
       contact: {
@@ -96,19 +96,19 @@ const electrician: BusinessTemplate = {
     es: {
       nav: { services: "Servicios", why: "Por Qué", process: "Proceso", testimonials: "Reseñas", faq: "FAQ", contact: "Contacto", call: "Llame" },
       hero: {
-        eyebrow: "Llevando electricidad a hogares de la zona desde 2011",
+        eyebrow: "Llevando electricidad a hogares de Denver desde 2011",
         title1: "Trabajo Eléctrico Seguro y a Norma para",
         title2: "Casas y Negocios",
-        subtitle: "Cableado, tableros, iluminación y cargadores para carros eléctricos. Electricistas bilingües. Cotización gratis. Profesionales incorporados al CFIA y personal asegurado ante el INS.",
+        subtitle: "Cableado, paneles, iluminación y cargadores para carros eléctricos. Electricistas bilingües. Cotización gratis. Con licencia y seguro, bajo la dirección de un maestro electricista.",
         cta1: "Cotización Gratis", cta2: "Llame Ahora",
-        badges: ["Profesionales Incorporados al CFIA", "Bilingüe EN/ES", "Cotización Gratis", "Precio Fijo"],
+        badges: ["Electricistas con Licencia", "Bilingüe EN/ES", "Cotización Gratis", "Precio Fijo"],
         ratingTitle: "4.9 / 5", ratingSubtitle: "450+ instalaciones seguras",
-        trustTitle: "Incorporados al CFIA", trustSubtitle: "Cumple con la norma",
+        trustTitle: "Licencia y Seguro", trustSubtitle: "Cumple con la norma",
       },
       services: {
-        title: "Lo Que Hacemos", blurb: "Desde una luz que parpadea hasta un tablero completamente nuevo.",
+        title: "Lo Que Hacemos", blurb: "Desde una luz que parpadea hasta un panel completamente nuevo.",
         items: [
-          { title: "Cableado y Tableros", blurb: "Cableado nuevo, recableado y cambio de tablero (centro de carga) para mantener su casa segura y a norma." },
+          { title: "Cableado y Paneles", blurb: "Cableado nuevo, recableado y cambio de panel eléctrico (centro de carga) para mantener su casa segura y a norma." },
           { title: "Iluminación y Tomacorrientes", blurb: "Luces empotradas, lámparas, abanicos, tomacorrientes y apagadores instalados bien y limpio." },
           { title: "Cargador para Carro Eléctrico", blurb: "Instalación de cargador de pared nivel 2 para que su carro esté listo de la noche a la mañana." },
         ],
@@ -117,7 +117,7 @@ const electrician: BusinessTemplate = {
         title: "Por Qué Confían en Nosotros",
         items: [
           { title: "Puntuales, siempre", blurb: "Llegamos cuando prometemos y respetamos su casa." },
-          { title: "Incorporados al CFIA y asegurados", blurb: "Profesionales incorporados al CFIA, personal asegurado ante el INS y trabajo a norma." },
+          { title: "Con licencia y seguro", blurb: "Trabajo dirigido por un maestro electricista con licencia, totalmente asegurado y con permisos a norma." },
           { title: "Precio fijo por adelantado", blurb: "Usted aprueba el precio antes de tocar un cable." },
           { title: "Bilingüe: Inglés y Español", blurb: "Respuestas claras y honestas en su idioma." },
         ],
@@ -134,18 +134,18 @@ const electrician: BusinessTemplate = {
       testimonials: {
         title: "Lo Que Dicen Los Clientes",
         items: [
-          { name: "Andrés P.", role: "Vecino de Tres Ríos", quote: "Cambiaron nuestro tablero viejo e instalaron un cargador de carro eléctrico en un día. Limpio, seguro y a buen precio." },
-          { name: "Lucía F.", role: "Vecina de Concepción", quote: "Encontraron y arreglaron un problema de cableado que otras dos empresas no vieron. Honestos y profesionales." },
-          { name: "Esteban V.", role: "Dueño de tienda, San Diego", quote: "Recablearon toda nuestra tienda en un fin de semana para no perder ni un día. Excelente." },
+          { name: "Andrés P.", role: "Vecino de Westwood", quote: "Cambiaron nuestro panel viejo e instalaron un cargador de carro eléctrico en un día. Limpio, seguro y a buen precio." },
+          { name: "Lucía F.", role: "Vecina de Aurora", quote: "Encontraron y arreglaron un problema de cableado que otras dos empresas no vieron. Honestos y profesionales." },
+          { name: "David W.", role: "Dueño de tienda en Federal Blvd", quote: "Recablearon toda nuestra tienda en un fin de semana para no perder ni un día. Excelente." },
         ],
       },
       faq: {
         title: "Preguntas Frecuentes",
         items: [
-          { q: "¿Cuánto cobra un electricista?", a: "La mayoría de trabajos pequeños cuestan entre ₡75 000 y ₡225 000, precio fijo. Los proyectos grandes reciben una cotización gratis por escrito antes de empezar." },
-          { q: "¿Cuánto cuesta cambiar el tablero?", a: "Un cambio típico de tablero cuesta entre ₡900 000 y ₡1 750 000 según su casa y los permisos." },
-          { q: "¿Pueden instalar un cargador de carro eléctrico?", a: "Sí. Instalamos cargadores nivel 2 y nos encargamos del permiso y de la capacidad del tablero necesaria." },
-          { q: "¿Están incorporados y asegurados?", a: "Sí — nuestros profesionales están incorporados al CFIA, el personal está asegurado ante el INS y todo el trabajo cumple el código eléctrico." },
+          { q: "¿Cuánto cobra un electricista?", a: "La mayoría de trabajos pequeños cuestan entre $150 y $450, precio fijo. Los proyectos grandes reciben una cotización gratis por escrito antes de empezar." },
+          { q: "¿Cuánto cuesta cambiar el panel?", a: "Un cambio típico a un panel de 200 amperios cuesta entre $2,000 y $4,000 según su casa y los permisos." },
+          { q: "¿Pueden instalar un cargador de carro eléctrico?", a: "Sí. Instalamos cargadores nivel 2 y nos encargamos del permiso y de la capacidad del panel necesaria." },
+          { q: "¿Tienen licencia y seguro?", a: "Sí — el trabajo lo dirige un maestro electricista con licencia, estamos totalmente asegurados y cada trabajo se hace con permiso y conforme al código eléctrico." },
         ],
       },
       contact: {
@@ -153,7 +153,7 @@ const electrician: BusinessTemplate = {
         name: "Su nombre", phone: "Teléfono", service: "Servicio necesario", message: "Describa el trabajo",
         submit: "Enviar Solicitud", success: "Gracias — le llamaremos en 1 día hábil.",
         pick: "— Elija un servicio —",
-        services: ["Cableado / recableado", "Cambio de tablero", "Iluminación y tomacorrientes", "Cargador de carro eléctrico", "Otro"],
+        services: ["Cableado / recableado", "Cambio de panel", "Iluminación y tomacorrientes", "Cargador de carro eléctrico", "Otro"],
       },
       footer: { tagline: "Electricidad segura y confiable para su casa y negocio.", hours: "Lun a sáb · 7:00 a. m. – 7:00 p. m.", rights: "Todos los derechos reservados.", hoursLabel: "Horario" },
     },
@@ -172,13 +172,13 @@ const electrician: BusinessTemplate = {
   },
   offers: {
     en: [
-      { icon: "ShieldCheck", title: "Registered & insured", blurb: "Safe, code-compliant work every time." },
+      { icon: "ShieldCheck", title: "Licensed & insured", blurb: "Safe, code-compliant work every time." },
       { icon: "Clock", title: "Same-day service", blurb: "Fast response for urgent issues." },
       { icon: "BadgeCheck", title: "Up to code, guaranteed", blurb: "Permits and inspections handled." },
       { icon: "Languages", title: "Bilingual EN/ES", blurb: "Clear answers in your language." },
     ],
     es: [
-      { icon: "ShieldCheck", title: "Incorporados y asegurados", blurb: "Trabajo seguro y según el código." },
+      { icon: "ShieldCheck", title: "Con licencia y seguro", blurb: "Trabajo seguro y según el código." },
       { icon: "Clock", title: "Servicio el mismo día", blurb: "Respuesta rápida para urgencias." },
       { icon: "BadgeCheck", title: "Cumple el código", blurb: "Tramitamos permisos e inspecciones." },
       { icon: "Languages", title: "Bilingüe EN/ES", blurb: "Respuestas claras en su idioma." },
@@ -186,7 +186,7 @@ const electrician: BusinessTemplate = {
   },
   galleryCaptions: {
     en: ["Panel upgrade", "Lighting & outlet supplies", "Labeled breaker panel", "Tools for every job"],
-    es: ["Cambio de tablero eléctrico", "Material para iluminación y tomacorrientes", "Tablero de breakers rotulado", "Herramientas para cada trabajo"],
+    es: ["Cambio de panel eléctrico", "Material para iluminación y tomacorrientes", "Panel de breakers etiquetado", "Herramientas para cada trabajo"],
   },
 };
 

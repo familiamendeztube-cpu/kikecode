@@ -21,7 +21,7 @@ const FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..12
  *  data for it, so the page is just the section order. `draftToken`: the
  *  preview link's token, on a draft's preview page only (the Secretaria demo). */
 export default function BusinessSite({ template, draftToken }: { template: BusinessTemplate; draftToken?: string | null }) {
-  // Costa Rican sites open in Spanish; only a template set to English opens in English.
+  // Sites open in Spanish; only a template set to English opens in English.
   const startLang: Lang = template.lockedLang ?? template.defaultLang ?? "es";
   const [lang, setLang] = useState<Lang>(startLang);
   useEffect(() => {

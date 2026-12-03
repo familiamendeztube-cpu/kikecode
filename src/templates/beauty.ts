@@ -12,11 +12,11 @@ const beauty: BusinessTemplate = {
   defaultServicesField: "Haircuts, Color, Highlights, Blowouts, Manicure / Pedicure, Waxing, Bridal services, Men's grooming",
   brand: {
     name: "Bella Beauty Studio",
-    city: "Tibás",
-    phone: "+506 0000-0000",
-    phoneHref: "tel:+50600000000",
+    city: "Orlando, FL",
+    phone: "(407) 555-0107",
+    phoneHref: "tel:+14075550107",
     email: "hola@bellabeautystudio.com",
-    address: "De la iglesia católica de San Juan, 100 m norte y 25 m este, San Juan, Tibás, San José",
+    address: "4725 S Semoran Blvd, Orlando, FL 32822",
     heroIcon: Scissors,
     palette: {
       primary: "#2098D1", primaryDark: "#1772a0", accent: "#DFF300",
@@ -32,7 +32,7 @@ const beauty: BusinessTemplate = {
     en: {
       nav: { services: "Services", why: "Why Us", process: "Booking", testimonials: "Reviews", faq: "FAQ", contact: "Visit", call: "Call" },
       hero: {
-        eyebrow: "Boutique salon experience in Tibás",
+        eyebrow: "Boutique salon experience in Orlando",
         title1: "Look Stunning,",
         title2: "Feel Even More Confident",
         subtitle: "Hair, color, nails, lashes, brows. Talented bilingual stylists. Easy online booking.",
@@ -70,9 +70,9 @@ const beauty: BusinessTemplate = {
       testimonials: {
         title: "What Clients Say",
         items: [
-          { name: "María José R.", role: "Bride, Moravia",           quote: "They did my wedding hair and makeup — I cried happy tears. Stunning is an understatement." },
-          { name: "Karla T.",      role: "Color client, Guadalupe",  quote: "Finally found my color person. Balayage looks more natural than I imagined." },
-          { name: "Ana Lucía G.",  role: "Regular client, Tibás",    quote: "Three years coming here. Every cut is perfect. The whole vibe feels luxurious." },
+          { name: "Gabriela R.",   role: "Bride, Winter Park",       quote: "They did my wedding hair and makeup — I cried happy tears. Stunning is an understatement." },
+          { name: "Jessica T.",    role: "Color client, Lake Nona",  quote: "Finally found my color person. Balayage looks more natural than I imagined." },
+          { name: "Yesenia G.",    role: "Regular client, Azalea Park", quote: "Three years coming here. Every cut is perfect. The whole vibe feels luxurious." },
         ],
       },
       faq: {
@@ -91,12 +91,12 @@ const beauty: BusinessTemplate = {
         pick: "— Pick a service —",
         services: ["Haircut", "Color / highlights", "Nails / lashes", "Bridal package", "Other"],
       },
-      footer: { tagline: "Boutique beauty in Tibás for every confident client.", hours: "Tue–Sun · 9:00 a.m.–8:00 p.m.", rights: "All rights reserved.", hoursLabel: "Hours" },
+      footer: { tagline: "Boutique beauty in Orlando for every confident client.", hours: "Tue–Sun · 9:00 a.m.–8:00 p.m.", rights: "All rights reserved.", hoursLabel: "Hours" },
     },
     es: {
       nav: { services: "Servicios", why: "Por Qué", process: "Reservar", testimonials: "Reseñas", faq: "Preguntas", contact: "Visítenos", call: "Llame" },
       hero: {
-        eyebrow: "Experiencia de salón boutique en Tibás",
+        eyebrow: "Experiencia de salón boutique en Orlando",
         title1: "Luzca Hermosa,",
         title2: "Siéntase Aún Más Segura",
         subtitle: "Cabello, color, uñas, pestañas, cejas. Estilistas bilingües con talento. Reserve su cita fácil en línea.",
@@ -134,9 +134,9 @@ const beauty: BusinessTemplate = {
       testimonials: {
         title: "Lo Que Dicen Las Clientas",
         items: [
-          { name: "María José R.", role: "Novia, Moravia",              quote: "Hicieron mi peinado y maquillaje de boda — lloré de felicidad. Decir que quedé hermosa es poco." },
-          { name: "Karla T.",      role: "Clienta de color, Guadalupe", quote: "Por fin encontré a mi colorista. El balayage se ve más natural de lo que imaginé." },
-          { name: "Ana Lucía G.",  role: "Clienta frecuente, Tibás",    quote: "Tres años de venir aquí. Cada corte es perfecto. Todo el ambiente se siente de lujo." },
+          { name: "Gabriela R.",   role: "Novia, Winter Park",          quote: "Hicieron mi peinado y maquillaje de boda — lloré de felicidad. Decir que quedé hermosa es poco." },
+          { name: "Jessica T.",    role: "Clienta de color, Lake Nona", quote: "Por fin encontré a mi colorista. El balayage se ve más natural de lo que imaginé." },
+          { name: "Yesenia G.",    role: "Clienta frecuente, Azalea Park", quote: "Tres años de venir aquí. Cada corte es perfecto. Todo el ambiente se siente de lujo." },
         ],
       },
       faq: {
@@ -155,7 +155,7 @@ const beauty: BusinessTemplate = {
         pick: "— Elija un servicio —",
         services: ["Corte", "Color / mechas", "Uñas / pestañas", "Paquete de novia", "Otro"],
       },
-      footer: { tagline: "Belleza boutique en Tibás para cada clienta segura.", hours: "Mar a dom · 9:00 a. m. – 8:00 p. m.", rights: "Todos los derechos reservados.", hoursLabel: "Horario" },
+      footer: { tagline: "Belleza boutique en Orlando para cada clienta segura.", hours: "Mar a dom · 9:00 a. m. – 8:00 p. m.", rights: "Todos los derechos reservados.", hoursLabel: "Horario" },
     },
   },
   category: "beauty",
@@ -166,10 +166,10 @@ const beauty: BusinessTemplate = {
       { value: "4.9★", labelEn: "Google reviews", labelEs: "Reseñas en Google" },
       { value: "Evenings", valueEs: "De noche", labelEn: "By appointment", labelEs: "Con cita previa" },
     ],
-    areasEn: ["Tibás", "San Juan", "Cinco Esquinas", "Anselmo Llorente", "León XIII", "Colima", "Moravia", "Guadalupe", "Calle Blancos", "Santo Domingo", "La Uruca", "Coronado"],
-    areasEs: ["Tibás", "San Juan", "Cinco Esquinas", "Anselmo Llorente", "León XIII", "Colima", "Moravia", "Guadalupe", "Calle Blancos", "Santo Domingo", "La Uruca", "Coronado"],
-    certsEn: ["Health operating permit up to date", "Redken Certified Colorists", "Olaplex Treatments", "Dermalogica Trained", "Google Reviews", "Cruelty-Free Products"],
-    certsEs: ["Permiso sanitario de funcionamiento al día", "Coloristas certificadas Redken", "Tratamientos Olaplex", "Formación Dermalogica", "Reseñas en Google", "Productos libres de crueldad animal"],
+    areasEn: ["Azalea Park", "Conway", "Curry Ford", "Union Park", "Winter Park", "Baldwin Park", "Lake Nona", "Meadow Woods", "Hunters Creek", "Kissimmee", "Dr. Phillips", "Pine Hills"],
+    areasEs: ["Azalea Park", "Conway", "Curry Ford", "Union Park", "Winter Park", "Baldwin Park", "Lake Nona", "Meadow Woods", "Hunters Creek", "Kissimmee", "Dr. Phillips", "Pine Hills"],
+    certsEn: ["Florida-Licensed Cosmetologists", "Redken Certified Colorists", "Olaplex Treatments", "Dermalogica Trained", "Google Reviews", "Cruelty-Free Products"],
+    certsEs: ["Cosmetólogas con licencia de Florida", "Coloristas certificadas Redken", "Tratamientos Olaplex", "Formación Dermalogica", "Reseñas en Google", "Productos libres de crueldad animal"],
     guaranteeEn: { title: "Love your look or it's on us", blurb: "If you walk out unhappy, come back within 7 days — we'll redo the service free. Our reputation depends on it." },
     guaranteeEs: { title: "Le encanta o va por nuestra cuenta", blurb: "Si sale insatisfecha, vuelva dentro de 7 días y repetimos el servicio gratis. Nuestra reputación depende de eso." },
   },
@@ -190,7 +190,7 @@ const beauty: BusinessTemplate = {
     en: [
       { icon: "Clock",       title: "Book 24/7 online",       blurb: "Self-serve calendar with real-time availability." },
       { icon: "Sparkles",    title: "Master colorists",       blurb: "Balayage, highlights, color correction specialists." },
-      { icon: "Heart",       title: "First visit -20%",       blurb: "New clients save on any service over ₡40 000." },
+      { icon: "Heart",       title: "First visit -20%",       blurb: "New clients save on any service over $80." },
       { icon: "Banknote",    title: "Transparent menu",       blurb: "Every price listed online — zero surprises." },
       { icon: "Languages",   title: "Bilingual EN/ES",         blurb: "Bilingual stylists on every shift." },
       { icon: "BadgeCheck",  title: "1,200+ five-star",       blurb: "Five-star reviews from our clients on Google." },
@@ -198,7 +198,7 @@ const beauty: BusinessTemplate = {
     es: [
       { icon: "Clock",       title: "Reservas 24/7 en línea",  blurb: "Calendario en tiempo real, sin esperas." },
       { icon: "Sparkles",    title: "Coloristas expertas",     blurb: "Especialistas en balayage, mechas y correcciones de color." },
-      { icon: "Heart",       title: "Primera visita -20%",     blurb: "Clientas nuevas ahorran en servicios de más de ₡40 000." },
+      { icon: "Heart",       title: "Primera visita -20%",     blurb: "Clientas nuevas ahorran en servicios de más de $80." },
       { icon: "Banknote",    title: "Precios a la vista",      blurb: "Cada precio publicado en línea — sin sorpresas." },
       { icon: "Languages",   title: "Bilingüe EN/ES",         blurb: "Estilistas bilingües en cada turno." },
       { icon: "BadgeCheck",  title: "Más de 1200 de 5 estrellas", blurb: "Reseñas de cinco estrellas de nuestras clientas en Google." },

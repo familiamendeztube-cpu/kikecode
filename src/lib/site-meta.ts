@@ -13,7 +13,7 @@ type Hero = { title1?: string; title2?: string; subtitle?: string };
 /** What kike-sites' public GET returns (only the fields used here). */
 export type PublicSiteData = {
   id: string;
-  brand: { name: string; city?: string; phone?: string; email?: string; address?: string };
+  brand: { name: string; city?: string; phone?: string; whatsapp?: string; email?: string; address?: string };
   content?: Partial<Record<Lang, { hero?: Hero }>>;
   photos?: { hero?: string } | null;
   overrides?: { media?: { hero?: string }; lockedLang?: Lang; defaultLang?: Lang } | null;
@@ -24,6 +24,7 @@ export type PageKind = "domain" | "share" | "preview";
 
 export type SiteHead = {
   lang: Lang;
+  country: "US" | "CR";
   title: string;
   description: string;
   canonical: string;
@@ -54,10 +55,13 @@ function webImage(...candidates: (string | undefined)[]): string | null {
 }
 
 export function siteHead(site: PublicSiteData, kind: PageKind, url: URL): SiteHead {
-  // Only the two known values: lang lands inside <html lang="…">. Clients are
-  // Costa Rican, so Spanish unless the site opens in English.
+  // Only the two known values: lang lands inside <html lang="…">. Spanish
+  // unless the site opens in English.
   const english = (site.overrides?.lockedLang ?? site.overrides?.defaultLang) === "en";
   const lang: Lang = english ? "en" : "es";
+  // Clients are in the US; the few real Costa Rican ones have a +506 number
+  // (formatPhone writes every saved one; a PLW line moves theirs to whatsapp).
+  const country = [site.brand?.phone, site.brand?.whatsapp].some((p) => str(p).startsWith("+506")) ? "CR" : "US";
   const hero = site.content?.[lang]?.hero ?? site.content?.en?.hero ?? site.content?.es?.hero ?? {};
   const name = str(site.brand?.name);
   const city = str(site.brand?.city);
@@ -74,12 +78,12 @@ export function siteHead(site: PublicSiteData, kind: PageKind, url: URL): SiteHe
         ...(str(site.brand?.phone) ? { telephone: str(site.brand.phone) } : {}),
         ...(str(site.brand?.email) ? { email: str(site.brand.email) } : {}),
         ...(str(site.brand?.address) || city
-          ? { address: { "@type": "PostalAddress", ...(str(site.brand.address) ? { streetAddress: str(site.brand.address) } : {}), ...(city ? { addressLocality: city } : {}), ...(english ? {} : { addressCountry: "CR" }) } }
+          ? { address: { "@type": "PostalAddress", ...(str(site.brand.address) ? { streetAddress: str(site.brand.address) } : {}), ...(city ? { addressLocality: city } : {}), addressCountry: country } }
           : {}),
         ...(image ? { image } : {}),
       }
     : null;
-  return { lang, title, description, canonical, robots: ROBOTS[kind], image, jsonLd };
+  return { lang, country, title, description, canonical, robots: ROBOTS[kind], image, jsonLd };
 }
 
 function attr(value: string): string {
@@ -96,7 +100,7 @@ export function renderHead(head: SiteHead): string {
     `<meta property="og:title" content="${attr(head.title)}" />`,
     `<meta property="og:description" content="${attr(head.description)}" />`,
     `<meta property="og:url" content="${attr(head.canonical)}" />`,
-    `<meta property="og:locale" content="${head.lang === "es" ? "es_CR" : "en_US"}" />`,
+    `<meta property="og:locale" content="${head.lang}_${head.country}" />`,
     `<meta name="twitter:card" content="${head.image ? "summary_large_image" : "summary"}" />`,
     `<meta name="twitter:title" content="${attr(head.title)}" />`,
     `<meta name="twitter:description" content="${attr(head.description)}" />`,

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { brandFields, sitePayload } from "@/editor/save";
 import { rebuildTemplate, type SavedSite } from "@/lib/saved-site";
+import { formatPhone } from "@/lib/phone";
 import { getTemplate, templateVersion, TEMPLATES } from "@/templates";
 
 /*
@@ -40,26 +41,59 @@ describe("template registry", () => {
 });
 
 /*
-  Every client is Costa Rican. Only the real US businesses (defaultLang "en")
-  keep their own US data, as the owner decided on 2026-11-09.
+  The business moved to the US (owner decision 2026-12-03). Every sample
+  template is a fictional US business that opens in Spanish: a US street
+  address, a 555-01xx number (reserved for fiction), dollars and US units.
+  Real clients keep their own data: the three US businesses open in English;
+  the Costa Rican ones stay Costa Rican, and so do PLW's tourism demos, which
+  sell trips to Costa Rica.
 */
+const REAL_US = ["hyperion-synthetic-turf", "los-primos-plumbing", "nicaraguan-restaurant"];
+const COSTA_RICAN = [
+  "auto-servicio-rym", "chales-garage", "snuvalys-construccions", "suplidora-fenix", "tamarindo-tours-discovery",
+  "plw-tourism-stays", "plw-tourism-tours",
+];
 /*
   Costa Rican businesses that sell to foreign tourists open in English and
   price in US dollars ("US$600"), as they charge (owner decision 2026-11-24).
   Their phone and address are still Costa Rican.
 */
 const FOR_TOURISTS = ["tamarindo-tours-discovery"];
+// The PLW samples start with no public phone: the draft adds the
+// client's confirmed number when it is saved.
+const NO_PHONE_YET = TEMPLATES.filter((t) => t.slug.startsWith("plw-")).map((t) => t.slug);
+
+describe("US sample templates", () => {
+  const samples = TEMPLATES.filter((t) => !REAL_US.includes(t.slug) && !COSTA_RICAN.includes(t.slug));
+
+  it("open in Spanish, except the real US businesses and the tourist one", () => {
+    expect(TEMPLATES.filter((t) => t.defaultLang === "en").map((t) => t.slug).sort())
+      .toEqual([...REAL_US, ...FOR_TOURISTS].sort());
+  });
+
+  it.each(samples.map((t) => [t.slug, t] as const))("%s has a US phone, address and prices", (slug, t) => {
+    if (NO_PHONE_YET.includes(slug)) {
+      expect(t.brand.phone).toBe("");
+      expect(t.brand.phoneHref).toBe("");
+      expect(t.brand.address).toMatch(/^[^,]+, [A-Z]{2}$/);
+    } else {
+      expect(t.brand.phone).toMatch(/^\(\d{3}\) 555-01\d{2}$/);
+      expect(t.brand.phoneHref).toBe(formatPhone(t.brand.phone).phoneHref);
+      // A street address with state and ZIP ("8412 Telephone Rd, Houston, TX 77017"), in a "City, ST".
+      expect(t.brand.address).toMatch(/^\d+ .+, [A-Z]{2} \d{5}$/);
+      expect(t.brand.city).toMatch(/^[^,]+, [A-Z]{2}$/);
+    }
+    const text = JSON.stringify(t);
+    // Dollars, US units, no Costa Rican places, institutions or formats.
+    // \p{L} lookarounds, not \b: JS's \b treats "á" as a word break, so \btico would hit "automáticos".
+    expect(text).not.toMatch(/₡|colones|costa ric|costarric|\+506|(?<!\p{L})tic[oa]s(?!\p{L})|pura vida|provincia|(?<!\p{L})cant[oó]n(?!\p{L})|\d ?(km|kil[oó]metros?|kilometers?|m²|m2|metros?|meters?|°C)(?!\p{L})/iu);
+    // Places that are not also common surnames ("Heredia", "Escalante").
+    expect(text).not.toMatch(/\b(CCSS|CFIA|INS|MOPT|AyA)\b|Alajuela|Cartago|Guanacaste|Puntarenas|Escazú|Curridabat|Tibás|Nicoya|Montes de Oca|Pérez Zeledón|Desamparados|Rohrmoser|Barrio Escalante|Ciudad Quesada/);
+  });
+});
 
 describe("Costa Rican templates", () => {
-  const costaRican = TEMPLATES.filter((t) => t.defaultLang !== "en" || FOR_TOURISTS.includes(t.slug));
-  // The PLW samples start with no public phone: the draft adds the
-  // client's confirmed number when it is saved.
-  const NO_PHONE_YET = TEMPLATES.filter((t) => t.slug.startsWith("plw-")).map((t) => t.slug);
-
-  it("open in Spanish, except the real US businesses", () => {
-    expect(TEMPLATES.filter((t) => t.defaultLang === "en" && !FOR_TOURISTS.includes(t.slug)).map((t) => t.slug).sort())
-      .toEqual(["hyperion-synthetic-turf", "los-primos-plumbing", "nicaraguan-restaurant"]);
-  });
+  const costaRican = TEMPLATES.filter((t) => COSTA_RICAN.includes(t.slug));
 
   it.each(costaRican.map((t) => [t.slug, t] as const))("%s has a Costa Rican phone, address and prices", (_slug, t) => {
     if (NO_PHONE_YET.includes(t.slug)) {

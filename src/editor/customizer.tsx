@@ -12,7 +12,7 @@ import { SiteEditor } from "./site-editor";
 import { EditProvider } from "./editable";
 import { blankLike, getByPath, setByPath, type EditPath } from "./edit-path";
 import { compressImage, storeImage, validatePhotos, MAX_GALLERY_PHOTOS } from "./images";
-import { crPhone } from "@/lib/cr";
+import { formatPhone } from "@/lib/phone";
 import { brandFields, saveErrorFields, saveErrorMessage, saveSite, type BrandFields, type SavedSiteRef } from "./save";
 import { applyAiEdits, askAi, type ChatMsg } from "./ai";
 import { useSiteLifecycle } from "./lifecycle";
@@ -163,7 +163,7 @@ export default function Customizer({
   }
 
   function applyBrandFields() {
-    setTpl((cur) => ({ ...cur, brand: { ...cur.brand, ...fields, ...crPhone(fields.phone) } }));
+    setTpl((cur) => ({ ...cur, brand: { ...cur.brand, ...fields, ...formatPhone(fields.phone) } }));
   }
 
   function resetAll() {

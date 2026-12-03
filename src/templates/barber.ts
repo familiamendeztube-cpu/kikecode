@@ -12,11 +12,11 @@ const barber: BusinessTemplate = {
   defaultServicesField: "Haircuts, Fades & tapers, Beard trims, Hot towel shaves, Kids cuts, Line-ups",
   brand: {
     name: "El Rey Barbershop",
-    city: "San Pedro de Montes de Oca",
-    phone: "+506 0000-0000",
-    phoneHref: "tel:+50600000000",
+    city: "Chicago, IL",
+    phone: "(773) 555-0125",
+    phoneHref: "tel:+17735550125",
     email: "hola@elreybarbershop.com",
-    address: "De la iglesia católica, 100 m norte y 25 m este, San Pedro, Montes de Oca, San José",
+    address: "3415 W 26th St, Chicago, IL 60623",
     heroIcon: Scissors,
     palette: {
       primary: "#0EA5A4", primaryDark: "#0f766e", accent: "#D4AF37",
@@ -38,8 +38,8 @@ const barber: BusinessTemplate = {
         subtitle: "Precision fades, beard sculpting, hot towel shaves, and walk-ins welcome. Bilingual barbers. Book online or just drop by.",
         cta1: "Book a Chair", cta2: "Call Now",
         badges: ["Walk-Ins Welcome", "Bilingual EN/ES", "Master Barbers", "Kid-Friendly"],
-        ratingTitle: "4.9 / 5", ratingSubtitle: "1000+ happy clients",
-        trustTitle: "Health Permit Up to Date", trustSubtitle: "Sanitized stations",
+        ratingTitle: "4.9 / 5", ratingSubtitle: "1,000+ happy clients",
+        trustTitle: "Licensed Barbers", trustSubtitle: "Sanitized stations",
       },
       services: {
         title: "What We Do", blurb: "Classic craft, modern style.",
@@ -70,16 +70,16 @@ const barber: BusinessTemplate = {
       testimonials: {
         title: "What Clients Say",
         items: [
-          { name: "Andrés D.", role: "Regular client, San Pedro", quote: "Best fade in the city. My barber nails it every single time. Never going anywhere else." },
-          { name: "Sofía R.", role: "Mom of two, Curridabat", quote: "They're so patient with my boys. First haircuts were stress-free and the cuts looked great." },
-          { name: "José Pablo T.", role: "Groom, Guadalupe", quote: "Got the full beard and hot towel before my wedding. Felt like a king. Highly recommend." },
+          { name: "Andrés D.", role: "Regular client, Little Village", quote: "Best fade in the city. My barber nails it every single time. Never going anywhere else." },
+          { name: "Sofía R.", role: "Mom of two, Pilsen", quote: "They're so patient with my boys. First haircuts were stress-free and the cuts looked great." },
+          { name: "Marcus T.", role: "Groom, Cicero", quote: "Got the full beard and hot towel before my wedding. Felt like a king. Highly recommend." },
         ],
       },
       faq: {
         title: "Frequently Asked Questions",
         items: [
           { q: "Do you take walk-ins?", a: "Yes! Walk-ins are always welcome. Booking online just means little to no wait." },
-          { q: "How much is a haircut?", a: "Cuts start at ₡10 000, fades at ₡12 500, and beard work at ₡7 500. Combo prices available." },
+          { q: "How much is a haircut?", a: "Cuts start at $30, fades at $35, and beard work at $20. Combo prices available." },
           { q: "Do you cut kids' hair?", a: "Absolutely — we love kids' cuts and make first haircuts a fun, easy experience." },
           { q: "What are your hours?", a: "We're open Tuesday through Sunday. Walk in or book the chair that fits your schedule." },
         ],
@@ -102,8 +102,8 @@ const barber: BusinessTemplate = {
         subtitle: "Fades de precisión, diseño de barba, afeitadas con toalla caliente y atención sin cita. Barberos bilingües. Reserve en línea o venga cuando guste.",
         cta1: "Reserve su Silla", cta2: "Llame Ahora",
         badges: ["Sin Cita Bienvenidos", "Bilingüe EN/ES", "Barberos Maestros", "Para Niños"],
-        ratingTitle: "4.9 / 5", ratingSubtitle: "1000+ clientes felices",
-        trustTitle: "Permiso Sanitario al Día", trustSubtitle: "Estaciones desinfectadas",
+        ratingTitle: "4.9 / 5", ratingSubtitle: "1,000+ clientes felices",
+        trustTitle: "Barberos con Licencia", trustSubtitle: "Estaciones desinfectadas",
       },
       services: {
         title: "Lo Que Hacemos", blurb: "Oficio clásico, estilo moderno.",
@@ -134,16 +134,16 @@ const barber: BusinessTemplate = {
       testimonials: {
         title: "Lo Que Dicen Los Clientes",
         items: [
-          { name: "Andrés D.", role: "Cliente frecuente en San Pedro", quote: "El mejor fade de la ciudad. Mi barbero lo logra cada vez. No voy a ningún otro lado." },
-          { name: "Sofía R.", role: "Mamá de dos en Curridabat", quote: "Son muy pacientes con mis hijos. Los primeros cortes fueron sin estrés y quedaron geniales." },
-          { name: "José Pablo T.", role: "Novio en Guadalupe", quote: "Me hice la barba completa y la toalla caliente antes de mi boda. Me sentí como un rey. Muy recomendado." },
+          { name: "Andrés D.", role: "Cliente frecuente en Little Village", quote: "El mejor fade de la ciudad. Mi barbero lo logra cada vez. No voy a ningún otro lado." },
+          { name: "Sofía R.", role: "Mamá de dos en Pilsen", quote: "Son muy pacientes con mis hijos. Los primeros cortes fueron sin estrés y quedaron geniales." },
+          { name: "Marcus T.", role: "Novio en Cicero", quote: "Me hice la barba completa y la toalla caliente antes de mi boda. Me sentí como un rey. Muy recomendado." },
         ],
       },
       faq: {
         title: "Preguntas Frecuentes",
         items: [
           { q: "¿Atienden sin cita?", a: "¡Sí! Siempre es bienvenido sin cita. Reservar en línea solo significa poca o ninguna espera." },
-          { q: "¿Cuánto cuesta un corte?", a: "Los cortes desde ₡10 000, los fades desde ₡12 500 y la barba desde ₡7 500. Hay precios de combo disponibles." },
+          { q: "¿Cuánto cuesta un corte?", a: "Los cortes desde $30, los fades desde $35 y la barba desde $20. Hay precios de combo disponibles." },
           { q: "¿Cortan cabello de niños?", a: "Por supuesto — nos encantan los cortes de niños y hacemos del primer corte algo divertido y fácil." },
           { q: "¿Cuál es su horario?", a: "Abrimos de martes a domingo. Venga sin cita o reserve la silla que se ajuste a su horario." },
         ],

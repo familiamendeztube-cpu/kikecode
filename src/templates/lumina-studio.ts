@@ -3,7 +3,7 @@ import type { BusinessTemplate } from "./types";
 import { TEMPLATE_ASSETS } from "@/lib/plw";
 
 /**
- * LUMINA — a fictional bilingual digital creative studio in Barrio Escalante, San José.
+ * LUMINA — a fictional bilingual digital creative studio in Wynwood, Miami.
  * This template uses the custom "leonardo" site variant: a cinematic
  * dark-canvas editorial renderer (leonardo-site.tsx) instead of the
  * shared BusinessSite component.
@@ -17,11 +17,11 @@ const luminaStudio: BusinessTemplate = {
   siteVariant: "leonardo",
   brand: {
     name: "LUMINA",
-    city: "Barrio Escalante",
-    phone: "+506 0000-0000",
-    phoneHref: "tel:+50600000000",
+    city: "Miami, FL",
+    phone: "(786) 555-0130",
+    phoneHref: "tel:+17865550130",
     email: "hola@luminastudio.co",
-    address: "De la iglesia católica de Santa Teresita, 200 m este y 50 m norte, Barrio Escalante, San José",
+    address: "250 NW 23rd St, Miami, FL 33127",
     heroIcon: Wand2,
     palette: {
       primary: "#6e60ee", primaryDark: "#5245c9", accent: "#d25fff",
@@ -54,7 +54,7 @@ const luminaStudio: BusinessTemplate = {
         eyebrow: "A bilingual creative studio for bold brands",
         title1: "Your Ideas.",
         title2: "Yours to Create.",
-        subtitle: "Branding, websites, and AI-powered content for businesses that refuse to look ordinary. Made in Barrio Escalante, San José, en inglés y español.",
+        subtitle: "Branding, websites, and AI-powered content for businesses that refuse to look ordinary. Made in Wynwood, Miami, en inglés y español.",
         cta1: "Start a Project", cta2: "See Our Work",
         badges: ["Branding", "Websites", "AI Content", "Bilingual EN/ES"],
         ratingTitle: "5.0 / 5", ratingSubtitle: "120+ brands launched",
@@ -89,18 +89,18 @@ const luminaStudio: BusinessTemplate = {
       testimonials: {
         title: "What Clients Say",
         items: [
-          { name: "Valeria M.", role: "Founder, Café Oro · Barrio Amón", quote: "LUMINA rebranded us in three weeks. Sales are up 40% and people photograph our cups." },
-          { name: "Mauricio S.", role: "CEO, Solara Fitness · Escazú", quote: "The website they built feels like a movie. Our sign-ups doubled the first month." },
-          { name: "Camila R.", role: "Owner, Flor & Sal · Santa Ana", quote: "They think in Spanish and English at the same time. Our campaigns finally sound like us." },
+          { name: "Valeria M.", role: "Founder, Café Oro · Little Havana", quote: "LUMINA rebranded us in three weeks. Sales are up 40% and people photograph our cups." },
+          { name: "Derek S.", role: "CEO, Solara Fitness · Brickell", quote: "The website they built feels like a movie. Our sign-ups doubled the first month." },
+          { name: "Camila R.", role: "Owner, Flor & Sal · Coral Gables", quote: "They think in Spanish and English at the same time. Our campaigns finally sound like us." },
         ],
       },
       faq: {
         title: "Frequently Asked Questions",
         items: [
-          { q: "How much does a project cost?", a: "Brand identities start at ₡1 250 000 and websites at ₡2 000 000. Every project gets a fixed quote up front — no surprises." },
+          { q: "How much does a project cost?", a: "Brand identities start at $2,500 and websites at $4,000. Every project gets a fixed quote up front — no surprises." },
           { q: "How fast can you deliver?", a: "First concepts within 5 business days. Most full projects launch in 3–6 weeks." },
           { q: "Do you work with AI?", a: "Yes — we direct AI tools to generate visuals and content, always refined by our designers. You get speed without losing taste." },
-          { q: "Do you work outside San José?", a: "Absolutely. Half our clients work with us remotely, from all over Costa Rica and abroad. Everything runs smoothly online." },
+          { q: "Do you work outside Miami?", a: "Absolutely. Half our clients work with us remotely, from across the US and Latin America. Everything runs smoothly online." },
         ],
       },
       contact: {
@@ -118,7 +118,7 @@ const luminaStudio: BusinessTemplate = {
         eyebrow: "Un estudio creativo bilingüe para marcas audaces",
         title1: "Sus Ideas.",
         title2: "Suyas para Crear.",
-        subtitle: "Branding, sitios web y contenido con IA para negocios que se niegan a verse ordinarios. Hecho en Barrio Escalante, San José, in English y en español.",
+        subtitle: "Branding, sitios web y contenido con IA para negocios que se niegan a verse ordinarios. Hecho en Wynwood, Miami, in English y en español.",
         cta1: "Iniciar un Proyecto", cta2: "Ver Nuestro Trabajo",
         badges: ["Branding", "Sitios Web", "Contenido IA", "Bilingüe EN/ES"],
         ratingTitle: "5.0 / 5", ratingSubtitle: "Más de 120 marcas lanzadas",
@@ -153,18 +153,18 @@ const luminaStudio: BusinessTemplate = {
       testimonials: {
         title: "Lo Que Dicen los Clientes",
         items: [
-          { name: "Valeria M.", role: "Fundadora, Café Oro · Barrio Amón", quote: "LUMINA nos renovó la marca en tres semanas. Las ventas subieron 40% y la gente le toma fotos a nuestros vasos." },
-          { name: "Mauricio S.", role: "CEO, Solara Fitness · Escazú", quote: "El sitio web que construyeron se siente como una película. Nuestras inscripciones se duplicaron el primer mes." },
-          { name: "Camila R.", role: "Dueña, Flor & Sal · Santa Ana", quote: "Piensan en español y en inglés al mismo tiempo. Nuestras campañas por fin suenan como nosotros." },
+          { name: "Valeria M.", role: "Fundadora, Café Oro · Little Havana", quote: "LUMINA nos renovó la marca en tres semanas. Las ventas subieron 40% y la gente le toma fotos a nuestros vasos." },
+          { name: "Derek S.", role: "CEO, Solara Fitness · Brickell", quote: "El sitio web que construyeron se siente como una película. Nuestras inscripciones se duplicaron el primer mes." },
+          { name: "Camila R.", role: "Dueña, Flor & Sal · Coral Gables", quote: "Piensan en español y en inglés al mismo tiempo. Nuestras campañas por fin suenan como nosotros." },
         ],
       },
       faq: {
         title: "Preguntas Frecuentes",
         items: [
-          { q: "¿Cuánto cuesta un proyecto?", a: "Las identidades de marca comienzan en ₡1 250 000 y los sitios web en ₡2 000 000. Cada proyecto recibe una cotización fija por adelantado — sin sorpresas." },
+          { q: "¿Cuánto cuesta un proyecto?", a: "Las identidades de marca comienzan en $2,500 y los sitios web en $4,000. Cada proyecto recibe una cotización fija por adelantado — sin sorpresas." },
           { q: "¿Qué tan rápido entregan?", a: "Primeros conceptos en 5 días hábiles. La mayoría de los proyectos completos se lanzan en 3–6 semanas." },
           { q: "¿Trabajan con IA?", a: "Sí — dirigimos herramientas de IA para generar visuales y contenido, siempre refinados por nuestros diseñadores. Velocidad sin perder el buen gusto." },
-          { q: "¿Trabajan fuera de San José?", a: "Por supuesto. La mitad de nuestros clientes trabajan con nosotros a distancia, desde todo Costa Rica y el extranjero. Todo fluye perfectamente en línea." },
+          { q: "¿Trabajan fuera de Miami?", a: "Por supuesto. La mitad de nuestros clientes trabajan con nosotros a distancia, desde todo Estados Unidos y Latinoamérica. Todo fluye perfectamente en línea." },
         ],
       },
       contact: {

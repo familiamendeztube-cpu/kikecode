@@ -12,11 +12,11 @@ const photography: BusinessTemplate = {
   defaultServicesField: "Quinceañeras, Weddings, Family portraits, Events, Newborn & maternity, Studio sessions",
   brand: {
     name: "Luz & Recuerdos Fotografía",
-    city: "Tamarindo",
-    phone: "+506 0000-0000",
-    phoneHref: "tel:+50600000000",
+    city: "Charlotte, NC",
+    phone: "(704) 555-0127",
+    phoneHref: "tel:+17045550127",
     email: "hola@luzyrecuerdos.com",
-    address: "De la iglesia católica, 150 m este y 50 m sur, Tamarindo, Santa Cruz, Guanacaste",
+    address: "4520 Central Ave, Charlotte, NC 28205",
     heroIcon: Camera,
     palette: {
       primary: "#2563EB", primaryDark: "#1e3a8a", accent: "#06B6D4",
@@ -32,10 +32,10 @@ const photography: BusinessTemplate = {
     en: {
       nav: { services: "Services", why: "Why Us", process: "Process", testimonials: "Reviews", faq: "FAQ", contact: "Contact", call: "Call" },
       hero: {
-        eyebrow: "Capturing your moments in Guanacaste since 2013",
+        eyebrow: "Capturing your moments in Charlotte since 2013",
         title1: "Beautiful Photography for",
         title2: "Quinceañeras, Weddings & Family",
-        subtitle: "Timeless portraits, full event coverage, and studio sessions that tell your story — from Tamarindo to every corner of Guanacaste. Bilingual photographers. Free consultations.",
+        subtitle: "Timeless portraits, full event coverage, and studio sessions that tell your story — anywhere in Charlotte and the surrounding towns. Bilingual photographers. Free consultations.",
         cta1: "Book a Session", cta2: "Call Now",
         badges: ["Same-Week Booking", "Bilingual EN/ES", "Free Consultation", "Pro Editing Included"],
         ratingTitle: "4.9 / 5", ratingSubtitle: "600+ sessions captured",
@@ -45,7 +45,7 @@ const photography: BusinessTemplate = {
         title: "What We Capture", blurb: "Every milestone, beautifully preserved.",
         items: [
           { title: "Quinceañeras & Weddings", blurb: "Full-day coverage, candid moments, and stunning portraits of your big celebration." },
-          { title: "Family & Newborn", blurb: "Warm, natural portraits at home, in studio, or on your favorite beach." },
+          { title: "Family & Newborn", blurb: "Warm, natural portraits at home, in studio, or at your favorite park." },
           { title: "Events & Portraits", blurb: "Birthdays, baptisms, graduations, and professional headshots — done with care." },
         ],
       },
@@ -70,18 +70,18 @@ const photography: BusinessTemplate = {
       testimonials: {
         title: "What Clients Say",
         items: [
-          { name: "Gabriela L.", role: "Quinceañera mom, Santa Cruz", quote: "Every photo from my daughter's quinceañera is a treasure. They captured emotions we'll never forget." },
-          { name: "Andrés & Melissa", role: "Newlyweds, Playa Flamingo", quote: "Our wedding gallery is breathtaking. They were everywhere and nowhere — never intrusive, always ready." },
-          { name: "Teresa R.", role: "New mom, Villarreal", quote: "The newborn session was so gentle and patient. The photos make me cry happy tears every time." },
+          { name: "Gabriela L.", role: "Quinceañera mom, East Charlotte", quote: "Every photo from my daughter's quinceañera is a treasure. They captured emotions we'll never forget." },
+          { name: "Andrew & Melissa", role: "Newlyweds, Matthews", quote: "Our wedding gallery is breathtaking. They were everywhere and nowhere — never intrusive, always ready." },
+          { name: "Teresa R.", role: "New mom, Concord", quote: "The newborn session was so gentle and patient. The photos make me cry happy tears every time." },
         ],
       },
       faq: {
         title: "Frequently Asked Questions",
         items: [
-          { q: "How much do sessions cost?", a: "Portrait sessions start at ₡125 000; event and wedding packages start at ₡450 000. We'll quote based on your needs." },
+          { q: "How much do sessions cost?", a: "Portrait sessions start at $250; event and wedding packages start at $900. We'll quote based on your needs." },
           { q: "When will I get my photos?", a: "Portrait galleries in 1–2 weeks; weddings and large events in 3–4 weeks. Sneak peeks come even sooner." },
-          { q: "Do you travel for shoots?", a: "Yes — we cover Tamarindo and the beaches and towns of Guanacaste, and travel anywhere else in Costa Rica for an additional fee." },
-          { q: "Can we choose the location?", a: "Absolutely. We shoot at home, in our studio, on the beach, or any outdoor spot that's meaningful to you." },
+          { q: "Do you travel for shoots?", a: "Yes — we cover Charlotte and nearby towns like Matthews, Concord and Gastonia, and travel anywhere else in the Carolinas for an additional fee." },
+          { q: "Can we choose the location?", a: "Absolutely. We shoot at home, in our studio, at a park, or any outdoor spot that's meaningful to you." },
         ],
       },
       contact: {
@@ -91,15 +91,15 @@ const photography: BusinessTemplate = {
         pick: "— Pick a session type —",
         services: ["Quinceañera", "Wedding", "Family portraits", "Event coverage", "Studio session"],
       },
-      footer: { tagline: "Capturing the moments that matter most, in Guanacaste.", hours: "Mon–Sat · 9:00 a.m.–7:00 p.m.", rights: "All rights reserved.", hoursLabel: "Hours" },
+      footer: { tagline: "Capturing the moments that matter most, in Charlotte.", hours: "Mon–Sat · 9:00 a.m.–7:00 p.m.", rights: "All rights reserved.", hoursLabel: "Hours" },
     },
     es: {
       nav: { services: "Servicios", why: "Por Qué", process: "Proceso", testimonials: "Reseñas", faq: "Preguntas", contact: "Contacto", call: "Llame" },
       hero: {
-        eyebrow: "Capturando sus momentos en Guanacaste desde 2013",
+        eyebrow: "Capturando sus momentos en Charlotte desde 2013",
         title1: "Fotografía Hermosa para",
         title2: "Quinceañeras, Bodas y Familia",
-        subtitle: "Retratos atemporales, cobertura completa de eventos y sesiones de estudio que cuentan su historia — desde Tamarindo hasta cualquier rincón de Guanacaste. Fotógrafos bilingües. Consultas gratis.",
+        subtitle: "Retratos atemporales, cobertura completa de eventos y sesiones de estudio que cuentan su historia — en cualquier rincón de Charlotte y sus alrededores. Fotógrafos bilingües. Consultas gratis.",
         cta1: "Reserve su Sesión", cta2: "Llame Ahora",
         badges: ["Reserva en la Semana", "Bilingüe EN/ES", "Consulta Gratis", "Edición Profesional Incluida"],
         ratingTitle: "4.9 / 5", ratingSubtitle: "Más de 600 sesiones",
@@ -109,7 +109,7 @@ const photography: BusinessTemplate = {
         title: "Lo Que Capturamos", blurb: "Cada momento especial, bellamente guardado.",
         items: [
           { title: "Quinceañeras y Bodas", blurb: "Cobertura del día completo, momentos espontáneos y retratos impresionantes de su gran celebración." },
-          { title: "Familia y Recién Nacidos", blurb: "Retratos cálidos y naturales en casa, en estudio o en su playa favorita." },
+          { title: "Familia y Recién Nacidos", blurb: "Retratos cálidos y naturales en casa, en estudio o en su parque favorito." },
           { title: "Eventos y Retratos", blurb: "Cumpleaños, bautizos, graduaciones y fotos profesionales — hechos con cuidado." },
         ],
       },
@@ -134,18 +134,18 @@ const photography: BusinessTemplate = {
       testimonials: {
         title: "Lo Que Dicen Los Clientes",
         items: [
-          { name: "Gabriela L.", role: "Mamá de quinceañera, Santa Cruz", quote: "Cada foto de los quince años de mi hija es un tesoro. Capturaron emociones que nunca olvidaremos." },
-          { name: "Andrés y Melissa", role: "Recién casados, Playa Flamingo", quote: "Nuestra galería de boda es impresionante. Estaban en todo lado sin ser intrusivos, siempre listos." },
-          { name: "Teresa R.", role: "Mamá primeriza, Villarreal", quote: "La sesión de recién nacido fue muy delicada y paciente. Las fotos me sacan lágrimas de felicidad cada vez." },
+          { name: "Gabriela L.", role: "Mamá de quinceañera, East Charlotte", quote: "Cada foto de los quince años de mi hija es un tesoro. Capturaron emociones que nunca olvidaremos." },
+          { name: "Andrew y Melissa", role: "Recién casados, Matthews", quote: "Nuestra galería de boda es impresionante. Estaban en todos lados sin ser intrusivos, siempre listos." },
+          { name: "Teresa R.", role: "Mamá primeriza, Concord", quote: "La sesión de recién nacido fue muy delicada y paciente. Las fotos me sacan lágrimas de felicidad cada vez." },
         ],
       },
       faq: {
         title: "Preguntas Frecuentes",
         items: [
-          { q: "¿Cuánto cuestan las sesiones?", a: "Las sesiones de retrato desde ₡125 000; los paquetes de eventos y bodas desde ₡450 000. Cotizamos según sus necesidades." },
+          { q: "¿Cuánto cuestan las sesiones?", a: "Las sesiones de retrato desde $250; los paquetes de eventos y bodas desde $900. Cotizamos según sus necesidades." },
           { q: "¿Cuándo recibo mis fotos?", a: "Galerías de retrato en 1–2 semanas; bodas y eventos grandes en 3–4 semanas. Los adelantos llegan aún antes." },
-          { q: "¿Viajan para las sesiones?", a: "Sí — cubrimos Tamarindo y las playas y pueblos de Guanacaste, y viajamos a cualquier otro lugar de Costa Rica por una tarifa adicional." },
-          { q: "¿Podemos elegir el lugar?", a: "Por supuesto. Fotografiamos en casa, en nuestro estudio, en la playa o en cualquier lugar al aire libre que sea especial para usted." },
+          { q: "¿Viajan para las sesiones?", a: "Sí — cubrimos Charlotte y pueblos cercanos como Matthews, Concord y Gastonia, y viajamos a cualquier otro lugar de las Carolinas por una tarifa adicional." },
+          { q: "¿Podemos elegir el lugar?", a: "Por supuesto. Fotografiamos en casa, en nuestro estudio, en un parque o en cualquier lugar al aire libre que sea especial para usted." },
         ],
       },
       contact: {
@@ -155,7 +155,7 @@ const photography: BusinessTemplate = {
         pick: "— Elija un tipo de sesión —",
         services: ["Quinceañera", "Boda", "Retratos de familia", "Cobertura de evento", "Sesión de estudio"],
       },
-      footer: { tagline: "Capturando los momentos que más importan, en Guanacaste.", hours: "Lun a sáb · 9:00 a. m. – 7:00 p. m.", rights: "Todos los derechos reservados.", hoursLabel: "Horario" },
+      footer: { tagline: "Capturando los momentos que más importan, en Charlotte.", hours: "Lun a sáb · 9:00 a. m. – 7:00 p. m.", rights: "Todos los derechos reservados.", hoursLabel: "Horario" },
     },
   },
   category: "events",

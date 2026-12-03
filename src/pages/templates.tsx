@@ -21,13 +21,13 @@ export default function Templates() {
           {pick(
             lang,
             <>
-              Dozens of state-of-the-art bilingual templates built for the businesses Costa Rican entrepreneurs actually
+              Dozens of state-of-the-art bilingual templates built for the businesses Latino entrepreneurs in the US actually
               run. Preview live, then click <strong className="text-foreground">Customize</strong> to fill in a client's
               details, tune the copy, and save a draft with its preview link.
             </>,
             <>
               Decenas de plantillas bilingües de primer nivel, hechas para los negocios que de verdad tienen los
-              emprendedores costarricenses. Véalas en vivo y luego haga clic en{" "}
+              emprendedores latinos en Estados Unidos. Véalas en vivo y luego haga clic en{" "}
               <strong className="text-foreground">Personalizar</strong> para llenar los datos del cliente, ajustar los
               textos y crear un enlace de vista previa.
             </>,
@@ -64,9 +64,9 @@ export default function Templates() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {/* Costa Rican templates first; the real US businesses (kept as they are) last. */}
+        {/* The samples first; the real businesses that open in English (kept as they are) last. */}
         {[...TEMPLATES]
-          // The Secretaria section lives in the shared site, for Costa Rican clients.
+          // The Secretaria section lives in the shared site, for the Spanish-first samples.
           .filter((t) => !withSecretaria || (!t.siteVariant && t.defaultLang !== "en"))
           .sort((a, b) => Number(a.defaultLang === "en") - Number(b.defaultLang === "en")).map((t) => {
           const Icon = t.brand.heroIcon;
