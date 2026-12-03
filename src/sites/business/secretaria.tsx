@@ -1,14 +1,13 @@
-import { Bot, Check, Link2, MessageCircle, Phone } from "lucide-react";
+import { Bot, Check, Link2, Phone } from "lucide-react";
 import { pick } from "@/lib/i18n";
 import { SECRETARIA_LANGUAGES, SecretariaCard } from "@/sites/shared/secretaria-card";
 import { secretaryToken } from "@/sites/shared/secretary-converse";
-import { whatsappLink, WhatsAppButton } from "@/sites/shared/whatsapp";
 import type { SiteProps } from "./ui";
 
 /**
  * SECRETARIA IA — on a site whose template has it on (`secretaria`). Where it is shown decides
  * the card: a draft's preview link (`draftToken`) gets the live demo PLW runs (3 conversations
- * per link); the published site invites visitors to call or write; the editor and the gallery,
+ * per link); the published site invites visitors to call; the editor and the gallery,
  * which have no link to count conversations against, say where to try it.
  */
 export function SecretariaSection({ template, brand, lang, draftToken }: SiteProps & { draftToken?: string | null }) {
@@ -38,7 +37,7 @@ export function SecretariaSection({ template, brand, lang, draftToken }: SitePro
           </h2>
           <p className="lede sec-p">
             {published
-              ? pick(lang, `${brand.name}'s AI receptionist answers your call or message.`, `La recepcionista con IA de ${brand.name} atiende su llamada o mensaje.`)
+              ? pick(lang, `${brand.name}'s AI receptionist answers your call.`, `La recepcionista con IA de ${brand.name} atiende su llamada.`)
               : pick(lang, `Try her: talk to her as a customer of ${brand.name} would.`, `Pruébela: hable con ella como lo haría un cliente de ${brand.name}.`)}
           </p>
           <ul className="checks">
@@ -66,12 +65,6 @@ export function SecretariaSection({ template, brand, lang, draftToken }: SitePro
               <div className="sec-act">
                 {/* The number shows: on a computer a tel: link does nothing, so the visitor reads it. */}
                 <a href={brand.phoneHref} className="btn"><Phone /> {pick(lang, "Call", "Llamar al")} {brand.phone}</a>
-                <WhatsAppButton
-                  href={whatsappLink(brand, pick(lang, `Hi ${brand.name}! I have a question.`, `¡Hola ${brand.name}! Tengo una consulta.`))}
-                  className="btn wa"
-                >
-                  <MessageCircle /> WhatsApp
-                </WhatsAppButton>
               </div>
             </div>
           ) : (

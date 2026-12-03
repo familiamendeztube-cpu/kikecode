@@ -26,12 +26,12 @@ describe("the Secretaria IA section", () => {
     expect(html).not.toContain("Aquí va la Secretaria IA");
   });
 
-  it("invites visitors to call or write once published, with no demo", () => {
+  it("invites visitors to call once published, with no demo or WhatsApp", () => {
     const html = render({ ...barber, secretaria: true, plwSiteId: "11111111-1111-4111-8111-111111111111" });
     expect(html).toContain("Llámenos a cualquier hora");
     expect(html).toContain(`href="${barber.brand.phoneHref}"`);
     expect(html).toContain(`Llamar al ${barber.brand.phone}`);
-    expect(html).toContain("https://wa.me/");
+    expect(html).not.toContain("https://wa.me/");
     expect(html).not.toContain("/secretaria");
   });
 

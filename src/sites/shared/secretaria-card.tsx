@@ -19,7 +19,7 @@ import { Sparks } from "@/sites/shared/sparks";
 */
 
 const VOICE_ENDPOINT = "https://meagbbmittuhdgwnhvxa.supabase.co/functions/v1/plw-tourism-voice";
-const PLW_TEL = "tel:+50640106198";
+const PLW_TEL = "tel:+18884008759";
 const MIC_BLOCKED = "No se pudo usar el micrófono. Permita el micrófono en su navegador (ícono del candado en la barra de direcciones) y vuelva a intentar.";
 const INTERRUPTED = "La conversación se interrumpió. Intente de nuevo.";
 
