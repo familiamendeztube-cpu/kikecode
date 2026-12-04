@@ -306,6 +306,21 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .soc a:hover{background:var(--acc);color:var(--acc-ink)}
 .fcol{line-height:1.9}
 @media (max-width:620px){.cinfo li{grid-template-columns:1fr;gap:4px}.fcol{text-align:left!important}}
+
+.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 10%,#2a1405 0%,#0b0b0d 60%);transition:opacity .7s,visibility .7s}
+.gate.out{opacity:0;visibility:hidden}
+.gin{text-align:center;padding:24px;max-width:640px}
+.glogo{width:84px;height:84px;margin:0 auto 22px;display:block;animation:gfloat 3s ease-in-out infinite}
+.gk{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.gh{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
+.gh em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--acc)}
+.gp{color:var(--muted);margin-bottom:30px}
+.gbtn{position:relative;border:0;cursor:pointer;font:700 17px var(--display);padding:18px 34px;border-radius:999px;background:var(--acc);color:var(--acc-ink);box-shadow:0 20px 50px -14px rgba(255,122,26,.7)}
+.gpulse{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(255,122,26,.6);animation:gp 1.8s infinite}
+.gnote{font-size:13px;color:var(--muted);margin-top:16px}
+.glink{margin-top:10px;background:none;border:0;color:var(--fg);text-decoration:underline;cursor:pointer;font-size:14px;opacity:.8}
+@keyframes gp{70%{box-shadow:0 0 0 18px rgba(255,122,26,0)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0)}}
+@keyframes gfloat{50%{transform:translateY(-8px)}}
 </style>
 </head>
 <body>
@@ -430,6 +445,7 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
   <div class="fine"><span>© 2026 Quintero Delivery &amp; Moving Inc</span><span data-i="footFine"></span></div>
 </div></footer>
 
+<div class="gate" id="gate" role="dialog" aria-label="Welcome"><div class="gin"><svg class="glogo" aria-hidden="true"><use href="#logo"/></svg><p class="gk">Quintero Delivery &amp; Moving · Miami</p><h2 class="gh">Moving in Miami,<br><em>without the stress.</em></h2><p class="gp">212 Google reviews · BBB A+ · Free estimates</p><button type="button" class="gbtn" id="gate-en"><span class="gpulse"></span>Enter the site</button><p class="gnote">Our assistant will greet you out loud. Turn your sound on.</p><button type="button" class="glink" id="gate-es">Entrar en español</button></div></div>
 <a class="demo-tag" href="index.html" data-i="demo">← Propuesta para Quintero</a>
 
 <button class="ai-fab" type="button" data-open-ai aria-controls="ai"><span class="av"><svg aria-hidden="true"><use href="#logo"/></svg></span><span><span data-i="aiName"></span><small data-i="aiSub"></small></span></button>
@@ -459,8 +475,8 @@ const I18N = {"es": {"nav1": "Servicios", "nav2": "Proceso", "nav3": "Nosotros",
 const KB = [{"k": ["gratis", "free", "costo", "cost", "precio", "price", "cuanto", "how much", "estimad", "estimate", "cotiz", "quote", "cobran", "charge"], "es": "El estimado es gratis. Dígame de dónde a dónde, la fecha y qué va a mover, y Eric le da el precio, normalmente en pocas horas. O llame o envíe un texto al 786-238-0253.", "en": "The estimate is free. Tell me from where to where, the date and what's moving, and Eric gets you a price, usually within hours. Or call or text 786-238-0253."}, {"k": ["empac", "pack", "caja", "box", "envol", "wrap", "fragil"], "es": "Sí, empacamos. Envolvemos los muebles en plástico y mantas, protegemos lo frágil y organizamos las cajas por cuarto.", "en": "Yes, we pack. We wrap furniture in plastic and blankets, protect fragile items and organize boxes by room."}, {"k": ["area", "zona", "donde", "where", "miami", "broward", "doral", "hialeah", "kendall", "lauderdale", "cubren", "cover", "florida"], "es": "Hacemos mudanzas en Miami-Dade y Broward: Miami, Doral, Hialeah, Miami Gardens, Kendall, Miami Beach, Fort Lauderdale, Hollywood y más, y también a otras ciudades de la Florida.", "en": "We move across Miami-Dade and Broward: Miami, Doral, Hialeah, Miami Gardens, Kendall, Miami Beach, Fort Lauderdale, Hollywood and more, plus moves to other Florida cities."}, {"k": ["hoy", "today", "mañana", "tomorrow", "urgente", "urgent", "fin de semana", "weekend", "sabado", "saturday", "pronto", "soon", "disponib", "availab", "fecha", "date"], "es": "Muchas veces podemos el mismo día o al siguiente, según la agenda. Llame o envíe un texto al 786-238-0253 con la fecha y le confirmamos.", "en": "We can often do same day or next day, depending on the schedule. Call or text 786-238-0253 with your date and we will confirm."}, {"k": ["oficina", "office", "negocio", "business", "comercial", "commercial", "tienda", "store"], "es": "Sí, hacemos mudanzas comerciales: oficinas, tiendas y negocios, también en fines de semana.", "en": "Yes, we do commercial moves: offices, stores and businesses, on weekends too."}, {"k": ["armar", "arma", "desarm", "assembl", "cama", "bed", "closet", "mueble", "furniture", "entrega", "deliver"], "es": "Desarmamos y armamos camas, closets y mesas, y también hacemos entregas de muebles.", "en": "We take apart and reassemble beds, closets and tables, and we also do furniture deliveries."}, {"k": ["licencia", "license", "seguro", "insur", "usdot", "dot", "bbb", "confia", "trust", "reseñ", "review"], "es": "Quintero Delivery & Moving tiene USDOT 2454061, calificación A+ en el BBB y 212 reseñas en Google.", "en": "Quintero Delivery & Moving holds USDOT 2454061, an A+ BBB rating and 212 Google reviews."}, {"k": ["escalera", "stairs", "elevador", "elevator", "piso", "floor", "apartamento", "apartment"], "es": "No hay problema con escaleras o elevador. Solo díganos el piso y si hay elevador para darle un precio exacto.", "en": "Stairs or elevators are no problem. Just tell us the floor and whether there's an elevator so the price is exact."}, {"k": ["pago", "pay", "tarjeta", "card", "efectivo", "cash"], "es": "Aceptamos tarjeta de crédito y efectivo.", "en": "We accept credit cards and cash."}, {"k": ["hola", "hello", "hi", "buenas", "buenos"], "es": "¡Hola! ¿Se muda pronto? Cuénteme de dónde a dónde y la fecha.", "en": "Hi! Moving soon? Tell me from where to where and the date."}];
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  let lang = "es";
-  try { const s = localStorage.getItem("quintero-lang"); if (s === "en" || s === "es") lang = s; } catch (e) {}
+  let lang = "en";
+  try { const s = localStorage.getItem("quintero-lang2"); if (s === "en" || s === "es") lang = s; } catch (e) {}
   const t = (k) => (I18N[lang] && I18N[lang][k]) ?? I18N.es[k] ?? "";
   function apply() {
     document.documentElement.lang = lang;
@@ -474,7 +490,7 @@ const KB = [{"k": ["gratis", "free", "costo", "cost", "precio", "price", "cuanto
     document.title = t("title");
     renderSugs();
   }
-  $$(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("quintero-lang", lang); } catch (e) {} apply(); }));
+  $$(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("quintero-lang2", lang); } catch (e) {} apply(); }));
 
   // nav background after the hero
   const nav = $("#nav"), prog = $("#prog"); const onScroll = () => { nav.classList.toggle("solid", scrollY > 60); const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = "scaleX(" + (m > 0 ? Math.min(1, scrollY / m) : 0) + ")"; }; addEventListener("scroll", onScroll, { passive: true }); onScroll();
@@ -535,7 +551,8 @@ const KB = [{"k": ["gratis", "free", "costo", "cost", "precio", "price", "cuanto
   let autoOpen = false, pendingSay = null; const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null;
   const unlock = () => { if (pendingSay && !panel.hidden) { const x = pendingSay; pendingSay = null; browserSpeak(x); } };
   ["pointerdown", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, unlock, { passive: true }));
-  setTimeout(() => { if (!greeted && panel.hidden) { autoOpen = true; open(); } }, 2500);
+  const gate = $("#gate"); const enter = (l) => { if (l && l !== lang) { lang = l; apply(); } gate.classList.add("out"); setTimeout(() => gate.remove(), 700); autoOpen = true; open(); };
+  $("#gate-en").addEventListener("click", () => enter("en")); $("#gate-es").addEventListener("click", () => enter("es"));
   function close() { panel.hidden = true; $(".ai-fab").hidden = false; stopVoice(); }
   $$("[data-open-ai]").forEach((b) => b.addEventListener("click", open));
   $("#ai-close").addEventListener("click", close);
