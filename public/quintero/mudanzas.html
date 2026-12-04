@@ -329,7 +329,7 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .tilt3>*{transform:translateZ(22px)}
 @media (prefers-reduced-motion:reduce){.tilt3{transform:none!important;transition:none}.tilt3>*{transform:none}}
 /* hero 3D layer + guided tour */
-#hero3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.95}
+#hero3d{display:none;position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:.95}
 .tour-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:39;display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;font:600 14px var(--display);background:linear-gradient(135deg,var(--acc-2),var(--acc));color:var(--acc-ink);box-shadow:0 12px 34px -8px rgba(255,122,26,.75)}
 .tour-fab.hidden{display:none}
 .tour-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:41;display:flex;gap:10px}
