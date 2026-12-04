@@ -331,9 +331,9 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 #story .hero::before{opacity:calc(.16 * var(--scrim,1))}
 .caps{position:absolute;left:0;right:0;bottom:clamp(36px,9vh,90px);display:grid;place-items:center;z-index:2;pointer-events:none;padding:0 16px}
 .cap{grid-area:1/1;margin:0;max-width:24ch;text-align:center;font-size:clamp(1.5rem,3.4vw,2.9rem);font-weight:800;line-height:1.08;color:#fff;letter-spacing:-.01em;
- text-shadow:0 2px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);
+ text-shadow:0 2px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(24px);transition:opacity .18s ease-out,transform .25s ease-out;
  background:rgba(12,14,18,.38);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:18px 26px;border-radius:22px;border:1px solid rgba(255,255,255,.14)}
-.cap.on{opacity:1;transform:none}
+.cap.on{opacity:1;transform:none;transition:opacity .3s ease-out .06s,transform .45s cubic-bezier(.2,.8,.2,1) .06s}
 .cap .n{display:block;font-size:.8rem;letter-spacing:.24em;color:var(--acc);margin-bottom:8px;font-weight:700}
 html[lang=en] .cap .es,html:not([lang=en]) .cap .en{display:none}
 .sbar{position:absolute;left:50%;bottom:16px;width:min(240px,50vw);height:3px;transform:translateX(-50%);background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden;z-index:2;opacity:0;transition:opacity .4s}
@@ -370,7 +370,7 @@ html[lang=en] .cap .es,html:not([lang=en]) .cap .en{display:none}
 
 <main id="top">
 <div id="story"><section class="hero">
-  <img class="poster" src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263-1024x768.jpg" alt="">
+  <img class="poster" src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263.jpg" alt="">
   <canvas id="gl" aria-label="3D animation: the Quintero truck arrives and the crew moves a family into their new home"></canvas>
   <div class="caps"><p class="cap" data-a="0.1" data-b="0.2"><span class="n">01</span><span class="en">Your move starts the moment our truck turns onto your street.</span><span class="es">Su mudanza empieza cuando nuestro camión llega a su calle.</span></p><p class="cap" data-a="0.2" data-b="0.3"><span class="n">02</span><span class="en">Padded, strapped and loaded with care.</span><span class="es">Todo protegido, amarrado y cargado con cuidado.</span></p><p class="cap" data-a="0.31" data-b="0.58"><span class="n">03</span><span class="en">Every box goes to the right room.</span><span class="es">Cada caja va al cuarto correcto.</span></p><p class="cap" data-a="0.62" data-b="0.79"><span class="n">04</span><span class="en">Big furniture? Wrapped, rolled in and placed.</span><span class="es">¿Muebles grandes? Envueltos, entrados y colocados.</span></p><p class="cap" data-a="0.86" data-b="1.01"><span class="n">05</span><span class="en">Unpacked. Set up. Welcome home.</span><span class="es">Desempacado. Instalado. Bienvenido a casa.</span></p></div><div class="sbar"><i></i></div>
   <div class="hero-in g"><div class="wrap">
@@ -389,22 +389,22 @@ html[lang=en] .cap .es,html:not([lang=en]) .cap .en{display:none}
 
 <div class="marq" aria-hidden="true"><div><span>Mudanzas residenciales</span><span>Home moves</span><span>Mudanzas comerciales</span><span>Office moves</span><span>Empaque</span><span>Packing</span><span>Armado de muebles</span><span>Furniture assembly</span><span>Estimado gratis</span><span>Free estimates</span><span>Mudanzas residenciales</span><span>Home moves</span><span>Mudanzas comerciales</span><span>Office moves</span><span>Empaque</span><span>Packing</span><span>Armado de muebles</span><span>Furniture assembly</span><span>Estimado gratis</span><span>Free estimates</span></div></div>
 
-<div class="film" id="servicios"><section class="scene" aria-labelledby="s0h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263-1024x768.jpg" alt="" loading="eager"></div><span class="ghost" aria-hidden="true">01</span><p class="tag" data-i="s0tag"></p><article class="card"><p class="num">01 / 04</p><h2 id="s0h" data-i="s0h" data-html></h2><p data-i="s0p"></p><ul class="chips"><li data-i="s0c0"></li><li data-i="s0c1"></li><li data-i="s0c2"></li><li data-i="s0c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero17-1024x768.jpeg" alt="" loading="lazy"></div></section><section class="scene" aria-labelledby="s1h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-287-1024x768.jpg" alt="" loading="lazy"></div><span class="ghost" aria-hidden="true">02</span><p class="tag" data-i="s1tag"></p><article class="card"><p class="num">02 / 04</p><h2 id="s1h" data-i="s1h" data-html></h2><p data-i="s1p"></p><ul class="chips"><li data-i="s1c0"></li><li data-i="s1c1"></li><li data-i="s1c2"></li><li data-i="s1c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero12-1024x768.jpeg" alt="" loading="lazy"></div></section><section class="scene" aria-labelledby="s2h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-21-1024x576.jpg" alt="" loading="lazy"></div><span class="ghost" aria-hidden="true">03</span><p class="tag" data-i="s2tag"></p><article class="card"><p class="num">03 / 04</p><h2 id="s2h" data-i="s2h" data-html></h2><p data-i="s2p"></p><ul class="chips"><li data-i="s2c0"></li><li data-i="s2c1"></li><li data-i="s2c2"></li><li data-i="s2c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero11-1024x768.jpeg" alt="" loading="lazy"></div></section><section class="scene" aria-labelledby="s3h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo20.jpg" alt="" loading="lazy"></div><span class="ghost" aria-hidden="true">04</span><p class="tag" data-i="s3tag"></p><article class="card"><p class="num">04 / 04</p><h2 id="s3h" data-i="s3h" data-html></h2><p data-i="s3p"></p><ul class="chips"><li data-i="s3c0"></li><li data-i="s3c1"></li><li data-i="s3c2"></li><li data-i="s3c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-282-768x1024.jpg" alt="" loading="lazy"></div></section></div>
+<div class="film" id="servicios"><section class="scene" aria-labelledby="s0h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263.jpg" alt="" loading="eager"></div><span class="ghost" aria-hidden="true">01</span><p class="tag" data-i="s0tag"></p><article class="card"><p class="num">01 / 04</p><h2 id="s0h" data-i="s0h" data-html></h2><p data-i="s0p"></p><ul class="chips"><li data-i="s0c0"></li><li data-i="s0c1"></li><li data-i="s0c2"></li><li data-i="s0c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero17.jpeg" alt="" loading="lazy"></div></section><section class="scene" aria-labelledby="s1h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-287.jpg" alt="" loading="lazy"></div><span class="ghost" aria-hidden="true">02</span><p class="tag" data-i="s1tag"></p><article class="card"><p class="num">02 / 04</p><h2 id="s1h" data-i="s1h" data-html></h2><p data-i="s1p"></p><ul class="chips"><li data-i="s1c0"></li><li data-i="s1c1"></li><li data-i="s1c2"></li><li data-i="s1c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero12.jpeg" alt="" loading="lazy"></div></section><section class="scene" aria-labelledby="s2h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-21.jpg" alt="" loading="lazy"></div><span class="ghost" aria-hidden="true">03</span><p class="tag" data-i="s2tag"></p><article class="card"><p class="num">03 / 04</p><h2 id="s2h" data-i="s2h" data-html></h2><p data-i="s2p"></p><ul class="chips"><li data-i="s2c0"></li><li data-i="s2c1"></li><li data-i="s2c2"></li><li data-i="s2c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero11.jpeg" alt="" loading="lazy"></div></section><section class="scene" aria-labelledby="s3h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo20.jpg" alt="" loading="lazy"></div><span class="ghost" aria-hidden="true">04</span><p class="tag" data-i="s3tag"></p><article class="card"><p class="num">04 / 04</p><h2 id="s3h" data-i="s3h" data-html></h2><p data-i="s3p"></p><ul class="chips"><li data-i="s3c0"></li><li data-i="s3c1"></li><li data-i="s3c2"></li><li data-i="s3c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-282.jpg" alt="" loading="lazy"></div></section></div>
 
 <section class="inter">
-  <video autoplay muted loop playsinline preload="metadata" poster="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Segundomodulo_2025-980x822.png"><source src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Quintero-delivery-and-moving-137.mp4" type="video/mp4"></video>
+  <video autoplay muted loop playsinline preload="metadata" poster="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Segundomodulo_2025.png"><source src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Quintero-delivery-and-moving-137.mp4" type="video/mp4"></video>
   <div class="g"><h2 data-i="interH" data-html></h2><p data-i="interP"></p></div>
 </section>
 
 <section class="blk g" id="proceso"><div class="wrap">
   <div class="sh"><div><p class="k" data-i="procK"></p><h2 data-i="procH" data-html></h2></div><p data-i="procP"></p></div>
-  <div class="steps"><article class="step"><div class="im" data-n="01"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero40-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">01</span><h3 data-i="st0h"></h3><p data-i="st0p"></p></article><article class="step"><div class="im" data-n="02"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero38-768x1024.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">02</span><h3 data-i="st1h"></h3><p data-i="st1p"></p></article><article class="step"><div class="im" data-n="03"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero33-768x1024.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">03</span><h3 data-i="st2h"></h3><p data-i="st2p"></p></article><article class="step"><div class="im" data-n="04"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero34-768x1024.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">04</span><h3 data-i="st3h"></h3><p data-i="st3p"></p></article></div>
+  <div class="steps"><article class="step"><div class="im" data-n="01"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero40.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">01</span><h3 data-i="st0h"></h3><p data-i="st0p"></p></article><article class="step"><div class="im" data-n="02"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero38.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">02</span><h3 data-i="st1h"></h3><p data-i="st1p"></p></article><article class="step"><div class="im" data-n="03"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero33.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">03</span><h3 data-i="st2h"></h3><p data-i="st2p"></p></article><article class="step"><div class="im" data-n="04"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero34.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">04</span><h3 data-i="st3h"></h3><p data-i="st3p"></p></article></div>
 </div></section>
 
 <div class="g"><div class="wrap nums"><div><strong data-i="n0a" data-html></strong><span data-i="n0b"></span></div><div><strong data-i="n1a" data-html></strong><span data-i="n1b"></span></div><div><strong data-i="n2a" data-html></strong><span data-i="n2b"></span></div><div><strong data-i="n3a" data-html></strong><span data-i="n3b"></span></div></div></div>
 
 <section class="blk g" id="nosotros"><div class="wrap about">
-  <div class="pic"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Segundomodulo_2025-980x822.png" alt="" loading="lazy"></div>
+  <div class="pic"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Segundomodulo_2025.png" alt="" loading="lazy"></div>
   <div>
     <p class="k" data-i="aboutK"></p>
     <h2 data-i="aboutH" data-html></h2>
@@ -425,7 +425,7 @@ html[lang=en] .cap .es,html:not([lang=en]) .cap .en{display:none}
 </div></section>
 
 <section class="gal" aria-labelledby="galh"><div class="wrap"><p class="k" data-i="galK"></p><h2 id="galh" data-i="galH" data-html></h2></div>
-  <div class="gtrack"><div class="grow"><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.18-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.30-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.32-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.33-PM-2-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.34-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.35-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.36-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.37-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.38-PM-2-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.39-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.18-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.30-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.32-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.33-PM-2-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.34-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.35-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.36-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.37-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.38-PM-2-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.39-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div></div></div>
+  <div class="gtrack"><div class="grow"><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.18-PM-1.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.30-PM.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.32-PM.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.33-PM-2.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.34-PM.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.35-PM-1.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.36-PM.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.37-PM-1.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.38-PM-2.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.39-PM.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.18-PM-1.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.30-PM.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.32-PM.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.33-PM-2.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.34-PM.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.35-PM-1.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.36-PM.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.37-PM-1.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.38-PM-2.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.39-PM.jpeg" alt="" loading="lazy" decoding="async"></div></div></div>
 </section>
 
 <section class="blk g" id="faq"><div class="wrap faq">
@@ -532,26 +532,24 @@ const KB = [{"k": ["gratis", "free", "costo", "cost", "precio", "price", "cuanto
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce && window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    if (window.Lenis) { const lenis = new Lenis({ lerp: 0.09 }); lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add((tt) => lenis.raf(tt * 1000)); gsap.ticker.lagSmoothing(0); }
-    gsap.from(".hero-in .wrap > :not(h1)", { y: 46, opacity: 0, duration: 1.4, ease: "expo.out", stagger: 0.1, delay: 1.95, clearProps: "all" });
-    gsap.from(".nav > *", { y: -24, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.06, delay: 1.9, clearProps: "all" });
-    $$(".scene").forEach((sc) => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: sc, start: "top top", end: "+=140%", pin: true, scrub: 0.6 } });
-      tl.fromTo(sc.querySelector(".ph"), { clipPath: "inset(12% 10% 12% 10% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power2.out" }, 0)
-        .fromTo(sc.querySelector(".ph img"), { scale: 1.3 }, { scale: 1.02, duration: 3, ease: "none" }, 0)
-        .fromTo(sc.querySelector(".card"), { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.45)
-        .fromTo(sc.querySelector(".tag"), { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, duration: 0.6 }, 0.7)
-        .fromTo(sc.querySelector(".ghost"), { autoAlpha: 0, yPercent: 30 }, { autoAlpha: 1, yPercent: -18, duration: 2.6, ease: "none" }, 0.4)
-        .fromTo(sc.querySelector(".num"), { "--p": "0%" }, { "--p": "100%", duration: 2.4, ease: "none" }, 0.6)
-        .fromTo(sc.querySelectorAll(".chips li"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.08 }, 0.95)
-        .fromTo(sc.querySelector(".inset"), { autoAlpha: 0, y: 90, rotate: 4 }, { autoAlpha: 1, y: 0, rotate: 0, duration: 0.9, ease: "power3.out" }, 0.9)
-        .to({}, { duration: 0.6 });
+    gsap.from(".hero-in .wrap > :not(h1)", { y: 46, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.08, delay: 1.95, clearProps: "all" });
+    gsap.from(".nav > *", { y: -24, opacity: 0, duration: 0.8, ease: "power3.out", stagger: 0.06, delay: 1.9, clearProps: "all" });
+    $(".scene").forEach((sc) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: sc, start: "top top", end: "+=90%", pin: true, scrub: 0.6 } });
+      tl.fromTo(sc.querySelector(".ph"), { clipPath: "inset(4% 3% 4% 3% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power2.out" }, 0)
+        .fromTo(sc.querySelector(".ph img"), { scale: 1.14 }, { scale: 1.02, duration: 3, ease: "none" }, 0)
+        .fromTo(sc.querySelector(".card"), { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.3)
+        .fromTo(sc.querySelector(".tag"), { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, duration: 0.6 }, 0.5)
+        .fromTo(sc.querySelector(".ghost"), { autoAlpha: 0, yPercent: 30 }, { autoAlpha: 1, yPercent: -18, duration: 2.6, ease: "none" }, 0.3)
+        .fromTo(sc.querySelector(".num"), { "--p": "0%" }, { "--p": "100%", duration: 2.4, ease: "none" }, 0.45)
+        .fromTo(sc.querySelectorAll(".chips li"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.08 }, 0.7)
+        .fromTo(sc.querySelector(".inset"), { autoAlpha: 0, y: 90, rotate: 4 }, { autoAlpha: 1, y: 0, rotate: 0, duration: 0.9, ease: "power3.out" }, 0.7);
     });
-    gsap.fromTo(".inter h2", { scale: 0.86, opacity: 0.2 }, { scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: ".inter", start: "top 80%", end: "center center", scrub: true } });
-    $$(".sh > *,.step,.nums div,.about .pic,.about > div > *,.faq > div:first-child,details,.contact .in > *,footer .giant").forEach((el) => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
-    gsap.fromTo(".about .pic img", { scale: 1.2 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: true } });
+    $(".sh > *,.step,.nums div,.about .pic,.about > div > *,.faq > div:first-child,details,.contact .in > *,footer .giant").forEach((el) => {
+      gsap.from(el, { y: 24, opacity: 0, duration: 0.45, ease: "power3.out", clearProps: "all", scrollTrigger: { trigger: el, start: "top 85%", once: true } });
+    });
     // big headlines rise out of a mask
-    $$(".sh h2,.about h2,.faq h2,.contact h2").forEach((h) => gsap.fromTo(h, { clipPath: "inset(0 0 100% 0)", yPercent: 28 }, { clipPath: "inset(0 0 -20% 0)", yPercent: 0, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: h, start: "top 88%" } }));
+    $(".sh h2,.about h2,.faq h2,.contact h2").forEach((h) => gsap.fromTo(h, { clipPath: "inset(0 0 100% 0)", yPercent: 28 }, { clipPath: "inset(0 0 -20% 0)", yPercent: 0, duration: 0.6, ease: "power4.out", clearProps: "clipPath", scrollTrigger: { trigger: h, start: "top 85%", once: true } }));
     // the numbers count up the first time they appear
     $$(".nums strong").forEach((el) => {
       const tn = [...el.childNodes].find((n) => n.nodeType === 3 && /\d/.test(n.nodeValue)); if (!tn) return;
@@ -566,10 +564,10 @@ const KB = [{"k": ["gratis", "free", "costo", "cost", "precio", "price", "cuanto
   const history = []; let voiceOn = true, busy = false, greeted = false;
   let sampleP = null, dictP = null, dict = null, said = "", wired = false;
   const capa = (n) => (window.claude && typeof window.claude.use === "function") ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
-  function open() { panel.hidden = false; $(".ai-fab").hidden = true; if (!sampleP) { sampleP = capa("sample"); dictP = capa("dictation"); dictP.then((d) => { if (d) { dict = d; $("#ai-mic").hidden = false; } }); } if (SR) $("#ai-mic").hidden = false; if (!greeted) { greeted = true; bot(t("aiHello"), true); } if (!autoOpen) setTimeout(() => input.focus(), 50); autoOpen = false; }
-  let autoOpen = false; const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null;
+  function open() { panel.hidden = false; $(".ai-fab").hidden = true; if (!sampleP) { sampleP = capa("sample"); dictP = capa("dictation"); dictP.then((d) => { if (d) { dict = d; $("#ai-mic").hidden = false; } }); } if (SR) $("#ai-mic").hidden = false; if (!greeted) { greeted = true; bot(t("aiHello"), true); } setTimeout(() => input.focus(), 50); }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null;
   window.QuinteroVoice.warmGreeting(t("aiHello"), lang);
-  const gate = $("#gate"); const enter = (l) => { if (l && l !== lang) { lang = l; apply(); } gate.classList.add("out"); setTimeout(() => gate.remove(), 700); autoOpen = true; open(); };
+  const gate = $("#gate"); const enter = (l) => { if (l && l !== lang) { lang = l; apply(); } gate.classList.add("out"); setTimeout(() => gate.remove(), 700); if (!greeted) { greeted = true; bot(t("aiHello"), true); } window.QuinteroVoice.speak(t("aiHello"), lang); };
   $("#gate-en").addEventListener("click", () => enter("en")); $("#gate-es").addEventListener("click", () => enter("es"));
   function close() { panel.hidden = true; $(".ai-fab").hidden = false; stopVoice(); }
   $$("[data-open-ai]").forEach((b) => b.addEventListener("click", open));
@@ -647,10 +645,10 @@ const KB = [{"k": ["gratis", "free", "costo", "cost", "precio", "price", "cuanto
     if (p !== last) {
       last = p;
       if (window.TRUCK3D) window.TRUCK3D.setProgress(p);
+      /* hero text leaves by movement only — no scroll-linked opacity anywhere */
       const f = Math.max(0, 1 - p / 0.07);
-      hin.style.opacity = f; hin.style.transform = "translateY(" + (-60 * (1 - f)) + "px)"; hin.style.pointerEvents = f < 0.3 ? "none" : "";
-      if (cue) cue.style.opacity = f;
-      hero.style.setProperty("--scrim", (0.25 + 0.75 * f).toFixed(3));
+      hin.style.transform = "translateY(" + (-125 * (1 - f)).toFixed(1) + "%)"; hin.style.pointerEvents = f < 0.3 ? "none" : "";
+      if (cue) cue.style.transform = "translateY(" + (40 * (1 - f)).toFixed(1) + "px)";
       caps.forEach((c) => c.classList.toggle("on", p >= +c.dataset.a && p < +c.dataset.b));
       bar.classList.toggle("on", p > 0.06 && p < 0.995); bi.style.transform = "scaleX(" + p.toFixed(4) + ")";
       if (window.TRUCK3D) window.TRUCK3D.setActive(r.bottom > 0 && r.top < innerHeight);
@@ -677,14 +675,14 @@ const lowPower = matchMedia("(max-width: 767px)").matches;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(devicePixelRatio, lowPower ? 1.5 : 1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.82;
+renderer.toneMappingExposure = 0.9;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-scene.environmentIntensity = 0.45;
+scene.environmentIntensity = 0.7;
 const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 400);
 
 /* ---------- procedural textures ---------- */
@@ -695,7 +693,7 @@ function canvasTex(w, h, draw, { repeat = [1, 1], color = true } = {}) {
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat);
   if (color) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 8;
+  t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy());
   return t;
 }
 function noise(x, w, h, amt, seed) {
@@ -1066,12 +1064,12 @@ J.gripL = joint("gripL", J.wrL, 0.006, -0.085, 0.03); J.gripR = joint("gripR", J
 // tools
 
 /* ================= lights + sky ================= */
-const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x6b5a45, 0.9); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xfff1dc, 2.6);
+const hemi = new THREE.HemisphereLight(0xcfe3ff, 0x6b5a45, 1.1); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.4);
 sun.position.set(-14, 22, 16); sun.target.position.set(3, 0, -1);
-sun.castShadow = true; sun.shadow.mapSize.set(lowPower ? 1024 : 2048, lowPower ? 1024 : 2048);
+sun.castShadow = true; sun.shadow.mapSize.set(lowPower ? 2048 : 4096, lowPower ? 2048 : 4096);
 Object.assign(sun.shadow.camera, { left: -22, right: 22, top: 16, bottom: -16, near: 1, far: 70 });
-sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.04; sun.shadow.radius = 6;
 scene.add(sun, sun.target);
 const skyMat = new THREE.MeshBasicMaterial({ map: T.sky, side: THREE.BackSide, fog: false, depthWrite: false });
 const sky = new THREE.Mesh(new THREE.SphereGeometry(180, 32, 16), skyMat); scene.add(sky);

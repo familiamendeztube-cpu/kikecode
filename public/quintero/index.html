@@ -73,7 +73,7 @@ section.blk{padding-block:clamp(72px,10vw,130px)}
 .end .ctas{justify-content:center}
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .45s ease-out,transform .45s ease-out}
 .rv.in{opacity:1;transform:none}
 /* 3D tilt card */
 .tilt3{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform;position:relative}
@@ -86,8 +86,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 /* guided tour button */
 .tour-fab{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;font:600 14px var(--display);background:linear-gradient(135deg,var(--acc-2),var(--acc));color:var(--acc-ink);box-shadow:0 12px 34px -8px rgba(255,122,26,.75)}
 .tour-fab.hidden{display:none}
-.tour-bar{position:fixed;right:18px;bottom:18px;z-index:41;display:flex;gap:10px}
-.tour-bar button{padding:11px 18px;border-radius:999px;border:0;cursor:pointer;font:600 13px var(--display);background:rgba(10,11,13,.9);color:var(--fg);box-shadow:0 0 0 1px var(--line) inset;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tour-bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:41;display:flex;gap:10px;padding:8px;border-radius:999px;background:rgba(10,11,13,.9);box-shadow:0 0 0 1px var(--line) inset,0 14px 34px -12px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.tour-bar button{padding:10px 18px;border-radius:999px;border:0;cursor:pointer;font:600 13px var(--display);background:rgba(255,244,225,.08);color:var(--fg)}
+.tour-bar button:hover{background:rgba(255,244,225,.16)}
 @media (max-width:900px){.grid3,.grid2,.show,.steps{grid-template-columns:1fr}.top small{display:none}}
 </style>
 </head>
@@ -99,8 +100,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </header>
 
 <section class="hero">
-  <canvas id="hero3d" aria-label="Animación 3D: el camión de Quintero llega con cajas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
-  <div class="bg" style="opacity:.28"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263-1024x768.jpg" alt=""></div>
+  <canvas id="hero3d" aria-label="Animación 3D: el camión de Quintero llega con cajas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  <div class="bg" style="opacity:.28"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263.jpg" alt=""></div>
   <div class="wrap">
     <p class="k" data-i="hK"></p>
     <h1 data-i="hH" data-html></h1>
@@ -127,7 +128,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </div></section>
 
 <section class="blk" style="padding-top:0"><div class="wrap show">
-  <a class="pic rv" href="mudanzas.html"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Segundomodulo_2025-980x822.png" alt="" loading="lazy"><span data-i="sTag"></span></a>
+  <a class="pic rv" href="mudanzas.html"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Segundomodulo_2025.png" alt="" loading="lazy"><span data-i="sTag"></span></a>
   <div class="rv">
     <p class="k" data-i="sK"></p><h3 data-i="sH" data-html></h3><p data-i="sP"></p>
     <div class="ctas"><a class="btn btn-acc" href="mudanzas.html" data-i="sCta"></a><a class="btn btn-line" href="truck.html" data-i="tCta"></a><a class="btn btn-line" href="profesional.html" data-i="pCta"></a></div>
@@ -167,8 +168,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 <button class="tour-fab" id="tour-btn" type="button">▶ <span data-i="tour">Ver presentación</span></button>
 <div class="tour-bar" id="tour-bar" hidden><button type="button" id="tour-pause">Pausa</button><button type="button" id="tour-skip">Saltar »</button></div>
 <script src="voice.js"></script>
-
-<script src="voice.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 /* Hero 3D: stylized Quintero truck with stacked boxes, soft light, camera drift,
@@ -202,12 +201,31 @@ ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = !mobile;
 scene.add(ground);
 
-/* truck: cab + box + wheels, Quintero orange */
+/* truck: cab + windshield + glass + QUINTERO box + wheels, parked on the RIGHT
+   side of the hero so it never sits behind the headline text. */
 const truck = new THREE.Group();
-const orange = new THREE.MeshStandardMaterial({ color: 0xff7a1a, roughness: 0.4, metalness: 0.1 });
-const dark = new THREE.MeshStandardMaterial({ color: 0x1d2b3e, roughness: 0.6 });
-const white = new THREE.MeshStandardMaterial({ color: 0xf5f4f0, roughness: 0.4 });
-const tireM = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.95 });
+const orange = new THREE.MeshStandardMaterial({ color: 0xff7a1a, roughness: 0.35, metalness: 0.15 });
+const dark = new THREE.MeshStandardMaterial({ color: 0x161c26, roughness: 0.5, metalness: 0.2 });
+const glass = new THREE.MeshStandardMaterial({ color: 0x9fc4dd, roughness: 0.08, metalness: 0.4, transparent: true, opacity: 0.85 });
+const tireM = new THREE.MeshStandardMaterial({ color: 0x121212, roughness: 0.95 });
+const rimM = new THREE.MeshStandardMaterial({ color: 0xd8d8d8, roughness: 0.25, metalness: 0.8 });
+/* box side texture: QUINTERO DELIVERY & MOVING livery, drawn once */
+const lv = document.createElement("canvas"); lv.width = 1024; lv.height = 512;
+const g2 = lv.getContext("2d");
+g2.fillStyle = "#f5f4f0"; g2.fillRect(0, 0, 1024, 512);
+g2.fillStyle = "#ff7a1a"; g2.fillRect(0, 396, 1024, 34); g2.fillRect(0, 0, 1024, 18);
+g2.fillStyle = "#161c26"; g2.font = "800 118px Manrope, Arial, sans-serif";
+g2.textAlign = "center"; g2.textBaseline = "middle";
+g2.fillText("QUINTERO", 512, 200);
+g2.font = "600 54px Manrope, Arial, sans-serif"; g2.fillStyle = "#ff7a1a";
+g2.fillText("DELIVERY & MOVING", 512, 292);
+g2.font = "500 36px Manrope, Arial, sans-serif"; g2.fillStyle = "#6b7684";
+g2.fillText("(786) 238-0253", 512, 352);
+const lvTex = new THREE.CanvasTexture(lv);
+lvTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+lvTex.colorSpace = THREE.SRGBColorSpace;
+const boxM = new THREE.MeshStandardMaterial({ map: lvTex, roughness: 0.5 });
+const boxPlain = new THREE.MeshStandardMaterial({ color: 0xf5f4f0, roughness: 0.5 });
 function part(geo, mat, x, y, z, parent = truck) {
   const m = new THREE.Mesh(geo, mat);
   m.position.set(x, y, z);
@@ -215,16 +233,39 @@ function part(geo, mat, x, y, z, parent = truck) {
   parent.add(m);
   return m;
 }
-part(new THREE.BoxGeometry(1.6, 1.1, 1.9), orange, 1.75, 0.95, 0);            // cab
-part(new THREE.BoxGeometry(0.12, 0.55, 1.5), dark, 0.98, 1.25, 0);            // windshield
-part(new THREE.BoxGeometry(3.4, 1.7, 2), white, -0.85, 1.25, 0);              // cargo box
-part(new THREE.BoxGeometry(3.42, 0.25, 2.02), orange, -0.85, 2.2, 0);         // orange stripe
+/* cab (right end = front) */
+part(new THREE.BoxGeometry(1.5, 1.15, 1.9), orange, 1.9, 1.02, 0);            // cab body
+part(new THREE.BoxGeometry(0.1, 0.5, 1.5), glass, 2.62, 1.32, 0);             // windshield
+part(new THREE.BoxGeometry(0.7, 0.34, 1.7), glass, 2.05, 1.42, 0);            // roof glass band
+part(new THREE.BoxGeometry(0.5, 0.22, 1.7), dark, 2.62, 0.55, 0);             // grille + bumper
+part(new THREE.BoxGeometry(1.7, 0.16, 2.05), dark, 1.2, 0.5, 0);              // chassis
+/* cargo box with livery on both long sides */
+part(new THREE.BoxGeometry(3.3, 1.75, 2), boxPlain, -0.7, 1.32, 0);
+[-1, 1].forEach((s) => {
+  const side = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.65), boxM);
+  side.position.set(-0.7, 1.32, s * 1.01);
+  if (s === 1) side.rotation.y = Math.PI;
+  truck.add(side);
+});
+part(new THREE.BoxGeometry(3.34, 0.18, 2.04), orange, -0.7, 2.28, 0);         // roof edge
+/* wheels: tire + rim, rear pair doubled */
 const wheels = [];
-[[-1.7, -0.85], [1.5, -0.85], [-1.7, 0.85], [1.5, 0.85]].forEach(([x, z]) => {
-  const w = part(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 20), tireM, x, 0.42, z);
-  w.rotation.x = Math.PI / 2;
+[[1.95, -0.86], [1.95, 0.86], [-1.35, -0.86], [-1.35, 0.86], [-0.55, -0.86], [-0.55, 0.86]].forEach(([x, z]) => {
+  const w = new THREE.Group();
+  const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.3, 24), tireM);
+  tire.rotation.x = Math.PI / 2;
+  tire.castShadow = !mobile;
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.32, 16), rimM);
+  rim.rotation.x = Math.PI / 2;
+  w.add(tire, rim);
+  w.position.set(x, 0.44, z);
+  truck.add(w);
   wheels.push(w);
 });
+/* right side of the frame, clear of the headline; smaller on phones */
+const restX = mobile ? 1.15 : 2.35;
+truck.scale.setScalar(mobile ? 0.62 : 0.92);
+truck.position.set(restX + 6, 0, 0);
 scene.add(truck);
 
 /* stacked boxes behind the truck */
@@ -275,10 +316,14 @@ function tick() {
   // scroll-driven move: pull back and rise into the next section
   camera.position.z = 7 + scrollP * 3;
   camera.position.y += scrollP * 1.4;
-  camera.lookAt(0, 0.9 + scrollP * 0.6, 0);
-  truck.position.x = reduce ? 0 : Math.sin(t * 0.35) * 0.08;
-  truck.rotation.y = reduce ? 0 : Math.sin(t * 0.22) * 0.015;
-  if (!reduce) wheels.forEach((w) => { w.rotation.y += 0.015; });
+  camera.lookAt(-0.9, 0.9 + scrollP * 0.6, 0);
+  /* slow drive-in from the right, then a gentle idle */
+  const arrive = Math.min(1, t / 5);
+  const ease = 1 - Math.pow(1 - arrive, 3);
+  truck.position.x = reduce ? restX : restX + (1 - ease) * 6;
+  truck.position.y = reduce || arrive >= 1 ? 0 : Math.sin(t * 9) * 0.012 * (1 - ease);
+  truck.rotation.y = reduce ? 0 : Math.sin(t * 0.22) * 0.012;
+  if (!reduce) wheels.forEach((w) => { w.rotation.z -= arrive < 1 ? 0.14 : 0.012; });
   boxes.forEach((b, i) => { if (!reduce) b.rotation.z = Math.sin(t * 0.5 + i) * 0.012; });
   renderer.render(scene, camera);
 }
