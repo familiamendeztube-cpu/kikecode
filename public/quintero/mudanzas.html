@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quintero Delivery &amp; Moving | Mudanzas en Miami</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Mudanzas residenciales y comerciales en Miami. Empaque, carga, transporte y armado de muebles. Estimado gratis. 786-238-0253.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a cinematic scroll built from real footage. Video hero, then one pinned
+   full-bleed photo per service that zooms and wipes in while its card slides over,
+   a video interlude, process, company, FAQ, contact. One dark look on purpose. */
+:root{
+  --ink:#0a0b0d; --ink-2:#111317; --panel:rgba(14,15,18,.72); --line:rgba(255,244,225,.13);
+  --fg:#f5f0e8; --muted:#a8a298; --acc:#ff7a1a; --acc-2:#ffa45c; --acc-ink:#1d0d02;
+  --display:"Manrope","Inter",system-ui,sans-serif; --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc-2);outline-offset:3px;border-radius:8px}
+.g{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.k{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.035em;line-height:1.02;margin:0;text-wrap:balance}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--acc-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;border-radius:999px;padding:14px 24px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-acc{position:relative;overflow:hidden}
+.btn-acc::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.btn-acc:hover::after{transform:translateX(120%)}
+::selection{background:var(--acc);color:var(--acc-ink)}
+html{scrollbar-width:thin;scrollbar-color:rgba(255,244,225,.22) transparent}
+.btn-acc{background:linear-gradient(180deg,var(--acc-2),var(--acc));color:var(--acc-ink);box-shadow:0 14px 34px -14px var(--acc)}
+.btn-line{background:rgba(255,244,225,.06);box-shadow:0 0 0 1px rgba(255,244,225,.26) inset;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* intro curtain, progress line, film grain */
+.loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;animation:ldOut .9s cubic-bezier(.76,0,.24,1) 1.55s forwards}
+.loader .in{display:grid;justify-items:center;gap:18px}
+.loader svg{width:84px;height:84px;animation:ldPop .9s cubic-bezier(.2,.9,.2,1) both}
+.loader b{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.34em;padding-left:.34em;animation:ldUp .8s .15s cubic-bezier(.2,.9,.2,1) both}
+.loader i{display:block;width:160px;height:1px;background:rgba(255,244,225,.14);position:relative;overflow:hidden}
+.loader i::after{content:"";position:absolute;inset:0;background:var(--acc);transform-origin:left;animation:ldBar 1.4s cubic-bezier(.6,0,.2,1) both}
+@keyframes ldPop{from{opacity:0;transform:scale(.7)}}
+@keyframes ldUp{from{opacity:0;transform:translateY(14px)}}
+@keyframes ldBar{from{transform:scaleX(0)}}
+@keyframes ldOut{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:60;background:linear-gradient(90deg,var(--acc),var(--acc-2));transform-origin:left;transform:scaleX(0);pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:55;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:14px;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;transition:background .4s,box-shadow .4s}
+.nav.solid{background:rgba(10,11,13,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.brand svg{width:44px;height:44px;flex:none}
+.brand b{display:block;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:.14em;line-height:1}
+.brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-top:5px}
+.links{display:flex;gap:2px}
+.links a{padding:8px 13px;border-radius:999px;text-decoration:none;color:#d9d3c9;font-size:14px}
+.links a:hover{background:rgba(255,244,225,.08);color:var(--fg)}
+.lang{display:flex;padding:3px;border-radius:999px;box-shadow:0 0 0 1px var(--line) inset;background:rgba(10,11,13,.4)}
+.lang button{border:0;background:none;cursor:pointer;padding:6px 11px;border-radius:999px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+.nav .btn{padding:11px 18px;font-size:14px}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 80% 20%,transparent 40%,rgba(10,11,13,.55) 100%),linear-gradient(180deg,rgba(10,11,13,.6) 0%,rgba(10,11,13,.12) 32%,rgba(10,11,13,.62) 72%,var(--ink) 100%),linear-gradient(90deg,rgba(10,11,13,.8),rgba(10,11,13,0) 68%)}
+.hero-in{width:100%;padding-top:140px;padding-bottom:clamp(40px,7vh,80px);position:relative;z-index:1}
+.hero::before{content:"";position:absolute;z-index:0;left:-12%;bottom:-18%;width:min(60vw,820px);height:min(60vw,820px);border-radius:50%;background:radial-gradient(closest-side,var(--acc),transparent 72%);opacity:.16;filter:blur(30px);animation:breathe 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes breathe{to{opacity:.26;transform:translate(8%,-6%) scale(1.1)}}
+.hero h1 .w{display:inline-block;will-change:transform}
+.hero h1{font-size:clamp(2.8rem,7.6vw,7rem);font-weight:800;max-width:13ch;margin:18px 0 0;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+.hero h1 em{display:inline-block;padding-right:.08em}
+.cue{position:absolute;right:max(26px,5vw);bottom:112px;display:grid;justify-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.cue i{display:block;width:1px;height:44px;background:rgba(255,244,225,.2);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:0;width:100%;height:45%;background:var(--acc-2);animation:cue 1.9s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes cue{from{transform:translateY(-110%)}to{transform:translateY(240%)}}
+.hero p.lead{font-size:clamp(1.05rem,1.5vw,1.25rem);color:#ddd6cb;max-width:52ch;margin:24px 0 32px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.trust{display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,48px);margin-top:clamp(36px,6vh,64px);padding-top:22px;border-top:1px solid var(--line)}
+.trust div{font-size:13.5px;color:var(--muted);max-width:22ch}
+.trust strong{display:block;color:var(--fg);font-family:var(--display);font-size:1.15rem;letter-spacing:-.02em}
+.trust div{position:relative;padding-left:16px}
+.trust div::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc);margin-right:10px;vertical-align:middle;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* marquee */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding-block:18px;white-space:nowrap}
+.marq div{display:inline-flex;gap:48px;animation:marq 38s linear infinite;font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.6vw,2rem);letter-spacing:-.02em}
+.marq span::after{content:"✦";color:var(--acc);margin-left:48px;font-size:.7em;vertical-align:middle}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* services film */
+.film{position:relative}
+.scene{position:relative;height:100svh;overflow:hidden}
+.scene .ph{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 0 0 0)}
+.scene .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);will-change:transform}
+.scene .ph img,.scene .inset img,.step .im img,.about .pic img,.contact .bg img{filter:saturate(1.1) contrast(1.06) brightness(.96)}
+.scene .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(110% 100% at 50% 45%,transparent 55%,rgba(10,11,13,.55) 100%),linear-gradient(90deg,rgba(10,11,13,.82) 0%,rgba(10,11,13,.35) 50%,rgba(10,11,13,.1) 100%),linear-gradient(0deg,rgba(10,11,13,.55),transparent 40%)}
+.scene .card{position:absolute;left:max(20px,5vw);top:50%;transform:translateY(-50%);width:min(480px,calc(100% - 40px));padding:30px 30px 26px;border-radius:22px;background:var(--panel);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px var(--line),0 40px 90px -40px #000}
+.scene .num{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--acc-2);display:flex;align-items:center;gap:14px}
+.scene .num::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--acc-2) var(--p,0%),rgba(255,244,225,.16) var(--p,0%))}
+.scene .ghost{position:absolute;right:max(20px,5vw);top:150px;font-family:var(--display);font-weight:800;font-size:clamp(8rem,15vw,14rem);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(255,244,225,.42);pointer-events:none;user-select:none}
+.scene .card::before{content:"";position:absolute;left:30px;right:30px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--acc-2),transparent);opacity:.7}
+.scene h2{font-size:clamp(2rem,3.6vw,3.1rem);font-weight:800;margin:14px 0 12px}
+.scene p{margin:0 0 18px;color:#d3ccc1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{font-size:13px;padding:6px 12px;border-radius:999px;box-shadow:0 0 0 1px var(--line) inset;color:#e2dcd2}
+.scene .inset{position:absolute;right:max(20px,5vw);bottom:clamp(28px,8vh,80px);width:min(300px,30vw);aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,244,225,.22),0 0 0 7px rgba(10,11,13,.35),0 40px 80px -30px #000}
+.scene .inset img{width:100%;height:100%;object-fit:cover}
+.scene .tag{position:absolute;right:max(20px,5vw);top:110px;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:var(--panel);box-shadow:0 0 0 1px var(--line)}
+.scene .tag::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
+
+/* video interlude */
+.inter{position:relative;height:110svh;overflow:hidden;display:grid;place-items:center;text-align:center;isolation:isolate}
+.inter video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.inter::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 60% at 50% 50%,rgba(10,11,13,.35),rgba(10,11,13,.85))}
+.inter h2{font-size:clamp(3rem,10vw,9rem);font-weight:800;line-height:.92}
+.inter p{max-width:46ch;margin:24px auto 0;color:#e2dcd2;font-size:1.1rem}
+
+/* sections */
+section.blk{padding-block:clamp(72px,11vw,140px)}
+.wrap{max-width:1200px;margin:0 auto}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:48px}
+.sh h2{font-size:clamp(2.2rem,4.8vw,3.8rem);font-weight:800}
+.sh p{color:var(--muted);margin:0;max-width:46ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.step .im{aspect-ratio:4/5;border-radius:18px;overflow:hidden;margin-bottom:18px;box-shadow:0 0 0 1px var(--line)}
+.step .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.step:hover .im img{transform:scale(1.06)}
+.step{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.step:hover{transform:translateY(-6px)}
+.step .im{position:relative}
+.step .im::before{content:attr(data-n);position:absolute;z-index:1;left:12px;top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--acc-2);padding:5px 9px;border-radius:999px;background:rgba(10,11,13,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px var(--line)}
+.step .n{font-family:var(--mono);font-size:12px;color:var(--acc-2);letter-spacing:.2em}
+.step h3{font-size:1.3rem;margin:8px 0 6px;letter-spacing:-.02em}
+.step .im{position:relative}
+.step .im::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,11,13,.5),transparent 45%);pointer-events:none}
+.step p{margin:0;color:var(--muted);font-size:15px}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.nums div{padding:34px 24px;border-left:1px solid var(--line)}
+.nums div:first-child{border-left:0}
+.nums strong{display:block;font-family:var(--display);font-size:clamp(2.4rem,4.6vw,3.8rem);letter-spacing:-.04em;line-height:1}
+.nums span{color:var(--muted);font-size:14px}
+.nums div{transition:background .4s}
+.nums div:hover{background:rgba(255,244,225,.03)}
+.nums strong{margin-bottom:10px}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.about .pic{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.about .pic img{width:100%;height:100%;object-fit:cover}
+.about h2{font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:800;margin:14px 0 20px}
+.about p{color:#d3ccc1;margin:0 0 16px;max-width:52ch}
+.about .quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,2.3vw,1.85rem);line-height:1.25;color:var(--fg);margin:26px 0 0;padding-left:18px;border-left:2px solid var(--acc);max-width:30ch}
+.about .quote::before{content:"\201C";color:var(--acc-2);margin-right:2px}
+.about .quote::after{content:"\201D";color:var(--acc-2);margin-left:2px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-radius:16px;overflow:hidden;margin-top:28px}
+.facts div{background:var(--ink-2);padding:16px 18px}
+.facts small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.facts b{font-weight:600}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.areas li{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(255,244,225,.05);box-shadow:0 0 0 1px var(--line) inset}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,80px)}
+.faq h2{font-size:clamp(2.2rem,4.6vw,3.6rem);font-weight:800}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary:hover{color:var(--acc-2)}
+summary{transition:color .25s;cursor:pointer;list-style:none;font-weight:600;font-size:1.08rem;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--acc-2);font-size:20px;line-height:1;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:12px 0 0}
+.contact{position:relative;overflow:hidden;isolation:isolate}
+.contact .bg{position:absolute;inset:0;z-index:-2}
+.contact .bg img,.contact .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,11,13,.92) 0%,rgba(10,11,13,.7) 55%,rgba(10,11,13,.45))}
+.contact .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:clamp(32px,6vw,80px);align-items:center}
+.contact h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;margin:14px 0 18px}
+.contact p{color:#d8d1c6;max-width:44ch}
+.bignum{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.03em;margin:20px 0 6px;user-select:all}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:28px;border-radius:22px;background:var(--panel);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px var(--line),0 50px 100px -50px #000}
+.form label{display:grid;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;padding:13px 14px;border-radius:12px;border:0;background:rgba(0,0,0,.35);box-shadow:0 0 0 1px var(--line) inset;color:var(--fg)}
+.form textarea{min-height:84px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;box-shadow:0 0 0 1.5px var(--acc-2) inset}
+.form-msg{grid-column:1/-1;margin:0;min-height:1.2em;font-size:14px;color:var(--muted)}
+footer{padding-block:56px 40px;border-top:1px solid var(--line)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
+footer .giant{font-family:var(--display);font-weight:800;font-size:clamp(4rem,17vw,15rem);letter-spacing:-.05em;line-height:.85;margin:40px 0 24px;background:linear-gradient(180deg,rgba(255,244,225,.3),rgba(255,244,225,.02));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}
+.demo-tag{position:fixed;z-index:25;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:8px 12px;border-radius:999px;background:var(--panel);box-shadow:0 0 0 1px var(--line);text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+/* AI assistant */
+.ai-fab{position:fixed;z-index:40;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;border:0;cursor:pointer;background:var(--fg);color:var(--ink);box-shadow:0 20px 50px -18px rgba(0,0,0,.8);font-weight:600}
+.ai-fab .av{width:42px;height:42px;border-radius:50%;background:var(--ink);display:grid;place-items:center;position:relative}
+.ai-fab .av svg{width:30px;height:30px}
+.ai-fab .av::after{content:"";position:absolute;right:0;bottom:2px;width:11px;height:11px;border-radius:50%;background:#33d17a;box-shadow:0 0 0 2px var(--fg)}
+.ai-fab small{display:block;font-weight:500;font-size:12px;color:#57524b}
+.ai-fab{transition:transform .3s cubic-bezier(.2,.9,.2,1),box-shadow .3s}
+.ai-fab:hover{transform:translateY(-3px)}
+.ai-fab .av::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--acc);opacity:0;animation:ring 2.8s ease-out infinite}
+@keyframes ring{0%{opacity:.8;transform:scale(.9)}70%,100%{opacity:0;transform:scale(1.45)}}
+.ai:not([hidden]){animation:aiIn .45s cubic-bezier(.2,.9,.2,1)}
+@keyframes aiIn{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.msg{animation:msgIn .35s cubic-bezier(.2,.9,.2,1)}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}}
+.ai{position:fixed;z-index:41;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(400px,calc(100vw - 32px));height:min(620px,calc(100svh - 110px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#121418;box-shadow:0 0 0 1px var(--line),0 40px 100px -30px #000;transform-origin:bottom right;transition:opacity .35s,transform .35s}
+.ai[hidden]{display:none!important}
+.ai header{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0));border-bottom:1px solid var(--line)}
+.ai header .av{width:40px;height:40px;border-radius:50%;background:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line)}
+.ai header .av svg{width:28px;height:28px}
+.ai header b{display:block;font-size:15px}
+.ai header small{display:block;font-size:12px;color:var(--muted)}
+.ai header .sp{margin-left:auto;display:flex;gap:6px}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(255,244,225,.06);color:var(--fg)}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink)}
+.ai .log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:86%;padding:11px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.msg.bot{background:rgba(255,244,225,.07);border-bottom-left-radius:6px}
+.msg.you{align-self:flex-end;background:var(--acc);color:var(--acc-ink);border-bottom-right-radius:6px}
+.msg.typing{color:var(--muted)}
+.msg .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.msg .acts a{font-size:13px;padding:7px 12px;border-radius:999px;text-decoration:none;background:var(--acc);color:var(--acc-ink);font-weight:600}
+.msg .acts a.alt{background:rgba(255,244,225,.1);color:var(--fg)}
+.sugs{display:flex;gap:8px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.sugs button{flex:none;border:0;cursor:pointer;font-size:13px;padding:8px 12px;border-radius:999px;background:rgba(255,244,225,.06);box-shadow:0 0 0 1px var(--line) inset;color:#e2dcd2}
+.ai form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.ai form input{flex:1;min-width:0;padding:12px 14px;border-radius:999px;border:0;background:rgba(0,0,0,.35);box-shadow:0 0 0 1px var(--line) inset;color:var(--fg);font-size:15px}
+.ai form input:focus{outline:none;box-shadow:0 0 0 1.5px var(--acc-2) inset}
+.send{background:var(--acc)!important;color:var(--acc-ink)!important}
+.wave{display:inline-flex;gap:2px;align-items:center;height:12px;margin-left:6px;vertical-align:middle}
+.wave i{width:2px;height:100%;background:var(--acc);animation:wv .9s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}
+@keyframes wv{50%{transform:scaleY(.3)}}
+
+@media (max-width:900px){
+  .links{display:none}
+  .cue{display:none}
+  .sh,.about,.faq,.contact .in{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:1fr 1fr}
+  .nums div:nth-child(3){border-left:0}
+  .nums div{border-top:1px solid var(--line)}
+  .hero::before{left:-30%;bottom:-10%;width:90vw;height:90vw}
+  .scene .inset{display:none}
+  .scene .card{top:auto;bottom:90px;transform:none}
+  .scene .tag{top:90px}
+}
+@media (max-width:560px){
+  .nav .btn span{display:none}
+  .brand small{display:none}
+  .form{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .ai-fab>span:last-child{display:none}
+  .ai-fab{padding:8px}
+  .ai-fab .av{width:46px;height:46px}
+  .demo-tag{bottom:calc(env(safe-area-inset-bottom,0px) + 29px)}
+  .cue{display:none}
+  .hero-in{padding-top:110px;padding-bottom:96px}
+  .hero h1{font-size:clamp(2.5rem,11.5vw,3.4rem)}
+  .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;padding-top:18px}
+  .trust span{display:none}
+  .trust strong{font-size:.86rem;line-height:1.25}
+  .trust div{padding-left:12px}
+  .trust div::before{top:6px;width:5px;height:5px}
+  .scene .ghost{top:96px;font-size:7.5rem;right:14px}
+  .scene .tag{display:none}
+  .scene .card{padding:24px 22px 22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.loader{display:none}.grain{display:none}}
+
+.rvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rv{margin:0;padding:26px 24px 22px;border-radius:20px;background:var(--ink-2);box-shadow:0 0 0 1px var(--line) inset;display:flex;flex-direction:column;gap:14px}
+.rv .st{color:var(--acc);letter-spacing:.18em;font-size:14px}
+.rv blockquote{margin:0;font-family:var(--serif);font-size:clamp(1.15rem,1.6vw,1.35rem);line-height:1.35;color:var(--fg);flex:1}
+.rv figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.gal{padding-block:clamp(40px,7vw,90px) clamp(72px,11vw,140px);overflow:hidden}
+.gal h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800;margin:14px 0 36px}
+.gtrack{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.grow{display:flex;gap:16px;width:max-content;animation:gal 60s linear infinite}
+.grow div{width:clamp(180px,22vw,260px);aspect-ratio:9/14;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.grow img{width:100%;height:100%;object-fit:cover;filter:saturate(1.08) contrast(1.05)}
+@keyframes gal{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.grow{animation:none}}
+@media (max-width:860px){.rvs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa45c"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>
+<symbol id="logo" viewBox="0 0 64 64"><rect x="1.5" y="1.5" width="61" height="61" rx="16" fill="#101113" stroke="url(#lg)" stroke-opacity=".5" stroke-width="1.5"/><circle cx="30" cy="30" r="15" fill="none" stroke="url(#lg)" stroke-width="5.5"/><path d="M37 37l13 13" stroke="url(#lg)" stroke-width="5.5" stroke-linecap="round"/><path d="M44 50h8v-8" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="24" width="12" height="12" rx="2" fill="#f5f0e8"/><path d="M24 29h12" stroke="#101113" stroke-width="1.6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/></symbol>
+<symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01z" fill="currentColor"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z" fill="currentColor"/></symbol>
+<symbol id="i-spk" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" fill="currentColor"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="loader" aria-hidden="true"><div class="in"><svg><use href="#logo"/></svg><b>QUINTERO</b><i></i></div></div>
+<div class="prog" id="prog"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav g" id="nav">
+  <a class="brand" href="#top" aria-label="Quintero Delivery &amp; Moving"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>QUINTERO</b><small data-i="sub">Delivery &amp; Moving · Miami</small></span></a>
+  <nav class="links" aria-label="Secciones">
+    <a href="#servicios" data-i="nav1">Servicios</a><a href="#proceso" data-i="nav2">Proceso</a><a href="#nosotros" data-i="nav3">Nosotros</a><a href="#resenas" data-i="nav4">Reseñas</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <a class="btn btn-acc" href="tel:+17862380253"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i="call">Llamar</span></a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <img class="poster" src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Slider-1.jpeg" alt="">
+  <video autoplay muted loop playsinline preload="auto" poster="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Slider-1.jpeg"><source src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/lISTO-VIDEO-6.mp4" type="video/mp4"></video>
+  <div class="hero-in g"><div class="wrap">
+    <p class="k"><span class="dot"></span><span data-i="kicker"></span></p>
+    <h1 data-i="h1" data-html></h1>
+    <p class="lead" data-i="lead"></p>
+    <div class="ctas">
+      <a class="btn btn-acc" href="tel:+17862380253"><svg aria-hidden="true"><use href="#i-phone"/></svg>786-238-0253</a>
+      <a class="btn btn-line" href="sms:+17862380253" id="sms-hero"><svg aria-hidden="true"><use href="#i-sms"/></svg><span data-i="text">Enviar texto</span></a>
+      <button class="btn btn-line" type="button" data-open-ai><span data-i="askai">Pregúntele a la IA</span></button>
+    </div>
+    <div class="trust"><div><strong data-i="tr0a"></strong><span data-i="tr0b"></span></div><div><strong data-i="tr1a"></strong><span data-i="tr1b"></span></div><div><strong data-i="tr2a"></strong><span data-i="tr2b"></span></div></div>
+  </div></div>
+  <div class="cue" aria-hidden="true"><span data-i="cue"></span><i></i></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div><span>Mudanzas residenciales</span><span>Home moves</span><span>Mudanzas comerciales</span><span>Office moves</span><span>Empaque</span><span>Packing</span><span>Armado de muebles</span><span>Furniture assembly</span><span>Estimado gratis</span><span>Free estimates</span><span>Mudanzas residenciales</span><span>Home moves</span><span>Mudanzas comerciales</span><span>Office moves</span><span>Empaque</span><span>Packing</span><span>Armado de muebles</span><span>Furniture assembly</span><span>Estimado gratis</span><span>Free estimates</span></div></div>
+
+<div class="film" id="servicios"><section class="scene" aria-labelledby="s0h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263-1024x768.jpg" alt="" loading="eager"></div><span class="ghost" aria-hidden="true">01</span><p class="tag" data-i="s0tag"></p><article class="card"><p class="num">01 / 04</p><h2 id="s0h" data-i="s0h" data-html></h2><p data-i="s0p"></p><ul class="chips"><li data-i="s0c0"></li><li data-i="s0c1"></li><li data-i="s0c2"></li><li data-i="s0c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero17-1024x768.jpeg" alt="" loading="lazy"></div></section><section class="scene" aria-labelledby="s1h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-287-1024x768.jpg" alt="" loading="lazy"></div><span class="ghost" aria-hidden="true">02</span><p class="tag" data-i="s1tag"></p><article class="card"><p class="num">02 / 04</p><h2 id="s1h" data-i="s1h" data-html></h2><p data-i="s1p"></p><ul class="chips"><li data-i="s1c0"></li><li data-i="s1c1"></li><li data-i="s1c2"></li><li data-i="s1c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero12-1024x768.jpeg" alt="" loading="lazy"></div></section><section class="scene" aria-labelledby="s2h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-21-1024x576.jpg" alt="" loading="lazy"></div><span class="ghost" aria-hidden="true">03</span><p class="tag" data-i="s2tag"></p><article class="card"><p class="num">03 / 04</p><h2 id="s2h" data-i="s2h" data-html></h2><p data-i="s2p"></p><ul class="chips"><li data-i="s2c0"></li><li data-i="s2c1"></li><li data-i="s2c2"></li><li data-i="s2c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero11-1024x768.jpeg" alt="" loading="lazy"></div></section><section class="scene" aria-labelledby="s3h"><div class="ph"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo20.jpg" alt="" loading="lazy"></div><span class="ghost" aria-hidden="true">04</span><p class="tag" data-i="s3tag"></p><article class="card"><p class="num">04 / 04</p><h2 id="s3h" data-i="s3h" data-html></h2><p data-i="s3p"></p><ul class="chips"><li data-i="s3c0"></li><li data-i="s3c1"></li><li data-i="s3c2"></li><li data-i="s3c3"></li></ul></article><div class="inset"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-282-768x1024.jpg" alt="" loading="lazy"></div></section></div>
+
+<section class="inter">
+  <video autoplay muted loop playsinline preload="metadata" poster="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Segundomodulo_2025-980x822.png"><source src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Quintero-delivery-and-moving-137.mp4" type="video/mp4"></video>
+  <div class="g"><h2 data-i="interH" data-html></h2><p data-i="interP"></p></div>
+</section>
+
+<section class="blk g" id="proceso"><div class="wrap">
+  <div class="sh"><div><p class="k" data-i="procK"></p><h2 data-i="procH" data-html></h2></div><p data-i="procP"></p></div>
+  <div class="steps"><article class="step"><div class="im" data-n="01"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero40-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">01</span><h3 data-i="st0h"></h3><p data-i="st0p"></p></article><article class="step"><div class="im" data-n="02"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero38-768x1024.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">02</span><h3 data-i="st1h"></h3><p data-i="st1p"></p></article><article class="step"><div class="im" data-n="03"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero33-768x1024.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">03</span><h3 data-i="st2h"></h3><p data-i="st2p"></p></article><article class="step"><div class="im" data-n="04"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Mudanza-2025-enero34-768x1024.jpeg" alt="" loading="lazy" decoding="async"></div><span class="n">04</span><h3 data-i="st3h"></h3><p data-i="st3p"></p></article></div>
+</div></section>
+
+<div class="g"><div class="wrap nums"><div><strong data-i="n0a" data-html></strong><span data-i="n0b"></span></div><div><strong data-i="n1a" data-html></strong><span data-i="n1b"></span></div><div><strong data-i="n2a" data-html></strong><span data-i="n2b"></span></div><div><strong data-i="n3a" data-html></strong><span data-i="n3b"></span></div></div></div>
+
+<section class="blk g" id="nosotros"><div class="wrap about">
+  <div class="pic"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Segundomodulo_2025-980x822.png" alt="" loading="lazy"></div>
+  <div>
+    <p class="k" data-i="aboutK"></p>
+    <h2 data-i="aboutH" data-html></h2>
+    <p data-i="aboutP1"></p><p data-i="aboutP2"></p><p class="quote" data-i="aboutQ"></p>
+    <div class="facts">
+      <div><small data-i="f1k"></small><b data-i="f1v"></b></div>
+      <div><small data-i="f2k"></small><b data-i="f2v"></b></div>
+      <div><small data-i="f3k"></small><b>786-238-0253</b></div>
+      <div><small data-i="f4k"></small><b data-i="f4v"></b></div>
+    </div>
+    <ul class="areas"><li>Miami</li><li>Doral</li><li>Hialeah</li><li>Miami Gardens</li><li>Miami Lakes</li><li>Kendall</li><li>Miami Beach</li><li>Coral Gables</li><li>Homestead</li><li>Fort Lauderdale</li><li>Hollywood</li><li>Pembroke Pines</li><li>Miramar</li><li>Coral Springs</li></ul>
+  </div>
+</div></section>
+
+<section class="blk g" id="resenas"><div class="wrap">
+  <div class="sh"><div><p class="k" data-i="rvK"></p><h2 data-i="rvH" data-html></h2></div><p data-i="rvP"></p></div>
+  <div class="rvs"><figure class="rv"><div class="st" aria-label="5/5">★★★★★</div><blockquote data-i="rv0"></blockquote><figcaption>Lourdes F. · Google</figcaption></figure><figure class="rv"><div class="st" aria-label="5/5">★★★★★</div><blockquote data-i="rv1"></blockquote><figcaption>Guillermo S. · Google</figcaption></figure><figure class="rv"><div class="st" aria-label="5/5">★★★★★</div><blockquote data-i="rv2"></blockquote><figcaption>Ximena P. · Google</figcaption></figure><figure class="rv"><div class="st" aria-label="5/5">★★★★★</div><blockquote data-i="rv3"></blockquote><figcaption>Ignacio P. · Google</figcaption></figure><figure class="rv"><div class="st" aria-label="5/5">★★★★★</div><blockquote data-i="rv4"></blockquote><figcaption>Irma D. · Google</figcaption></figure><figure class="rv"><div class="st" aria-label="5/5">★★★★★</div><blockquote data-i="rv5"></blockquote><figcaption>Miguel N. · Google</figcaption></figure></div>
+</div></section>
+
+<section class="gal" aria-labelledby="galh"><div class="wrap"><p class="k" data-i="galK"></p><h2 id="galh" data-i="galH" data-html></h2></div>
+  <div class="gtrack"><div class="grow"><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.18-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.30-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.32-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.33-PM-2-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.34-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.35-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.36-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.37-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.38-PM-2-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.39-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.18-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.30-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.32-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.33-PM-2-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.34-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.35-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.36-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.37-PM-1-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.38-PM-2-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div><div><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-3.47.39-PM-576x1024.jpeg" alt="" loading="lazy" decoding="async"></div></div></div>
+</section>
+
+<section class="blk g" id="faq"><div class="wrap faq">
+  <div><p class="k" data-i="faqK"></p><h2 data-i="faqH" data-html></h2></div>
+  <div><details open><summary data-i="q0"></summary><p data-i="a0"></p></details><details><summary data-i="q1"></summary><p data-i="a1"></p></details><details><summary data-i="q2"></summary><p data-i="a2"></p></details><details><summary data-i="q3"></summary><p data-i="a3"></p></details></div>
+</div></section>
+
+<section class="blk g contact" id="contacto">
+  <div class="bg"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Slider-1.jpeg" alt="" loading="lazy"><video autoplay muted loop playsinline preload="metadata" poster="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Slider-1.jpeg"><source src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Quintero-delivery-and-moving-136.mp4" type="video/mp4"></video></div>
+  <div class="wrap in">
+    <div>
+      <p class="k" data-i="ctK"></p>
+      <h2 data-i="ctH" data-html></h2>
+      <p data-i="ctP"></p>
+      <p class="bignum">786-238-0253</p>
+      <div class="ctas"><a class="btn btn-acc" href="tel:+17862380253"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i="call">Llamar</span></a><a class="btn btn-line" href="sms:+17862380253"><svg aria-hidden="true"><use href="#i-sms"/></svg><span data-i="text">Enviar texto</span></a></div>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label><span data-i="fName"></span><input id="f-name" autocomplete="name"></label>
+      <label><span data-i="fPhone"></span><input id="f-phone" type="tel" autocomplete="tel"></label>
+      <label class="full"><span data-i="fJob"></span><select id="f-job"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option></select></label>
+      <label class="full"><span data-i="fNotes"></span><textarea id="f-notes"></textarea></label>
+      <button class="btn btn-acc full" type="submit"><svg aria-hidden="true"><use href="#i-sms"/></svg><span data-i="fSend"></span></button>
+      <p class="form-msg" id="form-msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="g"><div class="wrap">
+  <div class="row">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span><b>QUINTERO</b><small data-i="sub">Delivery &amp; Moving · Miami</small></span></a>
+    <div class="k" style="text-align:right">786-238-0253<br><span data-i="footArea"></span></div>
+  </div>
+  <p class="giant" aria-hidden="true">QUINTERO</p>
+  <div class="fine"><span>© 2026 Quintero Delivery &amp; Moving Inc</span><span data-i="footFine"></span></div>
+</div></footer>
+
+<a class="demo-tag" href="index.html" data-i="demo">← Propuesta para Quintero</a>
+
+<button class="ai-fab" type="button" data-open-ai aria-controls="ai"><span class="av"><svg aria-hidden="true"><use href="#logo"/></svg></span><span><span data-i="aiName"></span><small data-i="aiSub"></small></span></button>
+<div class="ai" id="ai" hidden role="dialog" aria-label="Asistente Quintero">
+  <header>
+    <span class="av"><svg aria-hidden="true"><use href="#logo"/></svg></span>
+    <div><b data-i="aiName"></b><small id="ai-state" data-i="aiOnline"></small></div>
+    <div class="sp">
+      <button class="icon-btn" type="button" id="ai-voice" aria-pressed="true" title="Voz / Voice"><svg aria-hidden="true"><use href="#i-spk"/></svg></button>
+      <button class="icon-btn" type="button" id="ai-close" title="Cerrar / Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+  <div class="log" id="ai-log" aria-live="polite"></div>
+  <div class="sugs" id="ai-sugs"></div>
+  <form id="ai-form">
+    <button class="icon-btn" type="button" id="ai-mic" title="Hablar / Speak" hidden><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
+    <input id="ai-in" autocomplete="off">
+    <button class="icon-btn send" type="submit" title="Enviar / Send"><svg aria-hidden="true"><use href="#i-up"/></svg></button>
+  </form>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const I18N = {"es": {"nav1": "Servicios", "nav2": "Proceso", "nav3": "Nosotros", "nav4": "Reseñas", "call": "Llamar", "askai": "Pregúntele a la IA", "cue": "Baje", "fName": "Nombre", "fPhone": "Teléfono", "fJob": "¿Qué necesita?", "fNotes": "Detalles (opcional)", "fSend": "Enviar mensaje de texto", "text": "Enviar texto", "fNamePh": "María González", "fErr": "Escriba su nombre y teléfono para poder contactarle.", "fOk": "Abrir su mensaje de texto →", "waHello": "Hola Quintero,", "waIam": "soy", "f1k": "Registro", "f1v": "USDOT 2454061", "f2k": "Horario", "f3k": "Teléfono", "f4k": "Área", "demo": "← Propuesta para Quintero", "aiOnline": "En línea · responde al instante", "aiSpeaking": "Hablando", "aiTyping": "Escribiendo…", "aiPh": "Escriba su pregunta…", "footFine": "Diseño de muestra preparado para Quintero Delivery & Moving por Professional Latino Workers.", "footArea": "Miami-Dade · Broward", "faqK": "Antes de llamar", "procK": "Cómo trabajamos", "title": "Quintero Delivery & Moving | Mudanzas en Miami", "desc": "Mudanzas residenciales y comerciales en Miami. Empaque, carga, transporte y armado de muebles. Estimado gratis. 786-238-0253.", "sub": "Delivery & Moving · Miami", "kicker": "Estimado gratis · 212 reseñas en Google", "h1": "Su mudanza en Miami, \u003cem>sin complicaciones.\u003c/em>", "lead": "Nosotros movemos sus cosas. Usted sigue con sus planes. Empacamos, cargamos, transportamos y armamos sus muebles, con un equipo que cuida cada pieza como si fuera suya.", "interH": "Usted sigue con sus planes.\u003cbr>\u003cem>Nosotros nos encargamos.\u003c/em>", "interP": "Un equipo de Miami que trata sus muebles con cuidado, llega a tiempo y le habla claro sobre el precio.", "procH": "Del primer llamado \u003cem>a su nuevo hogar.\u003c/em>", "procP": "Cuatro pasos claros, con el precio antes de empezar.", "aboutK": "Quiénes somos", "aboutH": "El equipo de Quintero, \u003cem>Miami.\u003c/em>", "aboutP1": "Quintero Delivery & Moving es un equipo de mudanzas de Miami dirigido por Eric Quintero. Hacemos mudanzas residenciales y comerciales en todo el sur de la Florida.", "aboutP2": "Nuestros clientes vuelven y nos recomiendan porque llegamos a tiempo, trabajamos rápido y cuidamos cada mueble. Sin sorpresas en el precio.", "aboutQ": "Tu tranquilidad es nuestra prioridad.", "f2v": "Lun a Sáb · 8 AM – 6 PM", "f4v": "Miami-Dade · Broward", "faqH": "Preguntas \u003cem>frecuentes\u003c/em>", "ctK": "Estimado gratis", "ctH": "¿Cuándo \u003cem>se muda?\u003c/em>", "ctP": "Llame, envíe un texto o mande el formulario con la fecha y las direcciones. Le respondemos con el precio.", "fNotesPh": "De Doral a Kendall, el 15, apartamento de 2 cuartos en un 3er piso", "aiName": "Asistente Quintero", "aiSub": "Pregunte por su mudanza", "aiHello": "¡Hola! Soy el asistente de Quintero Delivery & Moving. ¿Se muda pronto? Cuénteme de dónde a dónde y la fecha, y le ayudo con su estimado gratis.", "aiFallback": "Buena pregunta. Para eso lo mejor es hablar con Eric directamente: el estimado es gratis. Llame o envíe un texto al 786-238-0253.", "aiSystem": "Eres el asistente virtual de Quintero Delivery & Moving, una compañía de mudanzas en Miami (Florida) dirigida por Eric Quintero. Servicios: mudanzas residenciales y comerciales, empaque, carga, transporte, descarga, desarme y armado de muebles, entregas de muebles. Estimado gratis. USDOT 2454061, BBB A+, 212 reseñas en Google. Teléfono y textos: 786-238-0253. Tu meta es ayudar y que el cliente pida su estimado gratis: pide de dónde a dónde, la fecha y qué se mueve.", "tr0a": "Estimado gratis", "tr0b": "Precio claro antes de mover nada", "tr1a": "BBB A+", "tr1b": "Cero quejas en 3 años", "tr2a": "USDOT 2454061", "tr2b": "Registrados desde 2013", "s0tag": "Residencial", "s0h": "Mudanzas \u003cem>de casa\u003c/em>", "s0p": "De su casa o apartamento a su nuevo hogar. Protegemos pisos y puertas, envolvemos cada mueble y lo colocamos donde usted diga.", "s0c0": "Casas", "s0c1": "Apartamentos", "s0c2": "Escaleras y elevador", "s0c3": "Mismo día", "s1tag": "Comercial", "s1h": "Oficinas \u003cem>y negocios\u003c/em>", "s1p": "Movemos escritorios, archivos, equipos y mostradores con un plan para que su negocio pierda el menor tiempo posible.", "s1c0": "Oficinas", "s1c1": "Tiendas", "s1c2": "Equipos", "s1c3": "Fines de semana", "s2tag": "Empaque", "s2h": "Empaque \u003cem>profesional\u003c/em>", "s2p": "Envolvemos en plástico y mantas, protegemos lo frágil y organizamos las cajas por cuarto para que desempacar sea fácil.", "s2c0": "Plástico y mantas", "s2c1": "Cajas", "s2c2": "Artículos frágiles", "s2c3": "Etiquetado por cuarto", "s3tag": "Muebles", "s3h": "Desarme \u003cem>y armado\u003c/em>", "s3p": "Desarmamos camas, closets y mesas, los movemos sin un rayón y los dejamos armados en su nuevo lugar.", "s3c0": "Camas", "s3c1": "Closets", "s3c2": "Mesas", "s3c3": "Entregas de muebles", "st0h": "Estimado gratis", "st0p": "Nos dice de dónde a dónde, la fecha y qué se mueve. Le damos el precio en horas.", "st1h": "Empaque y protección", "st1p": "Envolvemos los muebles y protegemos lo frágil antes de cargarlo.", "st2h": "Carga y transporte", "st2p": "Cargamos ordenado por cuarto y transportamos con cuidado en nuestros camiones.", "st3h": "Llegada y armado", "st3p": "Descargamos donde usted pida y armamos los muebles. Usted solo revisa.", "n0a": "212", "n0b": "Reseñas en Google", "n1a": "4.6\u003cem>★\u003c/em>", "n1b": "Calificación promedio", "n2a": "A+", "n2b": "Calificación del BBB", "n3a": "$0", "n3b": "Por el estimado", "q0": "¿El estimado tiene costo?", "a0": "No. Díganos de dónde a dónde, la fecha y qué va a mover, y le damos el precio gratis. Llame o envíe un texto al 786-238-0253.", "q1": "¿Ustedes empacan?", "a1": "Sí. Podemos hacer solo la mudanza o añadir empaque, carga, desarme y armado de muebles. Usted elige.", "q2": "¿Hacen mudanzas de oficina?", "a2": "Sí, movemos oficinas, tiendas y negocios, también en fines de semana para no parar su trabajo.", "q3": "¿Con cuánto tiempo debo reservar?", "a3": "Lo antes posible, sobre todo a fin de mes. Si es urgente, llame: muchas veces podemos el mismo día o al siguiente.", "opt0": "Mudanza de casa", "opt1": "Mudanza de apartamento", "opt2": "Oficina o negocio", "opt3": "Solo empaque", "opt4": "Entrega de muebles", "opt5": "Otra cosa", "sugs": ["¿El estimado es gratis?", "¿Ustedes empacan?", "¿Qué áreas cubren?", "Me mudo este fin de semana"], "rvK": "Lo que dicen", "rvH": "212 clientes \u003cem>ya se mudaron con nosotros.\u003c/em>", "rvP": "Reseñas reales de Google. Gracias a cada familia y negocio que confió en el equipo.", "rv0": "Desde la primera llamada, Erick Quintero fue amable, profesional y totalmente claro con el precio. Sin sorpresas.", "rv1": "Es la segunda vez que los usamos para una mudanza y no me arrepiento. Excelente servicio y muy profesionales.", "rv2": "Excelente servicio, se encargaron de todo desde empacar hasta mover todos los muebles con mucho cuidado.", "rv3": "Una compañía muy profesional; el personal cuida muchísimo sus muebles.", "rv4": "Un equipo excepcional, cuidaron todos mis muebles. Amables, rápidos y profesionales.", "rv5": "Precio competitivo, envolvieron los muebles en plástico y los armaron en el destino.", "galK": "Quintero en acción", "galH": "Mudanzas reales \u003cem>en Miami.\u003c/em>"}, "en": {"nav1": "Services", "nav2": "Process", "nav3": "About", "nav4": "Reviews", "call": "Call", "askai": "Ask the AI", "cue": "Scroll", "fName": "Name", "fPhone": "Phone", "fJob": "What do you need?", "fNotes": "Details (optional)", "fSend": "Send a text message", "text": "Text us", "fNamePh": "Maria Gonzalez", "fErr": "Add your name and phone so we can reach you.", "fOk": "Open your text message →", "waHello": "Hi Quintero,", "waIam": "I'm", "f1k": "Registration", "f1v": "USDOT 2454061", "f2k": "Hours", "f3k": "Phone", "f4k": "Area", "demo": "← Proposal for Quintero", "aiOnline": "Online · instant answers", "aiSpeaking": "Speaking", "aiTyping": "Typing…", "aiPh": "Type your question…", "footFine": "Sample design prepared for Quintero Delivery & Moving by Professional Latino Workers.", "footArea": "Miami-Dade · Broward", "faqK": "Before you call", "procK": "How we work", "title": "Quintero Delivery & Moving | Movers in Miami", "sub": "Delivery & Moving · Miami", "kicker": "Free estimates · 212 Google reviews", "h1": "Your Miami move, \u003cem>without the stress.\u003c/em>", "lead": "We move your things. You keep your plans. We pack, load, haul and reassemble your furniture, with a crew that treats every piece like it was their own.", "interH": "You keep your plans.\u003cbr>\u003cem>We handle the move.\u003c/em>", "interP": "A Miami crew that treats your furniture with care, shows up on time and is straight with you about the price.", "procH": "From the first call \u003cem>to your new home.\u003c/em>", "procP": "Four clear steps, with the price before we start.", "aboutK": "About us", "aboutH": "The Quintero crew, \u003cem>Miami.\u003c/em>", "aboutP1": "Quintero Delivery & Moving is a Miami moving crew led by Eric Quintero. We handle home and office moves across South Florida.", "aboutP2": "Customers come back and refer us because we show up on time, work fast and take care of every piece. No surprises on the price.", "aboutQ": "Your peace of mind is our priority.", "f2v": "Mon–Sat · 8 AM – 6 PM", "f4v": "Miami-Dade · Broward", "faqH": "Common \u003cem>questions\u003c/em>", "ctK": "Free estimate", "ctH": "When are \u003cem>you moving?\u003c/em>", "ctP": "Call, text or send the form with the date and addresses. We reply with your price.", "fNotesPh": "Doral to Kendall on the 15th, 2-bedroom apartment on a 3rd floor", "aiName": "Quintero Assistant", "aiSub": "Ask about your move", "aiHello": "Hi! I'm the Quintero Delivery & Moving assistant. Moving soon? Tell me from where to where and the date, and I'll help you get a free estimate.", "aiFallback": "Good question. The best way is to talk to Eric directly, and the estimate is free. Call or text 786-238-0253.", "tr0a": "Free estimate", "tr0b": "A clear price before anything moves", "tr1a": "BBB A+", "tr1b": "Zero complaints in 3 years", "tr2a": "USDOT 2454061", "tr2b": "Registered since 2013", "s0tag": "Residential", "s0h": "Home \u003cem>moves\u003c/em>", "s0p": "From your house or apartment to your new home. We protect floors and doors, wrap every piece and place it exactly where you want it.", "s0c0": "Houses", "s0c1": "Apartments", "s0c2": "Stairs & elevators", "s0c3": "Same day", "s1tag": "Commercial", "s1h": "Offices \u003cem>& businesses\u003c/em>", "s1p": "We move desks, files, equipment and counters with a plan that keeps your business down for as little time as possible.", "s1c0": "Offices", "s1c1": "Stores", "s1c2": "Equipment", "s1c3": "Weekends", "s2tag": "Packing", "s2h": "Professional \u003cem>packing\u003c/em>", "s2p": "We wrap in plastic and blankets, protect the fragile things and organize boxes by room so unpacking is easy.", "s2c0": "Plastic & blankets", "s2c1": "Boxes", "s2c2": "Fragile items", "s2c3": "Labeled by room", "s3tag": "Furniture", "s3h": "Disassembly \u003cem>& assembly\u003c/em>", "s3p": "We take apart beds, closets and tables, move them without a scratch and leave them assembled in your new place.", "s3c0": "Beds", "s3c1": "Closets", "s3c2": "Tables", "s3c3": "Furniture delivery", "st0h": "Free estimate", "st0p": "Tell us from where to where, the date and what is moving. You get a price within hours.", "st1h": "Packing & protection", "st1p": "We wrap the furniture and protect the fragile items before loading.", "st2h": "Loading & transport", "st2p": "We load room by room and haul it carefully in our own trucks.", "st3h": "Arrival & assembly", "st3p": "We unload where you ask and reassemble the furniture. You just check.", "n0a": "212", "n0b": "Google reviews", "n1a": "4.6\u003cem>★\u003c/em>", "n1b": "Average rating", "n2a": "A+", "n2b": "BBB rating", "n3a": "$0", "n3b": "For the estimate", "q0": "Is the estimate free?", "a0": "Yes. Tell us from where to where, the date and what is moving, and we give you a free price. Call or text 786-238-0253.", "q1": "Do you pack?", "a1": "Yes. We can do just the move, or add packing, loading, disassembly and furniture assembly. Your choice.", "q2": "Do you move offices?", "a2": "Yes, we move offices, stores and businesses, on weekends too so your work does not stop.", "q3": "How far ahead should I book?", "a3": "As early as you can, especially at the end of the month. If it is urgent, call: we can often do same day or next day.", "opt0": "House move", "opt1": "Apartment move", "opt2": "Office or business", "opt3": "Packing only", "opt4": "Furniture delivery", "opt5": "Something else", "sugs": ["Is the estimate free?", "Do you pack?", "What areas do you cover?", "I'm moving this weekend"], "desc": "Home and office movers in Miami. Packing, loading, transport and furniture assembly. Free estimates. 786-238-0253.", "rvK": "What people say", "rvH": "212 customers \u003cem>already moved with us.\u003c/em>", "rvP": "Real Google reviews. Thank you to every family and business that trusted the crew.", "rv0": "From the very first call, Erick Quintero was friendly, professional, and completely transparent about the pricing, no surprises at all.", "rv1": "This is the second time we've used them for a move, and I have no regrets. Excellent service and very professional.", "rv2": "Excellent service. They took care of everything, from packing to moving all the furniture very carefully.", "rv3": "A very professional company; the moving staff take great care of your furniture.", "rv4": "An exceptional crew, they took care of all my furniture. Friendly, fast and professional.", "rv5": "Competitive price. They wrapped the furniture in plastic and reassembled it at the new place.", "galK": "Quintero in action", "galH": "Real moves \u003cem>in Miami.\u003c/em>"}};
+const KB = [{"k": ["gratis", "free", "costo", "cost", "precio", "price", "cuanto", "how much", "estimad", "estimate", "cotiz", "quote", "cobran", "charge"], "es": "El estimado es gratis. Dígame de dónde a dónde, la fecha y qué va a mover, y Eric le da el precio, normalmente en pocas horas. O llame o envíe un texto al 786-238-0253.", "en": "The estimate is free. Tell me from where to where, the date and what's moving, and Eric gets you a price, usually within hours. Or call or text 786-238-0253."}, {"k": ["empac", "pack", "caja", "box", "envol", "wrap", "fragil"], "es": "Sí, empacamos. Envolvemos los muebles en plástico y mantas, protegemos lo frágil y organizamos las cajas por cuarto.", "en": "Yes, we pack. We wrap furniture in plastic and blankets, protect fragile items and organize boxes by room."}, {"k": ["area", "zona", "donde", "where", "miami", "broward", "doral", "hialeah", "kendall", "lauderdale", "cubren", "cover", "florida"], "es": "Hacemos mudanzas en Miami-Dade y Broward: Miami, Doral, Hialeah, Miami Gardens, Kendall, Miami Beach, Fort Lauderdale, Hollywood y más, y también a otras ciudades de la Florida.", "en": "We move across Miami-Dade and Broward: Miami, Doral, Hialeah, Miami Gardens, Kendall, Miami Beach, Fort Lauderdale, Hollywood and more, plus moves to other Florida cities."}, {"k": ["hoy", "today", "mañana", "tomorrow", "urgente", "urgent", "fin de semana", "weekend", "sabado", "saturday", "pronto", "soon", "disponib", "availab", "fecha", "date"], "es": "Muchas veces podemos el mismo día o al siguiente, según la agenda. Llame o envíe un texto al 786-238-0253 con la fecha y le confirmamos.", "en": "We can often do same day or next day, depending on the schedule. Call or text 786-238-0253 with your date and we will confirm."}, {"k": ["oficina", "office", "negocio", "business", "comercial", "commercial", "tienda", "store"], "es": "Sí, hacemos mudanzas comerciales: oficinas, tiendas y negocios, también en fines de semana.", "en": "Yes, we do commercial moves: offices, stores and businesses, on weekends too."}, {"k": ["armar", "arma", "desarm", "assembl", "cama", "bed", "closet", "mueble", "furniture", "entrega", "deliver"], "es": "Desarmamos y armamos camas, closets y mesas, y también hacemos entregas de muebles.", "en": "We take apart and reassemble beds, closets and tables, and we also do furniture deliveries."}, {"k": ["licencia", "license", "seguro", "insur", "usdot", "dot", "bbb", "confia", "trust", "reseñ", "review"], "es": "Quintero Delivery & Moving tiene USDOT 2454061, calificación A+ en el BBB y 212 reseñas en Google.", "en": "Quintero Delivery & Moving holds USDOT 2454061, an A+ BBB rating and 212 Google reviews."}, {"k": ["escalera", "stairs", "elevador", "elevator", "piso", "floor", "apartamento", "apartment"], "es": "No hay problema con escaleras o elevador. Solo díganos el piso y si hay elevador para darle un precio exacto.", "en": "Stairs or elevators are no problem. Just tell us the floor and whether there's an elevator so the price is exact."}, {"k": ["pago", "pay", "tarjeta", "card", "efectivo", "cash"], "es": "Aceptamos tarjeta de crédito y efectivo.", "en": "We accept credit cards and cash."}, {"k": ["hola", "hello", "hi", "buenas", "buenos"], "es": "¡Hola! ¿Se muda pronto? Cuénteme de dónde a dónde y la fecha.", "en": "Hi! Moving soon? Tell me from where to where and the date."}];
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  let lang = "es";
+  try { const s = localStorage.getItem("quintero-lang"); if (s === "en" || s === "es") lang = s; } catch (e) {}
+  const t = (k) => (I18N[lang] && I18N[lang][k]) ?? I18N.es[k] ?? "";
+  function apply() {
+    document.documentElement.lang = lang;
+    $$("[data-i]").forEach((el) => { const v = t(el.dataset.i); if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
+    $$("[data-ph]").forEach((el) => el.placeholder = t(el.dataset.ph));
+    $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    $("#f-name").placeholder = t("fNamePh"); $("#f-phone").placeholder = "(305) 000-0000"; $("#f-notes").placeholder = t("fNotesPh");
+    $$("#f-job option").forEach((o, i) => o.textContent = t("opt" + i));
+    $("#ai-in").placeholder = t("aiPh");
+    $("#sms-hero").href = "sms:+17862380253?&body=" + encodeURIComponent(t("waHello"));
+    document.title = t("title");
+    renderSugs();
+  }
+  $$(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("quintero-lang", lang); } catch (e) {} apply(); }));
+
+  // nav background after the hero
+  const nav = $("#nav"), prog = $("#prog"); const onScroll = () => { nav.classList.toggle("solid", scrollY > 60); const m = document.documentElement.scrollHeight - innerHeight; prog.style.transform = "scaleX(" + (m > 0 ? Math.min(1, scrollY / m) : 0) + ")"; }; addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // contact form -> text message
+  $("#form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = $("#f-name").value.trim(), phone = $("#f-phone").value.trim(), msg = $("#form-msg");
+    if (!name || !phone) { msg.textContent = t("fErr"); return; }
+    const txt = `${t("waHello")} ${t("waIam")} ${name} (${phone}). ${$("#f-job").selectedOptions[0].textContent}. ${$("#f-notes").value.trim()}`;
+    const url = "sms:+17862380253?&body=" + encodeURIComponent(txt);
+    msg.innerHTML = ""; const a = document.createElement("a"); a.href = url; a.textContent = t("fOk"); msg.append(a);
+    location.href = url;
+  });
+
+  // ---------- scroll film ----------
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    if (window.Lenis) { const lenis = new Lenis({ lerp: 0.09 }); lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add((tt) => lenis.raf(tt * 1000)); gsap.ticker.lagSmoothing(0); }
+    gsap.from(".hero-in .wrap > :not(h1)", { y: 46, opacity: 0, duration: 1.4, ease: "expo.out", stagger: 0.1, delay: 1.95, clearProps: "all" });
+    gsap.from(".hero video,.hero .poster", { scale: 1.16, duration: 2.6, ease: "power3.out", delay: 1.3 });
+    gsap.from(".nav > *", { y: -24, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.06, delay: 1.9, clearProps: "all" });
+    gsap.to(".hero-in", { yPercent: -12, opacity: 0.15, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".hero video,.hero .poster", { yPercent: 12, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    $$(".scene").forEach((sc) => {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: sc, start: "top top", end: "+=140%", pin: true, scrub: 0.6 } });
+      tl.fromTo(sc.querySelector(".ph"), { clipPath: "inset(12% 10% 12% 10% round 28px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power2.out" }, 0)
+        .fromTo(sc.querySelector(".ph img"), { scale: 1.3 }, { scale: 1.02, duration: 3, ease: "none" }, 0)
+        .fromTo(sc.querySelector(".card"), { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.45)
+        .fromTo(sc.querySelector(".tag"), { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, duration: 0.6 }, 0.7)
+        .fromTo(sc.querySelector(".ghost"), { autoAlpha: 0, yPercent: 30 }, { autoAlpha: 1, yPercent: -18, duration: 2.6, ease: "none" }, 0.4)
+        .fromTo(sc.querySelector(".num"), { "--p": "0%" }, { "--p": "100%", duration: 2.4, ease: "none" }, 0.6)
+        .fromTo(sc.querySelectorAll(".chips li"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.08 }, 0.95)
+        .fromTo(sc.querySelector(".inset"), { autoAlpha: 0, y: 90, rotate: 4 }, { autoAlpha: 1, y: 0, rotate: 0, duration: 0.9, ease: "power3.out" }, 0.9)
+        .to({}, { duration: 0.6 });
+    });
+    gsap.fromTo(".inter h2", { scale: 0.86, opacity: 0.2 }, { scale: 1, opacity: 1, ease: "none", scrollTrigger: { trigger: ".inter", start: "top 80%", end: "center center", scrub: true } });
+    $$(".sh > *,.step,.nums div,.about .pic,.about > div > *,.faq > div:first-child,details,.contact .in > *,footer .giant").forEach((el) => gsap.from(el, { y: 40, opacity: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } }));
+    gsap.fromTo(".about .pic img", { scale: 1.2 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".about", start: "top bottom", end: "bottom top", scrub: true } });
+    // big headlines rise out of a mask
+    $$(".sh h2,.about h2,.faq h2,.contact h2").forEach((h) => gsap.fromTo(h, { clipPath: "inset(0 0 100% 0)", yPercent: 28 }, { clipPath: "inset(0 0 -20% 0)", yPercent: 0, duration: 1.2, ease: "power4.out", scrollTrigger: { trigger: h, start: "top 88%" } }));
+    // the numbers count up the first time they appear
+    $$(".nums strong").forEach((el) => {
+      const tn = [...el.childNodes].find((n) => n.nodeType === 3 && /\d/.test(n.nodeValue)); if (!tn) return;
+      const m = tn.nodeValue.match(/^(\D*)(\d+)(.*)$/); if (!m || !+m[2]) return;
+      const o = { v: 0 }, N = +m[2];
+      gsap.to(o, { v: N, duration: 1.6, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%", once: true }, onUpdate: () => { tn.nodeValue = m[1] + Math.round(o.v) + m[3]; } });
+    });
+  }
+
+  // ---------- AI assistant ----------
+  const panel = $("#ai"), log = $("#ai-log"), input = $("#ai-in"), sugBox = $("#ai-sugs"), stateEl = $("#ai-state");
+  const history = []; let voiceOn = true, busy = false, greeted = false;
+  let sampleP = null, ttsP = null, dictP = null, dict = null, said = "", wired = false;
+  const capa = (n) => (window.claude && typeof window.claude.use === "function") ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+  function open() { panel.hidden = false; $(".ai-fab").hidden = true; if (!sampleP) { sampleP = capa("sample"); ttsP = capa("tts"); dictP = capa("dictation"); dictP.then((d) => { if (d) { dict = d; $("#ai-mic").hidden = false; } }); } if (!greeted) { greeted = true; bot(t("aiHello"), true); } setTimeout(() => input.focus(), 50); }
+  function close() { panel.hidden = true; $(".ai-fab").hidden = false; stopVoice(); }
+  $$("[data-open-ai]").forEach((b) => b.addEventListener("click", open));
+  $("#ai-close").addEventListener("click", close);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !panel.hidden) close(); });
+  $("#ai-voice").addEventListener("click", (e) => { voiceOn = !voiceOn; e.currentTarget.setAttribute("aria-pressed", String(voiceOn)); if (!voiceOn) stopVoice(); });
+  function renderSugs() { sugBox.innerHTML = ""; (I18N[lang].sugs || []).forEach((s) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s; b.addEventListener("click", () => ask(s)); sugBox.append(b); }); }
+  function add(cls, text) { const d = document.createElement("div"); d.className = "msg " + cls; d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; }
+  function withActions(d) { const acts = document.createElement("div"); acts.className = "acts"; const a = document.createElement("a"); a.href = "tel:+17862380253"; a.textContent = t("call") + " 786-238-0253"; const b = document.createElement("a"); b.href = "sms:+17862380253"; b.textContent = t("text"); b.className = "alt"; acts.append(a, b); d.append(acts); }
+  function bot(text, speakIt) { const d = add("bot", text); if (/786|texto|text|llam|call|estimad|estimate|cita|book/i.test(text)) withActions(d); history.push({ role: "assistant", content: text }); if (speakIt) speak(text); return d; }
+  // voice: Claude voice when the viewer has it, else the browser's own speech
+  async function speak(text) {
+    if (!voiceOn) return;
+    const clean = text.replace(/\s+/g, " ").slice(0, 600);
+    const tts = ttsP ? await ttsP : null;
+    if (tts) { try { stateEl.innerHTML = ""; stateEl.append(t("aiSpeaking")); stateEl.insertAdjacentHTML("beforeend", '<span class="wave"><i></i><i></i><i></i></span>'); await tts.speak(clean, { language: lang === "es" ? "es" : "en" }); } catch (e) { browserSpeak(clean); } finally { stateEl.textContent = t("aiOnline"); } return; }
+    browserSpeak(clean);
+  }
+  function browserSpeak(text) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = lang === "es" ? "es-US" : "en-US"; u.rate = 1.02;
+      const vs = speechSynthesis.getVoices(); const v = vs.find((x) => x.lang && x.lang.toLowerCase().startsWith(lang) && /natural|premium|enhanced|google|paulina|m[oó]nica|samantha|ava/i.test(x.name)) || vs.find((x) => x.lang && x.lang.toLowerCase().startsWith(lang)); if (v) u.voice = v;
+      u.onstart = () => { stateEl.textContent = t("aiSpeaking"); stateEl.insertAdjacentHTML("beforeend", '<span class="wave"><i></i><i></i><i></i></span>'); };
+      u.onend = u.onerror = () => { stateEl.textContent = t("aiOnline"); };
+      speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function stopVoice() { try { speechSynthesis.cancel(); } catch (e) {} if (ttsP) ttsP.then((x) => { try { x && x.stop(); } catch (e) {} }); }
+  // the local brain: answers from the business facts when Claude is not available to this viewer
+  function local(q) {
+    const s = q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    let best = null, score = 0;
+    for (const item of KB) { let sc = 0; for (const w of item.k) if (s.includes(w)) sc += w.length > 4 ? 2 : 1; if (sc > score) { score = sc; best = item; } }
+    return best && score > 0 ? best[lang] : t("aiFallback");
+  }
+  async function ask(q) {
+    q = q.trim(); if (!q || busy) return; busy = true; add("you", q); history.push({ role: "user", content: q }); input.value = "";
+    const typing = add("bot typing", t("aiTyping"));
+    const sample = sampleP ? await sampleP : null;
+    let answer = null;
+    if (sample) {
+      try {
+        const sys = I18N.es.aiSystem + "\n\nResponde en " + (lang === "es" ? "español" : "English") + ". Máximo 3 frases cortas, tono cálido de Miami. No inventes precios exactos; ofrece el estimado gratis y llamar o enviar un texto al 786-238-0253. Nunca menciones WhatsApp.\n\nDatos del negocio:\n" + KB.map((x) => "- " + x.es).join("\n");
+        const msgs = [{ role: "user", content: sys + "\n\n(Conversación sigue.)" }, { role: "assistant", content: "Entendido." }, ...history.slice(-10)];
+        const r = await sample(msgs, { modelTier: "quick", cache: false, onText: ({ text }) => { typing.classList.remove("typing"); typing.textContent = text; log.scrollTop = log.scrollHeight; } });
+        answer = (r && r.text || "").trim() || null;
+      } catch (e) { answer = null; }
+    }
+    if (!answer) { await new Promise((r) => setTimeout(r, 450)); answer = local(q); }
+    typing.remove(); bot(answer, true); busy = false;
+  }
+  $("#ai-form").addEventListener("submit", (e) => { e.preventDefault(); ask(input.value); });
+  $("#ai-mic").addEventListener("click", () => {
+    const btn = $("#ai-mic"), d = dict; if (!d) return;
+    if (btn.getAttribute("aria-pressed") === "true") { d.stop().catch(() => {}); return; }
+    said = "";
+    d.start().catch(() => { btn.hidden = true; });
+    if (!wired) {
+      wired = true;
+      d.onPartial(({ text }) => { input.value = (said + " " + text).trim(); });
+      d.onFinal(({ text }) => { said = (said + " " + text).trim(); input.value = said; });
+      d.onState(({ state }) => { btn.setAttribute("aria-pressed", String(state === "listening")); if (state === "idle" && said) { const q = said; said = ""; ask(q); } });
+    }
+  });
+  apply();
+  // hero headline: one word at a time
+  if (!reduce && window.gsap) {
+    const h = $(".hero h1");
+    const wrapWords = (node) => { [...node.childNodes].forEach((n) => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.nodeValue.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const sp = document.createElement("span"); sp.className = "w"; sp.textContent = w; f.append(sp); } }); n.replaceWith(f); } else if (n.nodeType === 1) wrapWords(n); }); };
+    wrapWords(h);
+    gsap.from(h.querySelectorAll(".w"), { yPercent: 90, opacity: 0, rotate: 1.5, duration: 1.3, ease: "expo.out", stagger: 0.075, delay: 1.7, clearProps: "all" });
+  }
+})();
+</script>
+</body>
+</html>
