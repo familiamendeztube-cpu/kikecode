@@ -321,6 +321,19 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .glink{margin-top:10px;background:none;border:0;color:var(--fg);text-decoration:underline;cursor:pointer;font-size:14px;opacity:.8}
 @keyframes gp{70%{box-shadow:0 0 0 18px rgba(255,122,26,0)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0)}}
 @keyframes gfloat{50%{transform:translateY(-8px)}}
+
+/* 3D tilt card */
+.tilt3{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform;position:relative}
+.tilt3 .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.18),transparent 60%)}
+.tilt3:hover .glare{opacity:1}
+.tilt3>*{transform:translateZ(22px)}
+@media (prefers-reduced-motion:reduce){.tilt3{transform:none!important;transition:none}.tilt3>*{transform:none}}
+/* hero 3D layer + guided tour */
+#hero3d{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.95}
+.tour-fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:39;display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;font:600 14px var(--display);background:linear-gradient(135deg,var(--acc-2),var(--acc));color:var(--acc-ink);box-shadow:0 12px 34px -8px rgba(255,122,26,.75)}
+.tour-fab.hidden{display:none}
+.tour-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:41;display:flex;gap:10px}
+.tour-bar button{padding:11px 18px;border-radius:999px;border:0;cursor:pointer;font:600 13px var(--display);background:rgba(10,11,13,.9);color:var(--fg);box-shadow:0 0 0 1px var(--line) inset;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 </style>
 </head>
 <body>
@@ -352,6 +365,7 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <section class="hero">
   <img class="poster" src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263-1024x768.jpg" alt="">
   <video autoplay muted loop playsinline preload="auto" poster="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263-1024x768.jpg"><source src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Quintero-18.mp4" type="video/mp4"></video>
+  <canvas id="hero3d" aria-label="Animación 3D: el camión de Quintero" style=""></canvas>
   <div class="hero-in g"><div class="wrap">
     <p class="k"><span class="dot"></span><span data-i="kicker"></span></p>
     <h1 data-i="h1" data-html></h1>
@@ -447,6 +461,9 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 
 <div class="gate" id="gate" role="dialog" aria-label="Welcome"><div class="gin"><svg class="glogo" aria-hidden="true"><use href="#logo"/></svg><p class="gk">Quintero Delivery &amp; Moving · Miami</p><h2 class="gh">Moving in Miami,<br><em>without the stress.</em></h2><p class="gp">212 Google reviews · BBB A+ · Free estimates</p><button type="button" class="gbtn" id="gate-en"><span class="gpulse"></span>Enter the site</button><p class="gnote">Our assistant will greet you out loud. Turn your sound on.</p><button type="button" class="glink" id="gate-es">Entrar en español</button></div></div>
 <a class="demo-tag" href="index.html" data-i="demo">← Propuesta para Quintero</a>
+
+<button class="tour-fab" id="tour-btn" type="button">▶ <span>Ver presentación</span></button>
+<div class="tour-bar" id="tour-bar" hidden><button type="button" id="tour-pause">Pausa</button><button type="button" id="tour-skip">Saltar »</button></div>
 
 <button class="ai-fab" type="button" data-open-ai aria-controls="ai"><span class="av"><svg aria-hidden="true"><use href="#logo"/></svg></span><span><span data-i="aiName"></span><small data-i="aiSub"></small></span></button>
 <div class="ai" id="ai" hidden role="dialog" aria-label="Asistente Quintero">
@@ -614,6 +631,148 @@ const KB = [{"k": ["gratis", "free", "costo", "cost", "precio", "price", "cuanto
     const wrapWords = (node) => { [...node.childNodes].forEach((n) => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.nodeValue.split(/(\s+)/).forEach((w) => { if (!w) return; if (/^\s+$/.test(w)) f.append(w); else { const sp = document.createElement("span"); sp.className = "w"; sp.textContent = w; f.append(sp); } }); n.replaceWith(f); } else if (n.nodeType === 1) wrapWords(n); }); };
     wrapWords(h);
     gsap.from(h.querySelectorAll(".w"), { yPercent: 90, opacity: 0, rotate: 1.5, duration: 1.3, ease: "expo.out", stagger: 0.075, delay: 1.7, clearProps: "all" });
+  }
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+/* Hero 3D: the Quintero truck drifts over the video in brand orange. Pauses
+   offscreen or when the tab hides; one static frame under prefers-reduced-motion. */
+import * as THREE from "three";
+const canvas = document.getElementById("hero3d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = matchMedia("(max-width: 767px)").matches;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
+scene.add(new THREE.HemisphereLight(0xfff1dd, 0x0a0b0d, 1.2));
+const key = new THREE.DirectionalLight(0xffa45c, 2.4); key.position.set(4, 6, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff7a1a, 1.2); rim.position.set(-5, 3, -4); scene.add(rim);
+const truck = new THREE.Group();
+const orange = new THREE.MeshStandardMaterial({ color: 0xff7a1a, roughness: 0.4, metalness: 0.1 });
+const dark = new THREE.MeshStandardMaterial({ color: 0x1d2b3e, roughness: 0.6 });
+const white = new THREE.MeshStandardMaterial({ color: 0xf5f4f0, roughness: 0.4 });
+const tireM = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.95 });
+function part(geo, mat, x, y, z) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); truck.add(m); return m; }
+part(new THREE.BoxGeometry(1.6, 1.1, 1.9), orange, 1.75, 0.95, 0);
+part(new THREE.BoxGeometry(0.12, 0.55, 1.5), dark, 0.98, 1.25, 0);
+part(new THREE.BoxGeometry(3.4, 1.7, 2), white, -0.85, 1.25, 0);
+part(new THREE.BoxGeometry(3.42, 0.25, 2.02), orange, -0.85, 2.2, 0);
+const wheels = [];
+[[-1.7, -0.85], [1.5, -0.85], [-1.7, 0.85], [1.5, 0.85]].forEach(([x, z]) => { const w = part(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 20), tireM, x, 0.42, z); w.rotation.x = Math.PI / 2; wheels.push(w); });
+const homeX = mobile ? 0 : 1.5, camZ = mobile ? 8 : 6.4;
+truck.scale.setScalar(mobile ? 0.5 : 0.8);
+truck.position.set(homeX, 0, 0);
+scene.add(truck);
+let scrollP = 0;
+const onScroll = () => { scrollP = Math.min(1, scrollY / Math.max(1, innerHeight)); };
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+let visible = true;
+new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
+document.addEventListener("visibilitychange", () => { visible = !document.hidden; });
+function resize() { const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+const clock = new THREE.Clock();
+function tick() {
+  requestAnimationFrame(tick);
+  if (!visible) return;
+  const t = clock.getElapsedTime();
+  camera.position.set(0, 1.6, camZ);
+  camera.lookAt(0, 0.9, 0);
+  truck.position.x = homeX - scrollP * 5;
+  truck.position.y = Math.sin(t * 0.9) * 0.04;
+  truck.rotation.y = Math.sin(t * 0.22) * 0.05 - scrollP * 0.4;
+  wheels.forEach((w) => { w.rotation.y += 0.02 + scrollP * 0.2; });
+  renderer.render(scene, camera);
+}
+if (reduce) { clock.getElapsedTime(); renderer.render(scene, camera); }
+else tick();
+</script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const lang = () => (document.documentElement.lang === "en" ? "en" : "es");
+
+  /* 3D tilt with glare on process and review cards (scene cards are scroll-pinned, left alone) */
+  if (!reduce && matchMedia("(hover: hover)").matches) {
+    $(".step, .rv").forEach((c) => {
+      c.classList.add("tilt3");
+      const glare = document.createElement("div"); glare.className = "glare"; c.append(glare);
+      c.addEventListener("pointermove", (e) => {
+        const r = c.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        c.style.transform = "perspective(900px) rotateY(" + ((px - 0.5) * 10).toFixed(2) + "deg) rotateX(" + ((0.5 - py) * 8).toFixed(2) + "deg)";
+        c.style.setProperty("--gx", (px * 100).toFixed(1) + "%"); c.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+      });
+      c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+    });
+  }
+
+  /* ElevenLabs narration: one line per section, once per visit, only when voice is on */
+  const NARR = {
+    es: {
+      servicios: "Esto hacemos: mudanzas de casa y oficina, empaque profesional, y desarme y armado de muebles.",
+      proceso: "Cuatro pasos claros: estimado gratis, empaque y protección, carga y transporte, y llegada con todo armado.",
+      nosotros: "Somos un equipo de Miami, con doscientas doce reseñas en Google, calificación A+ y registro federal.",
+      resenas: "Estos son comentarios reales de familias y negocios que se mudaron con nosotros.",
+      contacto: "¿Cuándo se muda? Llame o envíe un texto, y le damos el precio gratis."
+    },
+    en: {
+      servicios: "Here is what we do: home and office moves, professional packing, and furniture disassembly and assembly.",
+      proceso: "Four clear steps: free estimate, packing and protection, loading and transport, and arrival with everything assembled.",
+      nosotros: "We are a Miami crew with two hundred twelve Google reviews, an A-plus rating and federal registration.",
+      resenas: "These are real comments from families and businesses that moved with us.",
+      contacto: "When are you moving? Call or text us, and we give you a free price."
+    }
+  };
+  const MAP = [["#servicios .scene", "servicios"], ["#proceso", "proceso"], ["#nosotros", "nosotros"], ["#resenas", "resenas"], ["#contacto", "contacto"]];
+  const saidOnce = new Set();
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const hit = MAP.find(([sel]) => e.target.matches(sel));
+      if (hit && !saidOnce.has(hit[1]) && window.QuinteroVoice.isVoiceOn()) {
+        saidOnce.add(hit[1]);
+        window.QuinteroVoice.speak(NARR[lang()][hit[1]], lang());
+      }
+    }), { threshold: 0.25 });
+    MAP.forEach(([sel]) => { const el = $(sel); if (el) io.observe(el); });
+  }
+
+  /* guided tour: scroll section by section with narration, pause and skip */
+  let touring = false, paused = false, skipped = false;
+  const fab = $("#tour-btn"), bar = $("#tour-bar");
+  const TT = { es: { go: "Ver presentación", pause: "Pausa", resume: "Seguir", skip: "Saltar »" }, en: { go: "Play the tour", pause: "Pause", resume: "Resume", skip: "Skip »" } };
+  const tourText = () => {
+    if (fab) fab.innerHTML = "▶ <span>" + TT[lang()].go + "</span>";
+    if (bar && !bar.hidden) { $("#tour-pause").textContent = paused ? TT[lang()].resume : TT[lang()].pause; $("#tour-skip").textContent = TT[lang()].skip; }
+  };
+  tourText();
+  $$(".lang button").forEach((b) => b.addEventListener("click", tourText));
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function go(sel) { const el = $(sel); if (!el) return; el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); await sleep(reduce ? 300 : 1500); }
+  async function playTour() {
+    touring = true; paused = false; skipped = false;
+    fab.classList.add("hidden"); bar.hidden = false; tourText();
+    for (const [sel, key] of MAP) {
+      if (skipped) break;
+      while (paused && !skipped) await sleep(250);
+      if (skipped) break;
+      await go(sel);
+      if (!saidOnce.has(key)) { saidOnce.add(key); if (window.QuinteroVoice.isVoiceOn()) window.QuinteroVoice.speak(NARR[lang()][key], lang()); }
+      await sleep(4600);
+    }
+    stopTour();
+  }
+  function stopTour() { touring = false; window.QuinteroVoice.stopVoice(); fab.classList.remove("hidden"); bar.hidden = true; }
+  if (fab && bar) {
+    fab.addEventListener("click", playTour);
+    $("#tour-pause").addEventListener("click", (e) => { paused = !paused; e.currentTarget.textContent = paused ? TT[lang()].resume : TT[lang()].pause; });
+    $("#tour-skip").addEventListener("click", () => { skipped = true; });
+    document.addEventListener("visibilitychange", () => { if (document.hidden && touring) stopTour(); });
   }
 })();
 </script>
