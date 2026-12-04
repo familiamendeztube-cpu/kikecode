@@ -189,16 +189,18 @@ details p{color:var(--muted);margin:12px 0 0}
 .contact h2{font-size:clamp(2.4rem,5vw,4.2rem);font-weight:800;margin:14px 0 18px}
 .contact p{color:#d8d1c6;max-width:44ch}
 .bignum{font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.4vw,3.4rem);letter-spacing:-.03em;margin:20px 0 6px;user-select:all}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:28px;border-radius:22px;background:var(--panel);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px var(--line),0 50px 100px -50px #000}
-.form label{display:grid;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+/* minmax(0,1fr) and width:100% keep the fields inside the panel: a bare 1fr column grows to an input's default width */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:28px;border-radius:22px;background:var(--panel);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px var(--line),0 50px 100px -50px #000}
+.form label{display:grid;gap:6px;min-width:0;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .form .full{grid-column:1/-1}
-.form input,.form select,.form textarea{font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;padding:13px 14px;border-radius:12px;border:0;background:rgba(0,0,0,.35);box-shadow:0 0 0 1px var(--line) inset;color:var(--fg)}
+.form input,.form select,.form textarea{width:100%;min-width:0;font-family:var(--body);font-size:15px;letter-spacing:0;text-transform:none;padding:13px 14px;border-radius:12px;border:0;background:rgba(0,0,0,.35);box-shadow:0 0 0 1px var(--line) inset;color:var(--fg)}
+@supports (-webkit-touch-callout:none){.form input[type=date]{min-height:47px;-webkit-appearance:none;appearance:none}.form input[type=date]::-webkit-date-and-time-value{text-align:left}}
 .form textarea{min-height:84px;resize:vertical}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;box-shadow:0 0 0 1.5px var(--acc-2) inset}
 .form-msg{grid-column:1/-1;margin:0;min-height:1.2em;font-size:14px;color:var(--muted)}
 footer{padding-block:56px 40px;border-top:1px solid var(--line)}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
-footer .giant{font-family:var(--display);font-weight:800;font-size:clamp(4rem,17vw,15rem);letter-spacing:-.05em;line-height:.85;margin:40px 0 24px;background:linear-gradient(180deg,rgba(255,244,225,.3),rgba(255,244,225,.02));-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .giant{font-family:var(--display);font-weight:800;font-size:clamp(3rem,17vw,15rem);letter-spacing:-.05em;line-height:.85;margin:40px 0 24px;background:linear-gradient(180deg,rgba(255,244,225,.3),rgba(255,244,225,.02));-webkit-background-clip:text;background-clip:text;color:transparent}
 footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}
 .demo-tag{position:fixed;z-index:25;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:8px 12px;border-radius:999px;background:var(--panel);box-shadow:0 0 0 1px var(--line);text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 
@@ -249,21 +251,37 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 @media (max-width:900px){
   .links{display:none}
   .cue{display:none}
-  .sh,.about,.faq,.contact .in{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .nums{grid-template-columns:1fr 1fr}
+  .sh,.about,.faq,.contact .in{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
   .nums div:nth-child(3){border-left:0}
   .nums div{border-top:1px solid var(--line)}
   .hero::before{left:-30%;bottom:-10%;width:90vw;height:90vw}
   .scene .inset{display:none}
-  .scene .card{top:auto;bottom:90px;transform:none}
   .scene .tag{top:90px}
+}
+/* Phones, and any screen too short for a centered card: the card sits in the flow at the
+   bottom of the scene, which grows instead of clipping the card under the nav. */
+@media (max-width:900px),(max-height:560px){
+  .scene{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:104px 0 90px}
+  .scene .card{position:relative;left:auto;top:auto;transform:none;margin-left:max(20px,5vw)}
+}
+@media (max-height:560px){
+  .scene .inset,.scene .tag,.cue{display:none}
+  .scene .ghost{top:84px}
+}
+@media (max-width:380px){
+  .nav{gap:10px}
+  .brand{gap:8px}
+  .brand svg{width:38px;height:38px}
+  .brand b{font-size:16px;letter-spacing:.1em}
+  .lang button{padding:6px 9px}
 }
 @media (max-width:560px){
   .nav .btn span{display:none}
   .brand small{display:none}
-  .form{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
+  .form{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr)}
   .ai-fab>span:last-child{display:none}
   .ai-fab{padding:8px}
   .ai-fab .av{width:46px;height:46px}
@@ -289,6 +307,7 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .rv figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .gal{padding-block:clamp(40px,7vw,90px) clamp(72px,11vw,140px);overflow:hidden}
 .gal h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800;margin:14px 0 36px}
+.gal>.wrap{max-width:1240px;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
 .gtrack{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .grow{display:flex;gap:16px;width:max-content;animation:gal 60s linear infinite}
 .grow div{width:clamp(180px,22vw,260px);aspect-ratio:9/14;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
@@ -298,7 +317,7 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 @media (max-width:860px){.rvs{grid-template-columns:1fr}}
 
 .cinfo{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:12px;max-width:520px}
-.cinfo li{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+.cinfo li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:baseline;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
 .cinfo span{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .cinfo a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line)}.cinfo a:hover{color:var(--acc)}.cinfo b{font-weight:600}
 .soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -307,9 +326,10 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .fcol{line-height:1.9}
 @media (max-width:620px){.cinfo li{grid-template-columns:1fr;gap:4px}.fcol{text-align:left!important}}
 
-.gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 10%,#2a1405 0%,#0b0b0d 60%);transition:opacity .7s,visibility .7s}
+/* flex + margin:auto centers the welcome card but, unlike place-items:center, lets it scroll when the screen is shorter than the card */
+.gate{position:fixed;inset:0;z-index:200;display:flex;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(120% 90% at 50% 10%,#2a1405 0%,#0b0b0d 60%);transition:opacity .7s,visibility .7s}
 .gate.out{opacity:0;visibility:hidden}
-.gin{text-align:center;padding:24px;max-width:640px}
+.gin{text-align:center;padding:24px;max-width:640px;margin:auto}
 .glogo{width:84px;height:84px;margin:0 auto 22px;display:block;animation:gfloat 3s ease-in-out infinite}
 .gk{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
 .gh{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,6vw,4rem);line-height:1.02;letter-spacing:-.03em;margin:16px 0 14px}
@@ -321,6 +341,15 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .glink{margin-top:10px;background:none;border:0;color:var(--fg);text-decoration:underline;cursor:pointer;font-size:14px;opacity:.8}
 @keyframes gp{70%{box-shadow:0 0 0 18px rgba(255,122,26,0)}100%{box-shadow:0 0 0 0 rgba(255,122,26,0)}}
 @keyframes gfloat{50%{transform:translateY(-8px)}}
+/* a phone held sideways: tighten the welcome screen so both buttons fit */
+@media (max-height:560px){
+  .glogo{width:48px;height:48px;margin-bottom:10px}
+  .gh{font-size:clamp(1.7rem,8vh,2.2rem);margin:10px 0 8px}
+  .gp{margin:0 0 14px}
+  .gbtn{padding:14px 28px}
+  .gnote{margin-top:10px}
+  .glink{margin-top:4px}
+}
 
 /* 3D tilt card */
 .tilt3{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform;position:relative}
@@ -334,6 +363,11 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 .tour-fab.hidden{display:none}
 .tour-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:41;display:flex;gap:10px}
 .tour-bar button{padding:11px 18px;border-radius:999px;border:0;cursor:pointer;font:600 13px var(--display);background:rgba(10,11,13,.9);color:var(--fg);box-shadow:0 0 0 1px var(--line) inset;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* too narrow for the proposal tag, the tour and the assistant side by side: the tour goes above the proposal tag */
+@media (max-width:720px){
+  .tour-fab,.tour-bar{left:max(16px,env(safe-area-inset-left,0px));transform:none;bottom:calc(env(safe-area-inset-bottom,0px) + 82px)}
+  .scene{padding-bottom:144px}
+}
 </style>
 </head>
 <body>
@@ -435,7 +469,7 @@ footer .fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       <p data-i="ctP"></p>
       <p class="bignum">786-238-0253</p>
       <div class="ctas"><a class="btn btn-acc" href="tel:+17862380253"><svg aria-hidden="true"><use href="#i-phone"/></svg><span data-i="call">Llamar</span></a><a class="btn btn-line" href="sms:+17862380253"><svg aria-hidden="true"><use href="#i-sms"/></svg><span data-i="text">Enviar texto</span></a></div>
-      <ul class="cinfo"><li><span data-i="ciPh"></span><a href="tel:+17862380253">(786) 238-0253</a> · <a href="tel:+13054561834">(305) 456-1834</a></li><li><span data-i="ciEm"></span><a href="mailto:quinterodmoving@yahoo.com">quinterodmoving@yahoo.com</a></li><li><span data-i="ciAd"></span><a href="https://www.google.com/maps/search/?api=1&amp;query=3830+NW+171st+St+Miami+Gardens+FL+33055" target="_blank" rel="noopener">3830 NW 171st St, Miami Gardens, FL 33055</a></li><li><span data-i="ciHr"></span><b data-i="ciHrV"></b></li></ul>
+      <ul class="cinfo"><li><span data-i="ciPh"></span><div><a href="tel:+17862380253">(786) 238-0253</a> · <a href="tel:+13054561834">(305) 456-1834</a></div></li><li><span data-i="ciEm"></span><a href="mailto:quinterodmoving@yahoo.com">quinterodmoving@yahoo.com</a></li><li><span data-i="ciAd"></span><a href="https://www.google.com/maps/search/?api=1&amp;query=3830+NW+171st+St+Miami+Gardens+FL+33055" target="_blank" rel="noopener">3830 NW 171st St, Miami Gardens, FL 33055</a></li><li><span data-i="ciHr"></span><b data-i="ciHrV"></b></li></ul>
     </div>
     <form class="form" id="form" novalidate>
       <label><span data-i="fName"></span><input id="f-name" autocomplete="name"></label>
@@ -779,7 +813,7 @@ else tick();
     if (bar && !bar.hidden) { $("#tour-pause").textContent = paused ? TT[lang()].resume : TT[lang()].pause; $("#tour-skip").textContent = TT[lang()].skip; }
   };
   tourText();
-  $$(".lang button").forEach((b) => b.addEventListener("click", tourText));
+  $$(".lang button, #gate-en, #gate-es").forEach((b) => b.addEventListener("click", tourText));
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function go(sel) { const el = $(sel); if (!el) return; el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); await sleep(reduce ? 300 : 1500); }
   async function playTour() {
