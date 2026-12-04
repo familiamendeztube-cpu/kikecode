@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Propuesta para Quintero Delivery &amp; Moving</title>
+<meta name="description" content="Propuesta de Professional Latino Workers para Quintero Delivery & Moving: sitio web bilingüe y asistente con IA.">
+<meta property="og:title" content="Propuesta para Quintero Delivery & Moving">
+<meta property="og:description" content="Un sitio bilingüe premium y una asistente con IA que contesta cada llamada.">
+<meta property="og:image" content="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Slider-1.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#0a0b0d;--ink-2:#111317;--fg:#f5f0e8;--muted:#a8a298;--line:rgba(255,244,225,.13);--acc:#ff7a1a;--acc-2:#ffa45c;--acc-ink:#1d0d02;--good:#46d39a;--bad:#ff6b6b;
+--display:"Manrope",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--fg);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.035em;line-height:1.02;margin:0}
+em{font-family:var(--serif);font-weight:400;color:var(--acc-2);letter-spacing:-.01em}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.k{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font:600 15px var(--display);text-decoration:none;border:0;cursor:pointer}
+.btn-acc{background:linear-gradient(135deg,var(--acc-2),var(--acc));color:var(--acc-ink);box-shadow:0 10px 30px -10px rgba(255,122,26,.7)}
+.btn-line{box-shadow:0 0 0 1px var(--line) inset;color:var(--fg);background:rgba(255,255,255,.03)}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:16px;padding:14px max(16px,3vw);background:rgba(10,11,13,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.top b{font:800 14px var(--display);letter-spacing:.08em}.top small{display:block;font:10px var(--mono);letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.top .sp{flex:1}
+.lang{display:flex;padding:3px;border-radius:999px;box-shadow:0 0 0 1px var(--line) inset}
+.lang button{border:0;background:none;color:var(--muted);font:600 12px var(--mono);padding:6px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px 0 64px;overflow:hidden}
+.hero .bg{position:absolute;inset:0}.hero .bg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) brightness(.55)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,11,13,.35),rgba(10,11,13,.2) 40%,var(--ink))}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.7rem,8vw,6.4rem);font-weight:800;margin:18px 0 22px;max-width:14ch}
+.hero p.lead{max-width:56ch;color:#ddd6cb;font-size:clamp(1.05rem,1.6vw,1.2rem);margin:0 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+section.blk{padding-block:clamp(72px,10vw,130px)}
+.sh h2{font-size:clamp(2.1rem,5vw,3.8rem);font-weight:800;margin:14px 0 18px;max-width:20ch}
+.sh p{color:var(--muted);max-width:60ch;margin:0 0 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{padding:26px;border-radius:20px;background:var(--ink-2);box-shadow:0 0 0 1px var(--line) inset}
+.card strong{display:block;font:800 clamp(2rem,4vw,3rem)/1 var(--display);letter-spacing:-.04em;color:var(--fg);margin-bottom:10px}
+.card p{margin:0;color:var(--muted)}
+.vs .card h3{font-size:1.35rem;margin:10px 0 16px}
+.vs ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.vs li{padding-left:28px;position:relative;color:#d8d1c6}
+.vs li::before{position:absolute;left:0;top:0;font-weight:700}
+.vs .now li::before{content:"✕";color:var(--bad)}
+.vs .new{box-shadow:0 0 0 1px rgba(255,122,26,.5) inset;background:linear-gradient(160deg,rgba(255,122,26,.10),var(--ink-2) 50%)}
+.vs .new li::before{content:"✓";color:var(--good)}
+.show{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.show .pic{border-radius:22px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 0 0 1px var(--line),0 40px 80px -30px rgba(0,0,0,.8);position:relative}
+.show .pic img{width:100%;height:100%;object-fit:cover}
+.show .pic span{position:absolute;left:16px;bottom:16px;font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:rgba(10,11,13,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.show h3{font-size:clamp(1.8rem,3.6vw,2.8rem);margin:12px 0 16px}
+.show p{color:#d3ccc1;margin:0 0 22px}
+.chat{display:grid;gap:12px;max-width:560px}
+.b{padding:14px 18px;border-radius:18px;max-width:88%;font-size:15px}
+.b small{display:block;font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.b.c{background:#1b1d22;justify-self:start;border-bottom-left-radius:6px}
+.b.a{background:linear-gradient(135deg,rgba(255,164,92,.18),rgba(255,122,26,.12));box-shadow:0 0 0 1px rgba(255,122,26,.35) inset;justify-self:end;border-bottom-right-radius:6px}
+.b.sms{background:#0f2a1e;box-shadow:0 0 0 1px rgba(70,211,154,.35) inset;justify-self:end;font-family:var(--mono);font-size:13px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps .card::before{counter-increment:s;content:"0" counter(s);font:500 12px var(--mono);letter-spacing:.2em;color:var(--acc-2);display:block;margin-bottom:14px}
+.steps h3{font-size:1.2rem;margin-bottom:8px}
+.end{text-align:center}
+.end h2{font-size:clamp(2.4rem,6vw,4.8rem);font-weight:800;margin:16px auto 20px;max-width:16ch}
+.end p{color:var(--muted);max-width:54ch;margin:0 auto 30px}
+.end .ctas{justify-content:center}
+footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (max-width:900px){.grid3,.grid2,.show,.steps{grid-template-columns:1fr}.top small{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><b>PROFESSIONAL LATINO WORKERS</b><small data-i="topSub"></small></div>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" aria-pressed="true">ES</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</header>
+
+<section class="hero">
+  <div class="bg"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Slider-1.jpeg" alt=""></div>
+  <div class="wrap">
+    <p class="k" data-i="hK"></p>
+    <h1 data-i="hH" data-html></h1>
+    <p class="lead" data-i="hP"></p>
+    <div class="ctas"><a class="btn btn-acc" href="mudanzas.html" data-i="hCta"></a><a class="btn btn-line" href="#ia" data-i="hCta2"></a></div>
+  </div>
+</section>
+
+<section class="blk"><div class="wrap">
+  <div class="sh rv"><p class="k" data-i="fK"></p><h2 data-i="fH" data-html></h2><p data-i="fP"></p></div>
+  <div class="grid3">
+    <div class="card rv"><strong>212</strong><p data-i="f1"></p></div>
+    <div class="card rv"><strong>A+</strong><p data-i="f2"></p></div>
+    <div class="card rv"><strong>2013</strong><p data-i="f3"></p></div>
+  </div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><p class="k" data-i="vK"></p><h2 data-i="vH" data-html></h2><p data-i="vP"></p></div>
+  <div class="grid2 vs">
+    <div class="card now rv"><p class="k" data-i="v1k"></p><h3 data-i="v1h"></h3><ul><li data-i="v1a"></li><li data-i="v1b"></li><li data-i="v1c"></li><li data-i="v1d"></li><li data-i="v1e"></li></ul></div>
+    <div class="card new rv"><p class="k" data-i="v2k"></p><h3 data-i="v2h"></h3><ul><li data-i="v2a"></li><li data-i="v2b"></li><li data-i="v2c"></li><li data-i="v2d"></li><li data-i="v2e"></li></ul></div>
+  </div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap show">
+  <a class="pic rv" href="mudanzas.html"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/02/Segundomodulo_2025-980x822.png" alt="" loading="lazy"><span data-i="sTag"></span></a>
+  <div class="rv">
+    <p class="k" data-i="sK"></p><h3 data-i="sH" data-html></h3><p data-i="sP"></p>
+    <a class="btn btn-acc" href="mudanzas.html" data-i="sCta"></a>
+  </div>
+</div></section>
+
+<section class="blk" id="ia" style="padding-top:0"><div class="wrap show">
+  <div class="rv">
+    <p class="k" data-i="aK"></p><h3 data-i="aH" data-html></h3><p data-i="aP"></p>
+    <a class="btn btn-line" href="mudanzas.html#ai" data-i="aCta"></a>
+  </div>
+  <div class="chat rv" aria-label="Ejemplo de llamada">
+    <div class="b c"><small data-i="cWho"></small><span data-i="c1"></span></div>
+    <div class="b a"><small data-i="aWho"></small><span data-i="c2"></span></div>
+    <div class="b c"><small data-i="cWho"></small><span data-i="c3"></span></div>
+    <div class="b a"><small data-i="aWho"></small><span data-i="c4"></span></div>
+    <div class="b sms"><small data-i="smsWho"></small><span data-i="c5"></span></div>
+  </div>
+</div></section>
+
+<section class="blk" style="padding-top:0"><div class="wrap">
+  <div class="sh rv"><p class="k" data-i="pK"></p><h2 data-i="pH" data-html></h2></div>
+  <div class="steps">
+    <div class="card rv"><h3 data-i="p1h"></h3><p data-i="p1p"></p></div>
+    <div class="card rv"><h3 data-i="p2h"></h3><p data-i="p2p"></p></div>
+    <div class="card rv"><h3 data-i="p3h"></h3><p data-i="p3p"></p></div>
+    <div class="card rv"><h3 data-i="p4h"></h3><p data-i="p4p"></p></div>
+  </div>
+</div></section>
+
+<section class="blk end"><div class="wrap rv">
+  <p class="k" data-i="eK"></p><h2 data-i="eH" data-html></h2><p data-i="eP"></p>
+  <div class="ctas"><a class="btn btn-acc" href="mudanzas.html" data-i="hCta"></a></div>
+</div></section>
+
+<footer><div class="wrap"><span>Professional Latino Workers</span><span data-i="foot"></span></div></footer>
+
+<script>
+const I18N = {
+es: {
+  topSub: "Propuesta para Quintero", hK: "Propuesta · Quintero Delivery & Moving",
+  hH: "Eric, su equipo ya es de los mejores de Miami. <em>Su sitio debería decirlo.</em>",
+  hP: "Preparamos un sitio nuevo, premium y en español e inglés, con fotos reales de su equipo y una asistente con IA que contesta cada llamada y cada pregunta, de día y de noche.",
+  hCta: "Ver su sitio nuevo →", hCta2: "Cómo contesta la IA",
+  fK: "Lo que encontramos", fH: "Su reputación <em>ya está ganada.</em>", fP: "Buscamos su negocio en todo internet. Los clientes hablan muy bien de usted, de su equipo y de lo claro que es con el precio.",
+  f1: "reseñas en Google, con un promedio de 4.6 estrellas", f2: "en el BBB, sin quejas en los últimos 3 años", f3: "registrado en el USDOT (2454061), con 3 camiones trabajando",
+  vK: "Dónde se pierden clientes", vH: "Hoy, quien habla inglés <em>no lo puede leer.</em>", vP: "Su sitio actual tiene buenas fotos, pero solo está en español y depende de que usted conteste cada llamada.",
+  v1k: "Sitio actual", v1h: "quinterodeliveryandmoving.net",
+  v1a: "Solo en español: el cliente que habla inglés se va a otra compañía", v1b: "Diseño de plantilla, igual al de muchos competidores", v1c: "Sus 212 reseñas casi no se ven", v1d: "Si usted está en una mudanza, la llamada se pierde", v1e: "Cuatro direcciones distintas en internet confunden a Google",
+  v2k: "Sitio nuevo", v2h: "Quintero, versión premium",
+  v2a: "Español e inglés con un botón", v2b: "Diseño de cine con fotos y videos reales de su equipo", v2c: "Reseñas, BBB A+ y USDOT al frente para ganar confianza", v2d: "Asistente con IA que habla y contesta al instante", v2e: "Botones de llamar, texto y estimado en cada pantalla",
+  sTag: "Toque para abrir", sK: "Su sitio nuevo", sH: "Hecho con <em>sus fotos reales.</em>", sP: "Cada foto y video es de sus mudanzas. Al bajar, la página se mueve como una película: servicios, proceso, reseñas y el estimado gratis al final.", sCta: "Abrir el sitio →",
+  aK: "Asistente con IA", aH: "Nunca más <em>una llamada perdida.</em>", aP: "Mientras su equipo está cargando un camión, la asistente contesta en inglés o en español, toma los datos de la mudanza y le manda el cliente por texto.", aCta: "Probar la asistente en el sitio",
+  cWho: "Cliente · 9:42 PM", aWho: "Asistente Quintero",
+  c1: "Hi, I need movers this Saturday, from Doral to Kendall.",
+  c2: "Of course! Quintero can help. Is it a house or an apartment, and which floor?",
+  c3: "Two-bedroom apartment, third floor, there's an elevator.",
+  c4: "Perfect. I'll send this to Eric now and he'll text you a free estimate first thing tomorrow.",
+  smsWho: "Texto para Eric", c5: "Nuevo cliente: mudanza sábado, Doral → Kendall, apto 2 cuartos, 3er piso con elevador. Llamó 9:42 PM.",
+  pK: "Cómo seguimos", pH: "Listo en días, <em>no en meses.</em>",
+  p1h: "Usted revisa", p1p: "Mire el sitio y la asistente y díganos qué cambiar.", p2h: "Ajustamos", p2p: "Ponemos sus datos finales, dirección y horario.", p3h: "Publicamos", p3p: "Lo conectamos a su dominio y a Google.", p4h: "Contestamos", p4p: "La asistente empieza a atender sus llamadas y le manda cada cliente por texto.",
+  eK: "Siguiente paso", eH: "Mire su sitio <em>y díganos qué le parece.</em>", eP: "Es una muestra preparada solo para usted. Nada se publica sin su aprobación.",
+  foot: "Muestra preparada para Quintero Delivery & Moving"
+},
+en: {
+  topSub: "Proposal for Quintero", hK: "Proposal · Quintero Delivery & Moving",
+  hH: "Eric, your crew is already one of Miami's best. <em>Your website should say so.</em>",
+  hP: "We built a new, premium site in Spanish and English, with real photos of your crew and an AI assistant that answers every call and question, day and night.",
+  hCta: "See your new site →", hCta2: "How the AI answers",
+  fK: "What we found", fH: "Your reputation <em>is already earned.</em>", fP: "We searched for your business across the internet. Customers speak highly of you, your crew and how upfront you are about price.",
+  f1: "Google reviews, averaging 4.6 stars", f2: "with the BBB, and no complaints in the last 3 years", f3: "USDOT registered (2454061), with 3 trucks on the road",
+  vK: "Where customers slip away", vH: "Today, English speakers <em>can't read your site.</em>", vP: "Your current site has good photos, but it's Spanish only and depends on you picking up every call.",
+  v1k: "Current site", v1h: "quinterodeliveryandmoving.net",
+  v1a: "Spanish only: English-speaking customers go to another company", v1b: "Template design that looks like many competitors", v1c: "Your 212 reviews are hard to see", v1d: "If you're on a move, the call is lost", v1e: "Four different addresses online confuse Google",
+  v2k: "New site", v2h: "Quintero, premium edition",
+  v2a: "Spanish and English with one tap", v2b: "Cinematic design with real photos and videos of your crew", v2c: "Reviews, BBB A+ and USDOT up front to build trust", v2d: "A talking AI assistant that answers instantly", v2e: "Call, text and estimate buttons on every screen",
+  sTag: "Tap to open", sK: "Your new site", sH: "Built with <em>your real photos.</em>", sP: "Every photo and video comes from your moves. As you scroll, the page plays like a film: services, process, reviews and the free estimate at the end.", sCta: "Open the site →",
+  aK: "AI assistant", aH: "Never miss <em>another call.</em>", aP: "While your crew is loading a truck, the assistant answers in English or Spanish, takes the move details and texts you the customer.", aCta: "Try the assistant on the site",
+  cWho: "Customer · 9:42 PM", aWho: "Quintero Assistant",
+  c1: "Hi, I need movers this Saturday, from Doral to Kendall.",
+  c2: "Of course! Quintero can help. Is it a house or an apartment, and which floor?",
+  c3: "Two-bedroom apartment, third floor, there's an elevator.",
+  c4: "Perfect. I'll send this to Eric now and he'll text you a free estimate first thing tomorrow.",
+  smsWho: "Text to Eric", c5: "New customer: Saturday move, Doral → Kendall, 2-bed apt, 3rd floor with elevator. Called 9:42 PM.",
+  pK: "Next steps", pH: "Ready in days, <em>not months.</em>",
+  p1h: "You review", p1p: "Look at the site and the assistant and tell us what to change.", p2h: "We adjust", p2p: "We add your final details, address and hours.", p3h: "We launch", p3p: "We connect it to your domain and to Google.", p4h: "We answer", p4p: "The assistant starts taking your calls and texts you every customer.",
+  eK: "Next step", eH: "Look at your site <em>and tell us what you think.</em>", eP: "This is a sample made just for you. Nothing goes live without your approval.",
+  foot: "Sample prepared for Quintero Delivery & Moving"
+}};
+(() => {
+  let lang = "es";
+  try { const s = localStorage.getItem("quintero-lang"); if (s === "en" || s === "es") lang = s; } catch (e) {}
+  const apply = () => {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i]").forEach((el) => { const v = I18N[lang][el.dataset.i] ?? ""; if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  };
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("quintero-lang", lang); } catch (e) {} apply(); }));
+  apply();
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 }) : null;
+  document.querySelectorAll(".rv").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+})();
+</script>
+</body>
+</html>
