@@ -175,7 +175,11 @@ footer .brand b{color:#fff}footer .brand small{color:#8996a8}
 .ai form button{border:0;background:var(--acc);color:#fff;border-radius:12px;padding:0 14px;cursor:pointer;font-weight:700}
 .ai form .mic{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line) inset;padding:0 11px;display:grid;place-items:center}.ai form .mic[hidden]{display:none}.ai form .mic[aria-pressed="true"]{background:#e5484d;color:#fff;animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(229,72,77,.25)}}
 .rvl{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rvl.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rvl{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.tilt3{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform;position:relative}
+.tilt3 .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 60%)}
+.tilt3:hover .glare{opacity:1}
+.tilt3>*{transform:translateZ(28px)}
+@media (prefers-reduced-motion:reduce){.rvl{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.tilt3{transform:none!important;transition:none}.tilt3>*{transform:none}}
 @media (max-width:1020px){.links{display:none}.links.open{display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:var(--bg);padding:12px 16px 18px;border-bottom:1px solid var(--line)}.menu-btn{display:block}
  header.nav .btn{display:none}.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.cgrid{grid-template-columns:1fr 1fr}.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.hero .wrap,.quote .wrap,.about .wrap,.faq{grid-template-columns:1fr}.svc,.steps,.rvs{grid-template-columns:1fr}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -393,6 +397,7 @@ footer .brand b{color:#fff}footer .brand small{color:#8996a8}
 
 <div class="lb" id="lb" hidden role="dialog" aria-label="Foto"><img alt="" id="lb-img"><button class="x" type="button" aria-label="Cerrar">✕</button><button class="p" type="button" aria-label="Anterior">‹</button><button class="n" type="button" aria-label="Siguiente">›</button></div>
 
+<script src="voice.js"></script>
 <script>
 const I18N = {
 es: {
@@ -553,13 +558,25 @@ const KB = [
  document.addEventListener("keydown", (e) => { if (lb.hidden) return; if (e.key === "Escape") lb.hidden = true; if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
  // reveal
  const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 }) : null;
- $$(".rvl").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
- // assistant (speaks with the device voice)
+ $(".rvl").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+ // 3D tilt cards with glare (desktop, motion allowed)
+ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if (!reduce && matchMedia("(hover: hover)").matches) {
+  $("#servicios .card, #proceso .card").forEach((c) => {
+   c.classList.add("tilt3");
+   const glare = document.createElement("div"); glare.className = "glare"; c.append(glare);
+   c.addEventListener("pointermove", (e) => {
+    const r = c.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    c.style.transform = "perspective(900px) rotateY(" + ((px - 0.5) * 10).toFixed(2) + "deg) rotateX(" + ((0.5 - py) * 8).toFixed(2) + "deg)";
+    c.style.setProperty("--gx", (px * 100).toFixed(1) + "%"); c.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+   });
+   c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+  });
+ }
+ // assistant (speaks with the ElevenLabs voice)
  const ai = $("#ai"), log = $("#ai-log"); let opened = false;
- function speak(txt) { try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt.replace(/786-238-0253/g, lang === "es" ? "siete ocho seis, dos tres ocho, cero dos cinco tres" : "seven eight six, two three eight, zero two five three")); u.lang = lang === "es" ? "es-US" : "en-US"; const vs = speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith(lang)); if (vs.length) u.voice = vs.find((v) => /female|mujer|paulina|monica|samantha|google/i.test(v.name)) || vs[0]; u.rate = 1.02; pendingSay = txt; u.onstart = () => { pendingSay = null; }; speechSynthesis.speak(u); } catch (e) {} }
- let pendingSay = null;
- const unlock = () => { if (pendingSay && !ai.hidden) { const s = pendingSay; pendingSay = null; speak(s); } };
- ["pointerdown", "keydown", "touchstart"].forEach((ev) => addEventListener(ev, unlock, { passive: true }));
+ function speak(txt) { window.QuinteroVoice.speak(txt, lang); }
  function add(cls, txt) { const d = document.createElement("div"); d.className = cls; d.textContent = txt; log.append(d); log.scrollTop = log.scrollHeight; return d; }
  function bot(txt) { const d = add("msg-b", txt); if (/786|estimad|estimate|llam|call|text/i.test(txt)) { const a = document.createElement("div"); a.className = "acts"; a.innerHTML = '<a href="tel:+17862380253">' + t("call") + '</a><a href="sms:+17862380253">' + t("text") + '</a><a href="#estimado">' + t("estShort") + '</a>'; d.append(a); } speak(txt); }
  function answer(q) { const s = q.toLowerCase(); let best = null, sc = 0; for (const it of KB) { let n = 0; for (const w of it.k) if (s.includes(w)) n += w.length > 4 ? 2 : 1; if (n > sc) { sc = n; best = it; } } return best ? best[lang] : t("aiFallback"); }
@@ -569,8 +586,8 @@ const KB = [
  $("#fab").addEventListener("click", () => openAI(false));
  setTimeout(() => { if (!opened) openAI(true); }, 2500);
  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null;
- $("#ai-mic").addEventListener("click", () => { const btn = $("#ai-mic"); if (rec) { rec.stop(); return; } try { speechSynthesis.cancel(); } catch (e) {} rec = new SR(); rec.lang = lang === "es" ? "es-US" : "en-US"; rec.interimResults = true; btn.setAttribute("aria-pressed", "true"); rec.onresult = (e) => { let x = ""; for (const res of e.results) x += res[0].transcript; $("#ai-in").value = x; }; rec.onend = () => { rec = null; btn.setAttribute("aria-pressed", "false"); if ($("#ai-in").value.trim()) ask($("#ai-in").value); }; rec.onerror = () => { btn.setAttribute("aria-pressed", "false"); }; rec.start(); });
- $("#ai-x").addEventListener("click", () => { ai.hidden = true; $("#fab").hidden = false; try { speechSynthesis.cancel(); } catch (e) {} });
+ $("#ai-mic").addEventListener("click", () => { const btn = $("#ai-mic"); if (rec) { rec.stop(); return; } window.QuinteroVoice.stopVoice(); rec = new SR(); rec.lang = lang === "es" ? "es-US" : "en-US"; rec.interimResults = true; btn.setAttribute("aria-pressed", "true"); rec.onresult = (e) => { let x = ""; for (const res of e.results) x += res[0].transcript; $("#ai-in").value = x; }; rec.onend = () => { rec = null; btn.setAttribute("aria-pressed", "false"); if ($("#ai-in").value.trim()) ask($("#ai-in").value); }; rec.onerror = () => { btn.setAttribute("aria-pressed", "false"); }; rec.start(); });
+ $("#ai-x").addEventListener("click", () => { ai.hidden = true; $("#fab").hidden = false; window.QuinteroVoice.stopVoice(); });
  $("#ai-f").addEventListener("submit", (e) => { e.preventDefault(); ask($("#ai-in").value); });
  apply();
 })();

@@ -1,0 +1,4 @@
+project_id = "mvnnyvmpabmiqaybjbae"
+
+[functions.tts]
+verify_jwt = false

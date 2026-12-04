@@ -75,7 +75,19 @@ footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--muted);f
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+/* 3D tilt card */
+.tilt3{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;will-change:transform;position:relative}
+.tilt3 .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.22),transparent 60%)}
+.tilt3:hover .glare{opacity:1}
+.tilt3>*{transform:translateZ(28px)}
+.tilt3 .lift{transform:translateZ(46px)}
+.tilt3 .deep{transform:translateZ(12px)}
+@media (prefers-reduced-motion:reduce){.tilt3{transform:none!important;transition:none}.tilt3>*{transform:none}.rv{opacity:1;transform:none;transition:none}}
+/* guided tour button */
+.tour-fab{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;border:0;cursor:pointer;font:600 14px var(--display);background:linear-gradient(135deg,var(--acc-2),var(--acc));color:var(--acc-ink);box-shadow:0 12px 34px -8px rgba(255,122,26,.75)}
+.tour-fab.hidden{display:none}
+.tour-bar{position:fixed;right:18px;bottom:18px;z-index:41;display:flex;gap:10px}
+.tour-bar button{padding:11px 18px;border-radius:999px;border:0;cursor:pointer;font:600 13px var(--display);background:rgba(10,11,13,.9);color:var(--fg);box-shadow:0 0 0 1px var(--line) inset;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 @media (max-width:900px){.grid3,.grid2,.show,.steps{grid-template-columns:1fr}.top small{display:none}}
 </style>
 </head>
@@ -87,7 +99,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </header>
 
 <section class="hero">
-  <div class="bg"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263-1024x768.jpg" alt=""></div>
+  <canvas id="hero3d" aria-label="Animación 3D: el camión de Quintero llega con cajas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+  <div class="bg" style="opacity:.28"><img src="https://quinterodeliveryandmoving.net/wp-content/uploads/2025/06/Gallery-2025-mayo-263-1024x768.jpg" alt=""></div>
   <div class="wrap">
     <p class="k" data-i="hK"></p>
     <h1 data-i="hH" data-html></h1>
@@ -151,7 +164,127 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 </div></section>
 
 <footer><div class="wrap"><span>Professional Latino Workers</span><span data-i="foot"></span></div></footer>
+<button class="tour-fab" id="tour-btn" type="button">▶ <span data-i="tour">Ver presentación</span></button>
+<div class="tour-bar" id="tour-bar" hidden><button type="button" id="tour-pause">Pausa</button><button type="button" id="tour-skip">Saltar »</button></div>
+<script src="voice.js"></script>
 
+<script src="voice.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+/* Hero 3D: stylized Quintero truck with stacked boxes, soft light, camera drift,
+   scroll-driven move into the next section. Pauses offscreen or when hidden. */
+import * as THREE from "three";
+
+const canvas = document.getElementById("hero3d");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mobile = matchMedia("(max-width: 767px)").matches;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, alpha: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
+
+scene.add(new THREE.HemisphereLight(0xfff1dd, 0x0a0b0d, 1.1));
+const key = new THREE.DirectionalLight(0xffa45c, 2.2);
+key.position.set(4, 6, 5);
+key.castShadow = !mobile;
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xff7a1a, 1.1);
+rim.position.set(-5, 3, -4);
+scene.add(rim);
+
+const ground = new THREE.Mesh(
+  new THREE.CircleGeometry(30, 48),
+  new THREE.MeshStandardMaterial({ color: 0x111317, roughness: 0.95 })
+);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = !mobile;
+scene.add(ground);
+
+/* truck: cab + box + wheels, Quintero orange */
+const truck = new THREE.Group();
+const orange = new THREE.MeshStandardMaterial({ color: 0xff7a1a, roughness: 0.4, metalness: 0.1 });
+const dark = new THREE.MeshStandardMaterial({ color: 0x1d2b3e, roughness: 0.6 });
+const white = new THREE.MeshStandardMaterial({ color: 0xf5f4f0, roughness: 0.4 });
+const tireM = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.95 });
+function part(geo, mat, x, y, z, parent = truck) {
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x, y, z);
+  m.castShadow = !mobile;
+  parent.add(m);
+  return m;
+}
+part(new THREE.BoxGeometry(1.6, 1.1, 1.9), orange, 1.75, 0.95, 0);            // cab
+part(new THREE.BoxGeometry(0.12, 0.55, 1.5), dark, 0.98, 1.25, 0);            // windshield
+part(new THREE.BoxGeometry(3.4, 1.7, 2), white, -0.85, 1.25, 0);              // cargo box
+part(new THREE.BoxGeometry(3.42, 0.25, 2.02), orange, -0.85, 2.2, 0);         // orange stripe
+const wheels = [];
+[[-1.7, -0.85], [1.5, -0.85], [-1.7, 0.85], [1.5, 0.85]].forEach(([x, z]) => {
+  const w = part(new THREE.CylinderGeometry(0.42, 0.42, 0.3, 20), tireM, x, 0.42, z);
+  w.rotation.x = Math.PI / 2;
+  wheels.push(w);
+});
+scene.add(truck);
+
+/* stacked boxes behind the truck */
+const boxes = [];
+const cardM = new THREE.MeshStandardMaterial({ color: 0xb98a55, roughness: 0.85 });
+const boxLayout = [
+  [0.5, 0.3, 1.6], [0.5, 0.3, 1.6], [0.4, 0.3, 1.2], [0.6, 0.3, 1.4], [0.4, 0.3, 1], [0.45, 0.3, 1.3]
+];
+boxLayout.forEach(([s, h, d], i) => {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(s, h, d * 0.6), cardM);
+  const col = i % 2;
+  const row = Math.floor(i / 2);
+  b.position.set(1.2 + col * 0.75 - 0.4, h / 2 + row * h, d * 0.2 - 0.4);
+  b.rotation.y = (i - 2) * 0.12;
+  b.castShadow = !mobile;
+  scene.add(b);
+  boxes.push(b);
+});
+
+let scrollP = 0;
+function onScroll() {
+  scrollP = Math.min(1, scrollY / Math.max(1, innerHeight));
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+
+let visible = true;
+new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.02 }).observe(canvas);
+document.addEventListener("visibilitychange", () => { visible = !document.hidden && visible; });
+
+function resize() {
+  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize);
+resize();
+
+const clock = new THREE.Clock();
+function tick() {
+  requestAnimationFrame(tick);
+  if (!visible) return;
+  const t = clock.getElapsedTime();
+  // subtle camera drift
+  camera.position.x = Math.sin(t * 0.18) * 0.25;
+  camera.position.y = 2.2 + Math.cos(t * 0.13) * 0.12;
+  // scroll-driven move: pull back and rise into the next section
+  camera.position.z = 7 + scrollP * 3;
+  camera.position.y += scrollP * 1.4;
+  camera.lookAt(0, 0.9 + scrollP * 0.6, 0);
+  truck.position.x = reduce ? 0 : Math.sin(t * 0.35) * 0.08;
+  truck.rotation.y = reduce ? 0 : Math.sin(t * 0.22) * 0.015;
+  if (!reduce) wheels.forEach((w) => { w.rotation.y += 0.015; });
+  boxes.forEach((b, i) => { if (!reduce) b.rotation.z = Math.sin(t * 0.5 + i) * 0.012; });
+  renderer.render(scene, camera);
+}
+tick();
+if (reduce) renderer.render(scene, camera); // one static frame
+</script>
 <script>
 const I18N = {
 es: {
@@ -212,10 +345,98 @@ en: {
     document.querySelectorAll("[data-i]").forEach((el) => { const v = I18N[lang][el.dataset.i] ?? ""; if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   };
-  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("quintero-lang", lang); } catch (e) {} apply(); }));
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; try { localStorage.setItem("quintero-lang", lang); } catch (e) {} apply(); applyTourText(); }));
   apply();
   const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 }) : null;
   document.querySelectorAll(".rv").forEach((el) => io ? io.observe(el) : el.classList.add("in"));
+
+  /* ---------- 3D tilt cards ---------- */
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce && matchMedia("(hover: hover)").matches) {
+    document.querySelectorAll(".card").forEach((c) => {
+      c.classList.add("tilt3");
+      const glare = document.createElement("div"); glare.className = "glare"; c.append(glare);
+      c.addEventListener("pointermove", (e) => {
+        const r = c.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        c.style.transform = "perspective(900px) rotateY(" + ((px - 0.5) * 10).toFixed(2) + "deg) rotateX(" + ((0.5 - py) * 8).toFixed(2) + "deg)";
+        c.style.setProperty("--gx", (px * 100).toFixed(1) + "%"); c.style.setProperty("--gy", (py * 100).toFixed(1) + "%");
+      });
+      c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+    });
+  }
+
+  /* ---------- ElevenLabs narration: one line per major section, once, only if voice is on ---------- */
+  const NARR = {
+    es: {
+      found: "Su reputación ya está ganada: más de doscientas reseñas y una calificación A+.",
+      lost: "Hoy, el cliente que habla inglés no puede leer su sitio, y eso le cuesta trabajos.",
+      designs: "Tres diseños hechos con sus fotos reales. Mírelos y escoja el que más le guste.",
+      assistant: "La asistente contesta cada llamada, toma los datos y le manda el cliente por texto.",
+      steps: "En días, no en meses, su sitio nuevo estará trabajando para usted.",
+      end: "Mire su sitio y díganos qué le parece. Nada se publica sin su aprobación."
+    },
+    en: {
+      found: "Your reputation is already earned: over two hundred reviews and an A-plus rating.",
+      lost: "Today, English-speaking customers can't read your site, and that costs you jobs.",
+      designs: "Three designs built with your real photos. Look through them and pick your favorite.",
+      assistant: "The assistant answers every call, takes the details and texts you the customer.",
+      steps: "In days, not months, your new site will be working for you.",
+      end: "Look through your site and tell us what you think. Nothing goes live without your approval."
+    }
+  };
+  const saidOnce = new Set();
+  const secMap = [[".blk:nth-of-type(2)", "found"], [".blk:nth-of-type(3)", "lost"], [".blk:nth-of-type(4)", "designs"], ["#ia", "assistant"], [".blk:nth-of-type(6)", "steps"], [".end", "end"]];
+  const secIO = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const hit = secMap.find(([sel]) => e.target.matches(sel));
+    if (hit && !saidOnce.has(hit[1]) && window.QuinteroVoice.isVoiceOn()) {
+      saidOnce.add(hit[1]);
+      window.QuinteroVoice.speak(NARR[lang][hit[1]], lang);
+    }
+  }), { threshold: 0.4 }) : null;
+  if (secIO) secMap.forEach(([sel]) => { const el = document.querySelector(sel); if (el) secIO.observe(el); });
+
+  /* ---------- guided tour: scroll section by section with narration ---------- */
+  let touring = false, paused = false, skipped = false;
+  function applyTourText() {
+    document.querySelectorAll("[data-i=tour]").forEach((el) => el.textContent = lang === "es" ? "Ver presentación" : "Play the tour");
+  }
+  applyTourText();
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function scrollToSel(sel) {
+    const el = document.querySelector(sel);
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    await sleep(reduce ? 300 : 1400);
+  }
+  async function playTour() {
+    touring = true; paused = false; skipped = false;
+    document.getElementById("tour-btn").classList.add("hidden");
+    document.getElementById("tour-bar").hidden = false;
+    for (const [sel, key] of secMap) {
+      if (skipped) break;
+      while (paused && !skipped) await sleep(250);
+      if (skipped) break;
+      await scrollToSel(sel);
+      if (!saidOnce.has(key)) {
+        saidOnce.add(key);
+        if (window.QuinteroVoice.isVoiceOn()) window.QuinteroVoice.speak(NARR[lang][key], lang);
+      }
+      await sleep(4200);
+    }
+    stopTour();
+  }
+  function stopTour() {
+    touring = false;
+    window.QuinteroVoice.stopVoice();
+    document.getElementById("tour-btn").classList.remove("hidden");
+    document.getElementById("tour-bar").hidden = true;
+  }
+  document.getElementById("tour-btn").addEventListener("click", playTour);
+  document.getElementById("tour-pause").addEventListener("click", (e) => { paused = !paused; e.currentTarget.textContent = paused ? (lang === "es" ? "Seguir" : "Resume") : (lang === "es" ? "Pausa" : "Pause"); });
+  document.getElementById("tour-skip").addEventListener("click", () => { skipped = true; });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && touring) stopTour(); });
 })();
 </script>
 </body>
