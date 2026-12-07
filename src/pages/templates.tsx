@@ -1,3 +1,4 @@
+import { KestraCard } from "./kestra";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot, Eye } from "lucide-react";
@@ -64,7 +65,7 @@ export default function Templates() {
         </p>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">{!withSecretaria && <KestraCard />}
         {/* The samples first; the real businesses that open in English (kept as they are) last. */}
         {[...TEMPLATES]
           // The Secretaria section lives in the shared site, for the Spanish-first samples.

@@ -1,3 +1,4 @@
+import Kestra from "./kestra";
 import { useMemo } from "react";
 import { useRoute } from "wouter";
 import Customizer from "@/editor/customizer";
@@ -11,6 +12,6 @@ export default function TemplatePreview() {
   // Memoized: the customizer starts over whenever `original` changes identity.
   const withSecretaria = new URLSearchParams(window.location.search).get("secretaria") === "1";
   const original = useMemo(() => (t && withSecretaria && !t.siteVariant ? { ...t, secretaria: true } : t), [t, withSecretaria]);
-  if (!original) return <NotFound />;
+  if (params?.slug === "kestra") return <Kestra />; if (!original) return <NotFound />;
   return <Customizer original={original} />;
 }
