@@ -77,7 +77,7 @@ export function BuildScene({site,home=false}:{site:SiteProps;home?:boolean}) {
     ? (en?["Site layout","Concrete frame","Walls & glazing","Pool & garden"]:["Replanteo","Estructura","Muros y vidrio","Piscina y jardín"])
     : (en?["Elevation","Rising floors","Facade","Evening lights"]:["Alzado","Plantas","Fachada","Iluminación"]);
   const Heading = home ? "h2" : "h1";
-  return <div ref={section} className={"am-track"+(home?" am-house":"")} id={home?"villa":"tower"}>
+  return <div ref={section} className={"am-track"+(home?" am-house":"")} id={home?"villa":"top"}>
     <div className="am-stage">
       <canvas ref={canvas} role="img" aria-label={home?tr("Construction of a two-story pool house","Construcción de una casa de dos plantas con piscina"):tr("A waterfront tower rising from its architectural outline","Una torre frente al mar que se construye sobre su plano")}/>
       <div className="am-shade"/>
@@ -90,7 +90,10 @@ export function BuildScene({site,home=false}:{site:SiteProps;home?:boolean}) {
           </>}
         </Heading>
         <div className="am-place">{brand.name} <span> / </span> {brand.city}</div>
-        <a className="am-cta" href="#contact">{home ? tr("Request a quote","Solicitar cotización") : t.hero.cta1}<ArrowUpRight size={18}/></a>
+        <div className="am-actions">
+          <a className="am-cta" href="#contact">{home ? tr("Request a quote","Solicitar cotización") : t.hero.cta1}<ArrowUpRight size={18}/></a>
+          {!home && <a className="am-jump" href="#villa">{tr("View house","Ver la casa")}<ArrowDown size={15}/></a>}
+        </div>
       </div>
       <div className="am-rail">
         <div className="am-hint"><ArrowDown size={16}/>{tr("Scroll to build","Deslice para construir")}</div>

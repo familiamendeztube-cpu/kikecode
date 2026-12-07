@@ -1,3 +1,17 @@
+/* Keep the gallery toolbar above the site nav until it scrolls offscreen. */
+.bz:has(> main > .am-track) > header.nav{position:sticky;top:var(--pv);margin-bottom:calc(0px - var(--nav-h))}
+.bz .am-actions{display:flex;flex-wrap:wrap;align-items:center;column-gap:clamp(14px,2vw,30px);row-gap:5px;margin-top:clamp(15px,4svh,40px)}
+.bz .am-actions a.am-cta{margin:0}
+.bz a.am-jump{display:inline-flex;gap:6px;align-items:center;color:white;font-weight:600;font-size:14px;min-height:42px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ffdfac}
+.bz a.am-jump:hover{color:#ffdfac}
+@media(min-width:761px) and (min-aspect-ratio:97/100) and (min-height:611px){
+  .bz .am-track:not(.am-house) .am-rail{bottom:max(54px,calc(var(--callbar) + 12px))}
+}
+@media(max-width:760px),(max-height:610px),(max-aspect-ratio:97/100){
+  .bz .am-actions{margin-top:6px;column-gap:13px}
+  .bz a.am-jump{font-size:12px}
+}
+@media(max-width:375px){.bz .am-actions a.am-cta{font-size:12px;gap:6px;padding-inline:10px}.bz .am-actions{column-gap:10px}}
 .bz .am-track{height:355vh;height:355svh;position:relative;--built:0;background:#15303b;color:#fff}
 .bz .am-track.am-house{height:305vh;height:305svh}
 .bz .am-stage{position:sticky;top:var(--pv);height:calc(100vh - var(--pv));height:calc(100svh - var(--pv));min-height:390px;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#163941,#476b73)}
