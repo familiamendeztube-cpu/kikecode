@@ -135,7 +135,7 @@ export function drawBuild(c: CanvasRenderingContext2D, w: number, h: number, pro
     c.save();c.translate(0,base*2);c.scale(1,-1);c.globalAlpha=.16;
     for(let i=0;i<Math.min(done,11);i++)front(-10,7,10,i*pitch,i*pitch+2.6,"#0c3343");c.restore();
     // A full-height blueprint is visible before the solid facade rises.
-    for(let i=26;i>=done;i--){
+    for(let i=floors;i>=done;i--){
       const k=span(i), y=i*pitch;
       plane(-k,-7,k,7,y,"#f9f0d9af",true);
       for(const x of [-k,0,k])path(pt(x,y,7),pt(x,y-pitch,7),"#fff1cd9a",.85);
