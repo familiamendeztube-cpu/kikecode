@@ -12,6 +12,7 @@ import { Services, Offers, Why, Process, Guarantee, Testimonials, ServiceAreas, 
 import { ProjectSelector, FoodBand, EmergencyBand, Contact, Footer, MobileActionBar } from "./contact";
 import { SecretariaSection } from "./secretaria";
 import "./site.css";
+import { BuildScene } from "./altamar";
 
 /** Archivo (its width axis draws the display face) and IBM Plex Mono for the kickers. */
 const FONTS = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap";
@@ -48,10 +49,12 @@ export default function BusinessSite({ template, draftToken }: { template: Busin
         <SiteHeader {...site} setLang={setLang} />
         <main>
           {/* The hero holds still while the statement slides up over it. */}
+          {template.slug === "altamar" ? <BuildScene site={site} /> : (
           <div className="hero-wrap">
             <Hero {...site} />
             <Statement {...site} />
           </div>
+          )}
           <AssistantStrip {...site} />
           {template.inventory && <InventorySection inv={template.inventory} lang={lang} p={site.p} brand={brand} />}
           <FinancingBand {...site} />
@@ -69,6 +72,7 @@ export default function BusinessSite({ template, draftToken }: { template: Busin
           <SecretariaSection {...site} draftToken={draftToken} />
           <Testimonials {...site} />
           <ServiceAreas {...site} />
+          {template.slug === "altamar" && <BuildScene site={site} home />}
           <ProjectSelector {...site} />
           <Faq {...site} />
           <FoodBand {...site} />

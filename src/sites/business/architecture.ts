@@ -17,7 +17,7 @@ export function drawBuild(c: CanvasRenderingContext2D, w: number, h: number, pro
   const angle = home ? .49 - .26 * tilt : .66 - .45 * tilt;
   const sin = Math.sin(angle), cos = Math.cos(angle);
   const cx = w * (mobile ? .51 : home ? .685 : .69) - tilt * w * (mobile ? 0 : .016);
-  const foot = h * (mobile ? (home ? .66 : .645) : (.81 - .03 * tilt));
+  const foot = h * (mobile ? (home ? .47 : .565) : (.81 - .03 * tilt));
   const scale = home ? Math.min(w * (mobile ? .025 : .0134), h * .039)
     : Math.min(h * (mobile ? .0057 : .0081), w * (mobile ? .019 : .012)) * (1 + .035 * tilt);
   const eye = home ? 8.8 - 4.5 * tilt : 17 - 8 * tilt;

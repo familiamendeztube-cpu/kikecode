@@ -1,3 +1,4 @@
+import altamar from "./altamar";
 import painting from "./painting";
 import handyman from "./handyman";
 import landscaping from "./landscaping";
@@ -43,6 +44,7 @@ import { PLW_BUSINESS_TEMPLATES } from "./plw-business";
 import type { BusinessTemplate } from "./types";
 
 export const TEMPLATES: BusinessTemplate[] = [
+  altamar,
   snuvalysConstruccions,
   chalesGarage,
   hyperionSyntheticTurf,

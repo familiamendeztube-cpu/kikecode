@@ -17,6 +17,7 @@ import { getTemplate, templateVersion, TEMPLATES } from "@/templates";
  * `select slug, count(*) from kike_sites group by slug` first).
  */
 const SAVED_SLUGS = [
+  "altamar",
   "auto", "auto-detailing", "auto-servicio-rym", "bakery", "barber", "barro-ceramica", "beauty", "catering",
   "chales-garage", "cleaning", "concrete", "construction", "electrician", "events", "fencing", "flooring",
   "garage-doors", "glass", "handyman", "hvac", "hyperion-synthetic-turf", "landscaping", "los-primos-plumbing",

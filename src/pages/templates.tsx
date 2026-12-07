@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Bot, Eye } from "lucide-react";
 import { TEMPLATES } from "@/templates";
+import { AltamarCover } from "@/sites/business/altamar";
 import { Layout } from "@/components/layout";
 import { pick } from "@/lib/i18n";
 import { useOperatorLang } from "@/lib/operator-lang";
@@ -79,7 +80,7 @@ export default function Templates() {
               className="group relative rounded-2xl border border-border/60 bg-card/40 backdrop-blur overflow-hidden flex flex-col transition-all hover:border-primary/50 hover:shadow-[0_0_30px_rgba(255,0,255,0.12)]"
             >
               <div className="aspect-[5/3] relative overflow-hidden bg-slate-900">
-                {t.media?.hero ? (
+                {t.slug === "altamar" && !t.media?.hero ? <AltamarCover /> : t.media?.hero ? (
                   <img src={t.media.hero} alt={pick(lang, t.industry, t.industryEs)} className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                 ) : (
                   <div className="absolute inset-0 grid place-items-center" style={{ background: `linear-gradient(135deg, ${p.heroIconFrom}, ${p.heroIconTo})` }}>
