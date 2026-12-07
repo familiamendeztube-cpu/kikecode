@@ -11,6 +11,6 @@ export default defineConfig({
     },
   },
   // Bolt's preview and dev tunnels reach the server under their own hostnames.
-  server: { allowedHosts: true, proxy: { "/install-kestra": "http://127.0.0.1:5189", "/upload/": "http://127.0.0.1:5189" } },
+  server: { allowedHosts: true },
   preview: { allowedHosts: true },
 });
