@@ -64,7 +64,7 @@ function openPrint(item) {
  const collection = item.group ? gallery : guides;
  openGallery(item.id, collection.includes(item) ? collection : [item]);
 }
-const options=$('#options'),photo=$('#treatment-photo'),book=$('#booking'),treatment=$('#treatment'),day=$('#day');
+const options=$('#options'),photo=$('#treatment-photo'),book=$('#booking'),treatment=$('#treatment');
 const consultation='<svg><use href="#wa"/></svg> Consultar por WhatsApp';
 const note=s=>[s.detail,s.duration].filter(Boolean).join(' · ');
 const nameFor=s=>s.key==='microlips'?'Microlips ('+s.detail+')':
@@ -148,6 +148,46 @@ choose(-1);
 showPrints(5,'microlips');
 
 const dateFormat=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Costa_Rica'});
+// Booking calendar. Past days and Sundays (the spa is closed) are disabled, so they can't be picked.
+// Dates are 'YYYY-MM-DD' strings; as Dates they are UTC midnights, so getUTCDay is the weekday anywhere.
+// "Today" is Costa Rica's. Arrow keys move between open days (one tab stop for the whole month).
+let picked='',view;
+const grid=$('#cal-grid'),iso=d=>d.toISOString().slice(0,10),utc=s=>new Date(s+'T00:00Z');
+const monthTitle=new Intl.DateTimeFormat('es-CR',{month:'long',year:'numeric',timeZone:'UTC'});
+const dayTitle=new Intl.DateTimeFormat('es-CR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+const today=()=>dateFormat.format(new Date());
+const bookable=s=>s>=today()&&utc(s).getUTCDay()!==0;
+function drawCalendar(focus){
+ const y=view.getUTCFullYear(),m=view.getUTCMonth();
+ const days=Array.from({length:new Date(Date.UTC(y,m+1,0)).getUTCDate()},(_,i)=>iso(new Date(Date.UTC(y,m,i+1))));
+ const stop=[focus,picked].find(s=>days.includes(s))||days.find(bookable);
+ $('#cal-month').textContent=monthTitle.format(view);
+ $('#cal-prev').disabled=days[0].slice(0,7)<=today().slice(0,7);
+ grid.replaceChildren(...Array.from({length:(view.getUTCDay()+6)%7},()=>document.createElement('span')),...days.map(s=>{
+  const b=document.createElement('button');
+  b.type='button';b.dataset.date=s;b.textContent=+s.slice(8);b.disabled=!bookable(s);b.tabIndex=s===stop?0:-1;
+  b.setAttribute('aria-label',dayTitle.format(utc(s)));b.setAttribute('aria-pressed',s===picked);
+  return b;
+ }));
+ if(focus)grid.querySelector('[data-date="'+focus+'"]').focus();
+}
+function showMonth(s,focus){view=utc(s.slice(0,8)+'01');drawCalendar(focus)}
+grid.addEventListener('click',e=>{
+ const s=e.target.closest('button:not(:disabled)')?.dataset.date;
+ if(s){picked=picked===s?'':s;drawCalendar(s);updateURL()}
+});
+grid.addEventListener('keydown',e=>{
+ const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key],from=e.target.dataset.date;
+ if(!step||!from)return;
+ e.preventDefault();
+ for(let t=utc(from).getTime(),n=0;n<60;n++){
+  const s=iso(new Date(t+=step*864e5));
+  if(s<today())return;
+  if(bookable(s))return showMonth(s,s);
+ }
+});
+$('#cal-prev').onclick=()=>{view.setUTCMonth(view.getUTCMonth()-1);drawCalendar();if($('#cal-prev').disabled)$('#cal-next').focus()};
+$('#cal-next').onclick=()=>{view.setUTCMonth(view.getUTCMonth()+1);drawCalendar()};
 function updateURL(){
  const service=choices.find(s=>s.name===treatment.value);
  const summary=$('#selection');
@@ -171,20 +211,20 @@ function updateURL(){
   summary.append(detail,amount);
   text+='Quisiera agendar '+nameFor(service)+' por '+service.price+'.';
  }else text+=service?'Me interesa el servicio de '+nameFor(service)+'.':'¿Me ayudan a elegir un servicio?';
- if(day.value&&day.validity.valid){
-  const [y,m,d]=day.value.split('-');text+=' ¿Tienen espacio el '+d+'/'+m+'/'+y+'?';
+ if(picked){
+  const [y,m,d]=picked.split('-');text+=' ¿Tienen espacio el '+d+'/'+m+'/'+y+'?';
  }else if(service)text+=' ¿Qué horarios tienen disponibles?';
  if(deposit)text+=' ¿Me pasan los datos para el anticipo de '+money(deposit)+'?';
  $('#continue').href='https://wa.me/50664030366?text='+encodeURIComponent(text);
 }
 function appointment(i){
  treatment.value=i===''?'':byKey(i).name;
- day.min=dateFormat.format(new Date());
+ if(picked&&!bookable(picked))picked='';
+ showMonth(picked||today());
  updateURL();book.showModal();book.scrollTop=0;document.body.classList.add('modal-open');
 }
 $$('[data-book]').forEach(b=>b.addEventListener('click',()=>appointment(b.dataset.book)));
-$('#continue').addEventListener('click',e=>{if(!day.reportValidity())e.preventDefault()});
-day.addEventListener('input',updateURL);treatment.addEventListener('change',updateURL);
+treatment.addEventListener('change',updateURL);
 $('#appointment').onsubmit=e=>{e.preventDefault();$('#continue').click()};
 book.addEventListener('close',()=>document.body.classList.remove('modal-open'));
 $('.close').onclick=()=>book.close();book.onclick=e=>{if(e.target===book)book.close()};

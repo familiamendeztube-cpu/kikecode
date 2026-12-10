@@ -8,6 +8,33 @@
         "value": "inter",
         "createdAt": "2026-11-24T21:09:00.102Z",
         "reason": "Claude: Inter is the app-wide body font loaded in index.html and used by every Kike site (business-site.tsx, tourism-site.tsx); the display face carries each site's character"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "public/xo-beauty-spa/index.html"
+        ],
+        "createdAt": "2026-12-10T20:27:09.214Z",
+        "reason": "Claude: #full-photo is the lightbox image; spa.js sets its src when a photo is opened"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "public/xo-beauty-spa/index.html"
+        ],
+        "createdAt": "2026-12-10T20:27:09.842Z",
+        "reason": "Claude: copper heading gradient (champagne.css) is the X'O client's finished design, imported verbatim per .bolt/memory.md (no redesign)"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "public/xo-beauty-spa/index.html"
+        ],
+        "createdAt": "2026-12-10T20:30:03.012Z",
+        "reason": "Claude: Cormorant italic headings are the X'O client's finished design, imported verbatim per .bolt/memory.md (no redesign)"
       }
     ]
   }

@@ -1,0 +1,11 @@
+# Security headers for xobeautyspa.com (Netlify reads this file at the root of the upload).
+# The site loads nothing from other hosts and has no inline scripts or styles, so the
+# policy allows only its own files (plus the data: arrow image in champagne.css).
+# If a page stops working after an edit, check the browser console for a CSP message.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000

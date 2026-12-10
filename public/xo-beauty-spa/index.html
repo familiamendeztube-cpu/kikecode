@@ -21,7 +21,7 @@
 <link rel="preload" href="img/bottle-closed.webp" as="image">
 <link rel="stylesheet" href="spa.css?v=6">
 <link rel="stylesheet" href="champagne.css?v=8">
-<link rel="stylesheet" href="estudio.css?v=8">
+<link rel="stylesheet" href="estudio.css?v=9">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -259,12 +259,18 @@
   <select id="treatment" name="treatment"><option value="">Quiero orientación</option></select>
   <div class="selection" id="selection" aria-live="polite" hidden></div>
   <div class="deposit-note" aria-live="polite"></div>
-  <label for="day">Fecha preferida <span>(opcional)</span></label><input id="day" type="date" name="day">
+  <fieldset class="calendar"><legend>Fecha preferida <span>(opcional)</span></legend>
+   <div class="cal">
+    <div class="cal-head"><button type="button" class="round" id="cal-prev" aria-label="Mes anterior"><svg class="back"><use href="#arrow"/></svg></button><strong id="cal-month" aria-live="polite"></strong><button type="button" class="round" id="cal-next" aria-label="Mes siguiente"><svg><use href="#arrow"/></svg></button></div>
+    <div class="cal-days" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
+    <div class="cal-grid" id="cal-grid"></div>
+   </div>
+  </fieldset>
   <a id="continue" class="btn" href="https://wa.me/50664030366" target="_blank" rel="noopener"><svg><use href="#wa"/></svg> Continuar en WhatsApp</a>
   <a href="tel:+50664030366" class="call">O llamá al +506 6403-0366</a>
  </form>
 </dialog>
 <script src="story.js?v=7" defer></script>
-<script src="spa.js?v=7" defer></script>
+<script src="spa.js?v=8" defer></script>
 </body>
 </html>
