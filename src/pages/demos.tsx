@@ -152,6 +152,30 @@ export default function Demos({ mine = false }: { mine?: boolean }) {
           </section>
         )}
         {!mine && (
+          <section className="mb-7 rounded-2xl overflow-hidden border border-border/70 bg-card flex flex-wrap items-center gap-4 p-4" aria-label="X'O Beauty Spa">
+            <a href="/xo-beauty-spa/" target="_blank" rel="noopener noreferrer" className="w-32 max-w-full rounded-xl overflow-hidden">
+              <img src="/xo-beauty-spa/estudio/5.jpg" alt="X'O Beauty Spa" className="w-full aspect-[1.7] object-cover" />
+            </a>
+            <div className="flex-1 min-w-[150px]">
+              <div className="font-semibold">X'O Beauty Spa</div>
+              <p className="text-sm text-muted-foreground">{pick(lang, "Client site · San José, Costa Rica", "Sitio del cliente · San José, Costa Rica")}</p>
+            </div>
+            <div className="flex gap-2 items-center flex-wrap">
+              <a className="rounded-lg inline-flex items-center font-medium text-sm px-3 py-2.5 border gap-2" href="/xo-beauty-spa/" target="_blank" rel="noopener noreferrer"><ExternalLink className="size-4"/>{pick(lang,"Open site","Ver sitio")}</a>
+              <button className="rounded-lg bg-primary text-primary-foreground inline-flex gap-2 items-center font-semibold text-sm px-3 py-2.5" onClick={async()=>{
+                try {
+                  await navigator.clipboard.writeText(new URL("/xo-beauty-spa/",window.location.origin).href);
+                  setCopiedId("xo-preview");
+                  window.setTimeout(()=>setCopiedId(id=>id==="xo-preview"?null:id),1800);
+                } catch { window.prompt(pick(lang,"Copy site link","Copiar enlace"),new URL("/xo-beauty-spa/",window.location.origin).href); }
+              }}>
+                {copiedId==="xo-preview"?<Check className="size-4"/>:<Copy className="size-4"/>}
+                {copiedId==="xo-preview"?pick(lang,"Copied","Copiado"):pick(lang,"Copy link","Copiar enlace")}
+              </button>
+            </div>
+          </section>
+        )}
+        {!mine && (
           <section className="mb-7 rounded-2xl overflow-hidden border border-border/70 bg-card flex flex-wrap items-center gap-4 p-4" aria-label="Jireh Prime Electric">
             <a href="/jireh-prime-electric/" target="_blank" rel="noopener noreferrer" className="w-32 max-w-full rounded-xl overflow-hidden">
               <img src="/jireh-prime-electric/media/social.webp" alt="Jireh Prime Electric" className="w-full aspect-[1.7] object-cover" />
