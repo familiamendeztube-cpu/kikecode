@@ -174,7 +174,11 @@ function drawCalendar(focus){
 function showMonth(s,focus){view=utc(s.slice(0,8)+'01');drawCalendar(focus)}
 grid.addEventListener('click',e=>{
  const s=e.target.closest('button:not(:disabled)')?.dataset.date;
- if(s){picked=picked===s?'':s;drawCalendar(s);updateURL()}
+ if(!s)return;
+ picked=picked===s?'':s;drawCalendar(s);updateURL();
+ // With a day picked, scroll the dialog to its end so "Continuar en WhatsApp" (below the calendar) shows.
+ // The dialog itself, not scrollIntoView: that also scrolls ancestors, and iOS can move the page behind.
+ if(picked)book.scrollTo({top:book.scrollHeight,behavior:reduce.matches?'auto':'smooth'});
 });
 grid.addEventListener('keydown',e=>{
  const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key],from=e.target.dataset.date;
@@ -219,8 +223,7 @@ function updateURL(){
 }
 function appointment(i){
  treatment.value=i===''?'':byKey(i).name;
- if(picked&&!bookable(picked))picked='';
- showMonth(picked||today());
+ picked='';showMonth(today());  // every opening starts with no day chosen
  updateURL();book.showModal();book.scrollTop=0;document.body.classList.add('modal-open');
 }
 $$('[data-book]').forEach(b=>b.addEventListener('click',()=>appointment(b.dataset.book)));

@@ -163,8 +163,6 @@
 #portfolio .work-name{font-size:clamp(24px,2.04vw,40px);line-height:1.07;text-wrap:pretty}
 #portfolio .picture{box-shadow:inset 0 0 0 1px #fff7,0 12px 22px -17px #6d3c265e}
 #portfolio .picture img{position:absolute;inset:var(--top,0) auto auto var(--left,0);width:var(--zoom,100%);height:var(--height,100%);max-width:none;transform-origin:var(--focus,50% 50%)}
-#portfolio [data-art="2"]{--height:auto;--zoom:136%;--left:-17%;--top:-4%;--focus:54% 43%}
-#portfolio [data-art="11"] img{object-position:50% 44%}
 #portfolio [data-art="microlips"] img,.primary-print img[src$="microlips.webp"],.detail-print img[src$="microlips.webp"]{object-position:50% 37%}
 #portfolio [data-art="antes-despues"]:hover img{transform:none}
 #portfolio[data-size="2"],#portfolio[data-size="3"]{justify-content:center}
