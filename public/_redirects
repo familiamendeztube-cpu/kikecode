@@ -1,1 +1,7 @@
+# Client sites that are a static folder in public/ get their own domain here,
+# above the app's fallback (first match wins). Also list the domain in
+# STATIC_DOMAINS in netlify/edge-functions/site-meta.ts.
+https://www.xobeautyspa.com/*  https://xobeautyspa.com/:splat  301!
+https://xobeautyspa.com/*      /xo-beauty-spa/:splat           200!
+
 /*  /index.html  200

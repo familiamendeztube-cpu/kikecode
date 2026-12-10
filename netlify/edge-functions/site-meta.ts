@@ -52,6 +52,13 @@ async function lookup(query: string): Promise<PublicSiteData | null> {
   }
 }
 
+/**
+ * Client domains whose whole site is a static folder in public/, rewritten to it
+ * in public/_redirects. No saved site to look up or head to write, and without
+ * this their robots.txt would say Disallow: / (no saved site found).
+ */
+const STATIC_DOMAINS = ["xobeautyspa.com"];
+
 function isAppHost(host: string): boolean {
   const listed = (Netlify.env.get("KIKE_APP_HOSTS") ?? "").split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
   return host === "localhost" || host.endsWith(".netlify.app") || host.endsWith(".bolt.host") || listed.includes(host);
@@ -71,6 +78,7 @@ function target(url: URL): { kind: PageKind; query: string } | null {
 export default async function siteMeta(request: Request, context: Context): Promise<Response | undefined> {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
+  if (STATIC_DOMAINS.includes(url.hostname.toLowerCase().replace(/^www\./, ""))) return;
   const page = target(url);
 
   if (url.pathname === "/robots.txt" || url.pathname === "/sitemap.xml") {
