@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getTemplate } from "@/templates";
 import { PLW_GENERIC_SLUG } from "@/templates/plw-business";
+import { applyConfirmedAreas } from "@/templates/presentation-fixes";
 import type { BusinessTemplate } from "@/templates/types";
 import { fnUrl, hasPlwConfig, TEMPLATE_ASSETS } from "@/lib/plw";
 
@@ -175,7 +176,7 @@ export async function loadPublishedSite(query: SiteQuery): Promise<PublishedSite
       // sample data); a slug Kike doesn't know yet gets the generic one.
       const known = typeof saved.slug === "string" && saved.slug.startsWith("plw-") ? getTemplate(saved.slug) : null;
       const base = known ?? getTemplate(PLW_GENERIC_SLUG)!;
-      return { status: "ok", template: rebuildTemplate(base, saved, false) };
+      return { status: "ok", template: applyConfirmedAreas(rebuildTemplate(base, saved, false), saved.id) };
     } catch (e) {
       return { status: "error", message: e instanceof Error ? e.message : "Could not load the site." };
     }
@@ -189,7 +190,7 @@ export async function loadPublishedSite(query: SiteQuery): Promise<PublishedSite
     const saved = (await res.json()) as SavedSite;
     const base = getTemplate(saved.slug);
     if (!base) return { status: "error", message: `Template "${saved.slug}" no longer exists.` };
-    return { status: "ok", template: rebuildTemplate(base, saved, !("preview" in query)) };
+    return { status: "ok", template: applyConfirmedAreas(rebuildTemplate(base, saved, !("preview" in query)), saved.id) };
   } catch (e) {
     return { status: "error", message: e instanceof Error ? e.message : "Could not load the site." };
   }

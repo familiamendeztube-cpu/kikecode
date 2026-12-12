@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Bot, Headphones, Languages, Loader2, Mic, Moon, Phone, PhoneOff, ShoppingCart, Square, Volume2 } from "lucide-react";
+import { Bot, Clapperboard, Headphones, Languages, Loader2, Mic, Moon, Phone, PhoneOff, ShoppingCart, Square, Volume2 } from "lucide-react";
 import type { Conversation as LiveCall } from "@elevenlabs/client";
 import { claimAudio, releaseAudio } from "@/sites/shared/site-audio";
 import { demoRequest, type DemoStatus } from "@/sites/shared/secretary-converse";
@@ -196,11 +196,13 @@ function ClipButton({ state, onClick, disabled, icon: Icon, label, detail, stack
   (this app's scale: 3xl 32px, 2xl 24px, lg 16px): card 3xl + p-2 → panels 2xl,
   panel 2xl + p-2 → buttons lg.
 */
-export function SecretariaCard({ previewToken, businessName, businessType, standaloneLink }: {
+export function SecretariaCard({ previewToken, businessName, businessType, standaloneLink, presentationLink }: {
   previewToken: string;
   businessName: string;
   businessType: string;
   standaloneLink?: string;
+  /** The animated presentation of this draft (/preview/:token/presentacion). */
+  presentationLink?: string;
 }) {
   const { clip, play, stop } = useClipPlayer(previewToken);
   const live = useLiveSecretary(previewToken, stop);
@@ -321,10 +323,19 @@ export function SecretariaCard({ previewToken, businessName, businessType, stand
             />
           ))}
         </div>
-        {standaloneLink && (
-          <a href={standaloneLink} className={`mt-2 flex items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-semibold text-[#1F5E3B] hover:bg-[#1F5E3B]/5 ${PRESS}`}>
-            <Headphones className="size-4" aria-hidden /> Presentación completa
-          </a>
+        {(standaloneLink || presentationLink) && (
+          <div className={`mt-2 flex gap-2 ${presentationLink && standaloneLink ? "flex-col sm:flex-row" : ""}`}>
+            {presentationLink && (
+              <a href={presentationLink} className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#1F5E3B] py-2.5 text-sm font-semibold text-white hover:bg-[#287549] ${PRESS}`}>
+                <Clapperboard className="size-4" aria-hidden /> Presentación animada
+              </a>
+            )}
+            {standaloneLink && (
+              <a href={standaloneLink} className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg py-2.5 text-sm font-semibold text-[#1F5E3B] hover:bg-[#1F5E3B]/5 ${PRESS}`}>
+                <Headphones className="size-4" aria-hidden /> Presentación completa
+              </a>
+            )}
+          </div>
         )}
       </div>
     </div>

@@ -13,6 +13,7 @@ import type { SiteProps } from "./ui";
 export function SecretariaSection({ template, brand, lang, draftToken }: SiteProps & { draftToken?: string | null }) {
   if (!template.secretaria) return null;
   const published = !!template.plwSiteId && !draftToken;
+  const presentationLink = draftToken ? `/preview/${draftToken}/presentacion` : undefined;
   const features = published
     ? [
       pick(lang, "Answers any time, with the business's own information", "Le atiende a cualquier hora, con la información del negocio"),
@@ -52,6 +53,7 @@ export function SecretariaSection({ template, brand, lang, draftToken }: SitePro
               businessName={brand.name}
               businessType={template.category ?? ""}
               standaloneLink={`/preview/${draftToken}/secretaria`}
+              presentationLink={presentationLink}
             />
           ) : published ? (
             <div className="sec-card lt">

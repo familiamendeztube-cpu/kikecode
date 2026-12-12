@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRoute } from "wouter";
-import { MessageCircle, Check, Pencil, Eye } from "lucide-react";
+import { MessageCircle, Check, Clapperboard, Pencil, Eye } from "lucide-react";
 import NotFound from "@/pages/not-found";
 import { StatusScreen } from "@/components/status-screen";
 import { SiteRenderer } from "@/sites/site-renderer";
@@ -45,8 +45,24 @@ export default function Preview() {
       )}
       {/* A PLW sample's page has its own Secretaria; a Kike draft's shows it when the site has it on. */}
       <SiteRenderer template={site.template} previewToken={plwToken} draftToken={plwToken === null ? token : null} />
-      <ShareConversionAsk businessName={site.template.brand.name} plw={plwToken !== null} />
+      {plwToken === null && <PresentationEntry token={token} />}<ShareConversionAsk businessName={site.template.brand.name} plw={plwToken !== null} />
     </>
+  );
+}
+
+/** A floating button into the animated presentation (plw demos carry their own header;
+ *  kike drafts sit below the sticky banner, offset by its measured height). */
+function PresentationEntry({ token }: { token: string }) {
+  return (
+    <a
+      href={`/preview/${token}/presentacion`}
+      data-presentation-entry
+      className="fixed z-[65] flex items-center gap-2 rounded-full bg-[#d9622b] px-5 py-3 text-sm font-bold text-white shadow-2xl transition-transform hover:scale-[1.03] active:scale-[0.97]"
+      style={{ bottom: "calc(18px + env(safe-area-inset-bottom))", left: "50%", transform: "translateX(-50%)" }}
+    >
+      <Clapperboard className="h-4 w-4" />
+      Ver presentación animada · View animated presentation
+    </a>
   );
 }
 

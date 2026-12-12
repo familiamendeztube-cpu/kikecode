@@ -10,6 +10,7 @@ import TemplatePreview from "@/pages/template-preview";
 import SharePreview from "@/pages/share-preview";
 import Preview from "@/pages/preview";
 import SecretariaStandalone from "@/pages/secretaria-standalone";
+import Presentation from "@/pages/presentation";
 import Videos from "@/pages/videos";
 import Demos from "@/pages/demos";
 import Team from "@/pages/team";
@@ -46,6 +47,7 @@ function OperatorApp() {
       <Route path="/share/:id" component={SharePreview} />
       <Route path="/preview/:token" component={Preview} />
       <Route path="/preview/:token/secretaria" component={SecretariaStandalone} />
+      <Route path="/preview/:token/presentacion" component={Presentation} />
       <Route path="/video/:id" component={VideoShare} />
       <Route path="/share" component={NotFound} />
       <Route path="/share/*" component={NotFound} />
