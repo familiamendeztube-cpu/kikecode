@@ -455,6 +455,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   .bp-tag{display:none}
 }
 @media(max-width:900px) and (max-height:880px){.bp-copy p{display:none}.bp-copies{min-height:96px}}
+.bp-frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.28) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");background-size:100% 100%,160px 160px;opacity:.5;mix-blend-mode:overlay}
 </style>
 </head>
 <body>
@@ -864,7 +865,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 })();
 </script>
 <script>
-window.BP_CFG={"base": "https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/", "sheet": "B", "ink": [214, 240, 255], "gain": 3.6, "thresh": 0.08, "hatch": false, "inkA": 0.95, "peek": 0.1, "ruler": {"from": 98, "to": 72, "step": 1, "major": 4}, "scenes": [{"src": "hvac/hero.jpg", "fx": 0.5, "fy": 0.5, "z0": 1.02, "z1": 1.24, "fig": {"es": "Unidad exterior · diagnóstico", "en": "Outdoor unit · diagnosis"}, "dim": {"es": "Unidad exterior · condensador", "en": "Outdoor unit · condenser"}, "calls": [{"x": 0.52, "y": 0.53, "t": {"es": "Ventilador", "en": "Fan"}}, {"x": 0.27, "y": 0.48, "t": {"es": "Serpentín", "en": "Coil"}}, {"x": 0.74, "y": 0.67, "t": {"es": "Válvulas", "en": "Valves"}}], "svc": {"es": "Condensador", "en": "Condenser"}}, {"src": "hvac/gal3.jpg", "fx": 0.6, "fy": 0.35, "z0": 1.04, "z1": 1.22, "fig": {"es": "Unidad interior · mantenimiento", "en": "Indoor unit · service"}, "dim": {"es": "Mini-split · unidad interior", "en": "Mini-split · indoor unit"}, "calls": [{"x": 0.63, "y": 0.3, "t": {"es": "Filtro", "en": "Filter"}}, {"x": 0.84, "y": 0.13, "t": {"es": "Tapa frontal", "en": "Front cover"}}], "svc": {"es": "Mini-split", "en": "Mini-split"}}, {"src": "hvac/gal4.jpg", "fx": 0.55, "fy": 0.45, "z0": 1.03, "z1": 1.2, "fig": {"es": "Equipos centrales · instalación", "en": "Central units · installation"}, "dim": {"es": "Aire central · exterior", "en": "Central AC · outdoor"}, "calls": [{"x": 0.7, "y": 0.14, "t": {"es": "Rejilla", "en": "Fan grille"}}, {"x": 0.6, "y": 0.55, "t": {"es": "Serpentín", "en": "Coil"}}, {"x": 0.2, "y": 0.4, "t": {"es": "Conexiones", "en": "Connections"}}], "svc": {"es": "Aire central", "en": "Central AC"}}, {"src": "hvac/gal1.jpg", "fx": 0.55, "fy": 0.55, "z0": 1.03, "z1": 1.16, "fig": {"es": "Mini-split · listo", "en": "Mini-split · done"}, "dim": {"es": "Unidad interior · 72°F", "en": "Indoor unit · 72°F"}, "calls": [{"x": 0.43, "y": 0.57, "t": {"es": "Pantalla", "en": "Display"}}, {"x": 0.62, "y": 0.71, "t": {"es": "Salida de aire", "en": "Air outlet"}}, {"x": 0.72, "y": 0.26, "t": {"es": "Unidad interior", "en": "Indoor unit"}}], "svc": {"es": "Mini-split", "en": "Mini-split"}}]};
+window.BP_CFG={"base": "https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/", "sheet": "B", "ink": [214, 240, 255], "gain": 3.6, "thresh": 0.08, "hatch": false, "inkA": 0.95, "peek": 0.12, "ruler": {"from": 98, "to": 72, "step": 1, "major": 4}, "duo": "#9fdcff", "duoLift": "#0a2135", "mode": "thermal", "hot": "#f4caa6", "coolTint": "rgba(110,195,255,.45)", "scenes": [{"src": "hvac/hero.jpg", "fx": 0.5, "fy": 0.5, "z0": 1.02, "z1": 1.24, "fig": {"es": "Unidad exterior · diagnóstico", "en": "Outdoor unit · diagnosis"}, "dim": {"es": "Unidad exterior · condensador", "en": "Outdoor unit · condenser"}, "calls": [{"x": 0.52, "y": 0.53, "t": {"es": "Ventilador", "en": "Fan"}}, {"x": 0.27, "y": 0.48, "t": {"es": "Serpentín", "en": "Coil"}}, {"x": 0.74, "y": 0.67, "t": {"es": "Válvulas", "en": "Valves"}}], "svc": {"es": "Condensador", "en": "Condenser"}}, {"src": "hvac/gal3.jpg", "fx": 0.6, "fy": 0.35, "z0": 1.04, "z1": 1.22, "fig": {"es": "Unidad interior · mantenimiento", "en": "Indoor unit · service"}, "dim": {"es": "Mini-split · unidad interior", "en": "Mini-split · indoor unit"}, "calls": [{"x": 0.63, "y": 0.3, "t": {"es": "Filtro", "en": "Filter"}}, {"x": 0.84, "y": 0.13, "t": {"es": "Tapa frontal", "en": "Front cover"}}], "svc": {"es": "Mini-split", "en": "Mini-split"}}, {"src": "hvac/gal4.jpg", "fx": 0.55, "fy": 0.45, "z0": 1.03, "z1": 1.2, "fig": {"es": "Equipos centrales · instalación", "en": "Central units · installation"}, "dim": {"es": "Aire central · exterior", "en": "Central AC · outdoor"}, "calls": [{"x": 0.7, "y": 0.14, "t": {"es": "Rejilla", "en": "Fan grille"}}, {"x": 0.6, "y": 0.55, "t": {"es": "Serpentín", "en": "Coil"}}, {"x": 0.2, "y": 0.4, "t": {"es": "Conexiones", "en": "Connections"}}], "svc": {"es": "Aire central", "en": "Central AC"}}, {"src": "hvac/gal1.jpg", "fx": 0.55, "fy": 0.55, "z0": 1.03, "z1": 1.16, "fig": {"es": "Mini-split · listo", "en": "Mini-split · done"}, "dim": {"es": "Unidad interior · 72°F", "en": "Indoor unit · 72°F"}, "calls": [{"x": 0.43, "y": 0.57, "t": {"es": "Pantalla", "en": "Display"}}, {"x": 0.62, "y": 0.71, "t": {"es": "Salida de aire", "en": "Air outlet"}}, {"x": 0.72, "y": 0.26, "t": {"es": "Unidad interior", "en": "Indoor unit"}}], "svc": {"es": "Mini-split", "en": "Mini-split"}}]};
 window.BP_CFG.tag=function(P,i,l){return (l==='es'?'TEMP. ':'TEMP ')+Math.round(98-26*P)+'°F · '+(l==='es'?'ETAPA':'STAGE')+' 0'+(i+1)};
 window.BP_CFG.stat1=function(P){return Math.round(98-26*P)+'°F'};
 window.BP_CFG.markT=function(P){return Math.round(98-26*P)+'°'};
@@ -881,8 +882,8 @@ window.BP_CFG.cool=function(P){return Math.min(1,Math.max(0,(P-.72)/.22))};
   var mob=matchMedia('(max-width:900px)').matches;
   var scan=$('#bpScan'),tag=$('#bpTag'),callsBox=$('#bpCalls'),hint=$('#bpHint'),mark=$('#bpMark'),markT=$('#bpMarkT'),ruler=$('#bpRuler');
   var copies=$$('.bp-copy'),phs=$$('.bp-ph'),keyEls=$$('#bpKey [pathLength]');
-  var sheetEl=$('#bpSheetN'),figEl=$('#bpFig'),dimEl=$('#bpDimT'),st=[$('#bpS1'),$('#bpS2'),$('#bpS3')],air=$('#air');
-  var NS=C.scenes.length,S=C.scenes.map(function(s){return{c:s,img:null,sk:null,fr:null}});
+  var sheet=$('.bp-sheet'),sheetEl=$('#bpSheetN'),figEl=$('#bpFig'),dimEl=$('#bpDimT'),st=[$('#bpS1'),$('#bpS2'),$('#bpS3')],air=$('#air');
+  var TH=C.mode==='thermal',anim=false,NS=C.scenes.length,S=C.scenes.map(function(s){return{c:s,img:null,sk:null,fr:null}});
   var W=1,Hh=1,dpr=Math.min(2,window.devicePixelRatio||1),dirty=true,vis=true,cur=0,target=0,intro=0,introOn=false,scene=-1;
   function cl(v,a,b){return v<a?a:v>b?b:v}
   function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
@@ -891,7 +892,7 @@ window.BP_CFG.cool=function(P){return Math.min(1,Math.max(0,(P-.72)/.22))};
   function bi(o){return typeof o==='string'?o:'<span class="es">'+o.es+'</span><span class="en">'+o.en+'</span>'}
 
   /* sizes + ruler */
-  function size(){var r=fr.getBoundingClientRect();W=Math.max(1,r.width);Hh=Math.max(1,r.height);cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;buildRuler();}
+  function size(){var r=fr.getBoundingClientRect();W=Math.max(1,r.width);Hh=Math.max(1,r.height);cv.width=Math.round(W*dpr);cv.height=Math.round(Hh*dpr);oc.width=cv.width;oc.height=cv.height;ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true;buildRuler();}
   function buildRuler(){
     if(!ruler||!C.ruler)return;var R=C.ruler,h=ruler.clientHeight,html='',n=Math.round(Math.abs(R.to-R.from)/R.step);
     for(var k=0;k<=n;k++){var y=(k/n*h).toFixed(1),v=R.from+(R.to-R.from)*k/n,mj=k%R.major===0;
@@ -924,7 +925,7 @@ window.BP_CFG.cool=function(P){return Math.min(1,Math.max(0,(P-.72)/.22))};
   }
   function loadScene(k){
     var s=S[k],c=s.c;
-    var p=bmp(C.base+c.src).then(function(b){s.img=b;s.sk=sketch(b);dirty=true});
+    var p=bmp(C.base+c.src).then(function(b){s.img=b;if(!TH)s.sk=sketch(b);dirty=true});
     if(c.film)p=p.then(function(){return film(s)}).catch(function(){});
     return p.catch(function(){});
   }
@@ -950,15 +951,60 @@ window.BP_CFG.cool=function(P){return Math.min(1,Math.max(0,(P-.72)/.22))};
     dx=Math.min(0,Math.max(W-dw,dx));dy=Math.min(0,Math.max(Hh-dh,dy));return{x:dx,y:dy,w:dw,h:dh}}
   function zoomOf(c,t){return c.z0+(c.z1-c.z0)*ease(t)}
   function realOf(s,t){if(s.fr&&s.fr.length){return s.fr[Math.min(s.fr.length-1,Math.floor(cl(t/.9,0,1)*(s.fr.length-1)))]}return s.img}
-  function drawScene(s,t,lineY,alpha,extraZ){
-    var c=s.c,real=realOf(s,t);if(!real)return null;
-    var z=zoomOf(c,t)*(extraZ||1),r=fit(real,z,c.fx,c.fy);ctx.globalAlpha=alpha;
-    if(lineY<Hh){ctx.save();ctx.beginPath();ctx.rect(0,lineY,W,Hh-lineY);ctx.clip();ctx.drawImage(real,r.x,r.y,r.w,r.h);
-      if(C.tint){var tc=C.tint(cur);if(tc){ctx.globalCompositeOperation='soft-light';ctx.fillStyle=tc;ctx.fillRect(0,lineY,W,Hh-lineY);ctx.globalCompositeOperation='source-over'}}
-      ctx.restore();}
-    if(lineY>0&&s.sk){var rs=fit(s.sk,z,c.fx,c.fy);ctx.save();ctx.beginPath();var iw=intro<1?W*intro:W;ctx.rect(0,0,iw,lineY);ctx.clip();ctx.drawImage(s.sk,rs.x,rs.y,rs.w,rs.h);ctx.restore();}
-    ctx.globalAlpha=1;return r;
+  var oc=D.createElement('canvas'),ox=oc.getContext('2d');
+  function band(){return Hh*(mob?.34:.3)}
+  function layer(draw,stops,lineY,alpha){
+    ox.setTransform(1,0,0,1,0,0);ox.globalCompositeOperation='source-over';ox.globalAlpha=1;ox.clearRect(0,0,oc.width,oc.height);ox.setTransform(dpr,0,0,dpr,0,0);
+    draw(ox);
+    var B=band(),g=ox.createLinearGradient(0,lineY-B,0,lineY+B);
+    for(var k=0;k<stops.length;k++)g.addColorStop(cl((stops[k][0]+B)/(2*B),0,1),'rgba(0,0,0,'+stops[k][1]+')');
+    ox.globalCompositeOperation='destination-in';ox.fillStyle=g;ox.fillRect(0,0,W,Hh);ox.globalCompositeOperation='source-over';
+    ctx.globalAlpha=alpha;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(oc,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1;
   }
+  /* thermal: the room sits in heat haze, then cool air spreads out from the unit */
+  function coolK(i,t){var k=ease(cl((t-.05)/.62,0,1));if(i===0&&C.peek)k=Math.max(k,C.peek*ease(intro));return k}
+  function drawThermal(s,i,t,alpha,extraZ){
+    var c=s.c,real=s.img;if(!real)return null;
+    var z=zoomOf(c,t)*(extraZ||1),r=fit(real,z,c.fx,c.fy),k=coolK(i,t);
+    var cx=r.x+(c.hx!=null?c.hx:c.fx)*r.w,cy=r.y+(c.hy!=null?c.hy:c.fy)*r.h;
+    var Rm=Math.sqrt(Math.pow(Math.max(cx,W-cx),2)+Math.pow(Math.max(cy,Hh-cy),2))+40,F=Math.max(70,Rm*.24),R=k*(Rm+F);
+    if(k<1){
+      ctx.globalAlpha=alpha;var amp=reduce?0:(mob?2.2:3.6)*(1-k),ph=performance.now()/430,iw=real.width,ih=real.height,stp=mob?8:6;
+      if(amp>.05){for(var y=0;y<Hh;y+=stp){var o=Math.sin(y*.045+ph)*amp+Math.sin(y*.012-ph*.7)*amp*.6;ctx.drawImage(real,0,(y-r.y)/r.h*ih,iw,stp/r.h*ih,r.x+o-amp,y,r.w+amp*2,stp+.6)}}
+      else ctx.drawImage(real,r.x,r.y,r.w,r.h);
+      ctx.globalCompositeOperation='multiply';ctx.fillStyle=C.hot||'#ffb684';ctx.fillRect(0,0,W,Hh);
+      ctx.globalCompositeOperation='screen';ctx.fillStyle='rgba(110,38,0,.2)';ctx.fillRect(0,0,W,Hh);
+      ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;anim=true;
+    }
+    if(k>0){
+      var cool=function(x){x.drawImage(real,r.x,r.y,r.w,r.h);x.globalCompositeOperation='soft-light';x.fillStyle=C.coolTint||'rgba(110,190,255,.5)';x.fillRect(0,0,W,Hh);x.globalCompositeOperation='source-over'};
+      if(k>=1&&alpha>=1)cool(ctx);else{
+        ox.setTransform(1,0,0,1,0,0);ox.globalCompositeOperation='source-over';ox.clearRect(0,0,oc.width,oc.height);ox.setTransform(dpr,0,0,dpr,0,0);cool(ox);
+        if(k<1){var g=ox.createRadialGradient(cx,cy,Math.max(0,R-F),cx,cy,Math.max(1,R));g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ox.globalCompositeOperation='destination-in';ox.fillStyle=g;ox.fillRect(0,0,W,Hh);ox.globalCompositeOperation='source-over'}
+        ctx.globalAlpha=alpha;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(oc,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalAlpha=1}
+      if(k<1){var gr=ctx.createRadialGradient(cx,cy,Math.max(0,R-F*1.05),cx,cy,R+F*.15);gr.addColorStop(0,'rgba(210,238,255,0)');gr.addColorStop(.72,'rgba(225,244,255,'+(.42*alpha*(1-k*.5)).toFixed(3)+')');gr.addColorStop(1,'rgba(225,244,255,0)');
+        ctx.globalCompositeOperation='screen';ctx.fillStyle=gr;ctx.fillRect(0,0,W,Hh);ctx.globalCompositeOperation='source-over'}
+    }
+    r.cx=cx;r.cy=cy;r.R=R-F*.5;return r;
+  }
+  function drawScene(s,t,lineY,alpha,extraZ){
+    if(TH)return drawThermal(s,S.indexOf(s),t,alpha,extraZ);
+    var c=s.c,real=realOf(s,t);if(!real)return null;
+    var z=zoomOf(c,t)*(extraZ||1),r=fit(real,z,c.fx,c.fy),B=band();
+    if(lineY<=-B){if(alpha>=1){ctx.drawImage(real,r.x,r.y,r.w,r.h);tintOn(ctx,0)}else layer(function(x){x.drawImage(real,r.x,r.y,r.w,r.h);tintOn(x,0)},[[-B,1],[B,1]],0,alpha);return r}
+    /* 1: the real photo, fading in just under the line */
+    layer(function(x){x.drawImage(real,r.x,r.y,r.w,r.h);tintOn(x,lineY)},[[-B*.02,0],[B*.5,1]],lineY,alpha);
+    /* 2: a toned print of it, so the drawing develops into the photo */
+    layer(function(x){x.drawImage(real,r.x,r.y,r.w,r.h);x.globalCompositeOperation='saturation';x.fillStyle='#808080';x.fillRect(0,0,W,Hh);
+      if(C.duo){x.globalCompositeOperation='multiply';x.fillStyle=C.duo;x.fillRect(0,0,W,Hh)}if(C.duoLift){x.globalCompositeOperation='screen';x.fillStyle=C.duoLift;x.fillRect(0,0,W,Hh)}x.globalCompositeOperation='source-over'},
+      [[-B*.06,0],[B*.1,.92],[B*.32,.8],[B*.9,0]],lineY,alpha);
+    /* 3: the ink lines, staying on top for a moment as the photo comes through */
+    if(s.sk){var rs=fit(s.sk,z,c.fx,c.fy);
+      layer(function(x){var iw=intro<1?W*ease(intro):W;x.save();x.beginPath();x.rect(0,0,iw,Hh);x.clip();x.drawImage(s.sk,rs.x,rs.y,rs.w,rs.h);x.restore()},
+        [[-B,1],[0,1],[B*.25,.55],[B*.75,0]],lineY,alpha);}
+    return r;
+  }
+  function tintOn(x,y0){if(!C.tint)return;var tc=C.tint(cur);if(!tc)return;x.globalCompositeOperation='soft-light';x.fillStyle=tc;x.fillRect(0,Math.max(0,y0-band()),W,Hh);x.globalCompositeOperation='source-over'}
   function setScene(i){
     if(i===scene)return;var prev=scene;scene=i;var c=S[i].c;
     copies.forEach(function(el,k){el.classList.toggle('on',k===i);el.classList.toggle('out',k<i)});
@@ -970,18 +1016,18 @@ window.BP_CFG.cool=function(P){return Math.min(1,Math.max(0,(P-.72)/.22))};
   }
   function render(P){
     var f=Math.min(NS-1e-6,P*NS),i=Math.floor(f),t=f-i,s=S[i];setScene(i);
-    ctx.clearRect(0,0,W,Hh);
-    var lt=ease(cl((t-.06)/.62,0,1));if(i===0&&C.peek)lt=Math.max(lt,C.peek);var lineY=Hh*(1-lt);
+    ctx.clearRect(0,0,W,Hh);anim=false;
+    var lt=ease(cl((t-.06)/.62,0,1));if(i===0&&C.peek)lt=Math.max(lt,C.peek);var lineY=Hh-lt*(Hh+band());
     var r=drawScene(s,t,lineY,1);
-    if(i>0&&t<.16){var a=1-ease(t/.16);drawScene(S[i-1],1,-1,a,1+.08*(1-a));}
+    if(i>0&&t<.22){var a=1-ease(t/.22);drawScene(S[i-1],1,-band()*2,a,1+(TH?.28:.06)*(1-a));}
     /* scan line */
-    scan.style.transform='translateY('+lineY.toFixed(1)+'px)';scan.style.opacity=(lineY<=1||intro<1)?0:1;
+    scan.style.transform='translateY('+lineY.toFixed(1)+'px)';scan.style.opacity=(TH||intro<1)?0:cl(lineY/(Hh*.06),0,1)*cl((Hh-lineY)/(Hh*.04),0,1);
     tag.textContent=C.tag(P,i,L());
     /* callouts */
     var kids=callsBox.children,cs=s.c.calls||[];
     for(var k=0;k<kids.length;k++){var el=kids[k],q=cs[k];if(!r){el.style.opacity=0;continue}
       var sx=r.x+q.x*r.w,sy=r.y+q.y*r.h,ain=cl((t-(i===0?-.1:.03)-k*.03)/.07,0,1)*(intro>=1?1:0),aout=1-cl((t-.86)/.1,0,1),inside=sx>14&&sx<W-14&&sy>30&&sy<Hh-10;
-      if(W<600)el.classList.toggle('l',sx>W*.5);el.style.opacity=inside?(ain*aout).toFixed(3):0;el.style.transform='translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px)';el.classList.toggle('ok',sy>lineY);}
+      if(W<600)el.classList.toggle('l',sx>W*.5);el.style.opacity=inside?(ain*aout).toFixed(3):0;el.style.transform='translate('+sx.toFixed(1)+'px,'+sy.toFixed(1)+'px)';el.classList.toggle('ok',TH?Math.sqrt((sx-r.cx)*(sx-r.cx)+(sy-r.cy)*(sy-r.cy))<r.R:sy>lineY);}
     /* panel */
     if(st[0])st[0].innerHTML=C.stat1(P);if(st[1])st[1].textContent='0'+(i+1)+' / 0'+NS;
     phs.forEach(function(el,k){var v=cl(P*NS-k,0,1);el.querySelector('.f').style.transform='scaleX('+v.toFixed(4)+')';el.classList.toggle('on',k===i)});
@@ -989,6 +1035,7 @@ window.BP_CFG.cool=function(P){return Math.min(1,Math.max(0,(P-.72)/.22))};
     if(mark){var rh=ruler.clientHeight;mark.style.transform='translateY('+(P*rh).toFixed(1)+'px)';if(markT)markT.textContent=C.markT(P);}
     if(hint)hint.style.opacity=P>.012?0:1;
     if(air)air.style.opacity=C.cool?C.cool(P):0;
+    if(sheet){var e=ease(cl((P-.9)/.1,0,1));sheet.style.transform=e>0?'scale('+(1-.05*e).toFixed(4)+')':'';sheet.style.opacity=(1-.4*e).toFixed(3)}
   }
 
   /* loop */
@@ -996,7 +1043,7 @@ window.BP_CFG.cool=function(P){return Math.min(1,Math.max(0,(P-.72)/.22))};
   function tick(){
     var d=target-cur;if(Math.abs(d)>.0003){cur+=d*.12;dirty=true}else if(cur!==target){cur=target;dirty=true}
     if(introOn&&intro<1){intro=Math.min(1,intro+.016);dirty=true}
-    if(dirty&&vis){render(cur);dirty=false}
+    if(anim&&vis)dirty=true;if(dirty&&vis){render(cur);dirty=false}
     requestAnimationFrame(tick);
   }
   if(reduce){sec.classList.add('bp-static');intro=1;}
