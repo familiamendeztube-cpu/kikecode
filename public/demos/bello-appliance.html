@@ -1076,7 +1076,7 @@ if(C.kind==='handy'){
   [.2,.33,.46].forEach(function(r){var t=new THREE.Mesh(new THREE.TorusGeometry(r,.013,8,64),grey);at(t,0,1.2,.46);body.add(t)});
   var fx=new THREE.Mesh(new THREE.BoxGeometry(.94,.02,.02),grey);at(fx,0,1.2,.47);body.add(fx);var fy=fx.clone();fy.rotation.z=Math.PI/2;body.add(fy);
   spin=new THREE.Group();at(spin,0,1.2,.445);for(var k=0;k<3;k++){var bl=RB(.13,.4,.02,.01,grey);bl.position.y=.2;var pv=new THREE.Group();pv.rotation.z=k*Math.PI*2/3;pv.add(bl);spin.add(pv)}spin.add(at(cyl(.07,.07,.04,white),0,0,0));spin.children[3].rotation.x=Math.PI/2;body.add(spin);
-  for(var j=0;j<5;j++)body.add(at(RB(.06,.6,.02,.01,grey),.78,1.2,-.3+j*.15)).rotation.y=Math.PI/2;
+  for(var j=0;j<5;j++){var fin=at(RB(.02,.6,.08,.01,grey),.77,1.2,-.3+j*.15);body.add(fin)}
   [-1,1].forEach(function(s){var a=new THREE.Group();at(a,s*.86,1.62,0);a.add(at(cap(.11,.46,navy),0,-.32,0));a.add(at(sph(.14,white),0,-.7,.02));a.rotation.z=s*.12;body.add(a);arms.push(a)});
   body.add(at(cyl(.045,.045,.42,copper,16),-.13,2.08,0));body.add(at(cyl(.07,.07,.42,foam,16),.11,2.08,0));
   at(head,0,2.26,0);body.add(head);
@@ -1169,7 +1169,7 @@ function stepBeams(dt,t){if(btime<0){beams[0].visible=beams[1].visible=ring.visi
 var vis=true,W=1,H=1,lookY=1.7;
 function layout(){W=root.clientWidth;H=root.clientHeight;renderer.setSize(W,H,false);var a=W/H;cam.aspect=a;
   var tall=C.kind==='handy'?3.45:2.9;
-  if(a<.8){var vh=tall/.52;cam.fov=30;var d=vh/(2*Math.tan(15*Math.PI/180));lookY=tall*.5-.05;cam.position.set(0,lookY+.2,d)}
+  if(a<.8){var vh=tall/.4;cam.fov=30;var d=vh/(2*Math.tan(15*Math.PI/180));lookY=tall*.5+.075*vh;cam.position.set(0,lookY+.2,d)}
   else{var vh2=tall/.8;var d2=vh2/(2*Math.tan(15*Math.PI/180));lookY=tall*.5+.02;cam.position.set(0,lookY+.15,d2)}
   cam.lookAt(0,lookY,0);cam.updateProjectionMatrix();dirty=true}
 new ResizeObserver(layout).observe(root);layout();
