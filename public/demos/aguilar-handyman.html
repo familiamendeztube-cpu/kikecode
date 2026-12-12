@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aguilar Handyman Services · Westminster, CA</title>
+<meta name="description" content="Reparaciones residenciales de confianza en Orange County, CA. Hable directamente con Rigo, el dueño.">
+<meta name="theme-color" content="#0e0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0d0c; --ink2:#171513; --ink3:#211e1b;
+  --bone:#ede8e0; --bone2:#b9b2a7; --mute:#7d766c;
+  --cu:#e0662f; --cu2:#f08a4b; --brass:#c9a46a;
+  --r:22px;
+  --disp:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{background:var(--ink);color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+html[lang=es] .en, html[lang=en] .es{display:none!important}
+.disp{font-family:var(--disp);font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:.95}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+.cu{color:var(--cu)}
+em{font-style:normal;color:var(--cu)}
+
+/* preview strip + progress */
+.prev{position:relative;z-index:60;background:#f2b705;color:#1b1500;text-align:center;font-size:12px;font-weight:600;padding:6px 12px}
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--cu);transform-origin:0 50%;transform:scaleX(0);z-index:80}
+
+/* intro curtain */
+.intro{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;transition:clip-path 1s cubic-bezier(.77,0,.18,1)}
+.intro.out{clip-path:inset(0 0 100% 0)}
+.intro-in{display:flex;align-items:center;gap:16px}
+.intro svg{width:46px;height:46px;color:var(--cu);animation:spin 1.4s cubic-bezier(.6,0,.2,1) infinite}
+.intro-name{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:clamp(22px,5vw,40px);overflow:hidden}
+.intro-name span{display:inline-block;transform:translateY(110%);animation:rise .8s cubic-bezier(.2,.7,.1,1) forwards}
+@keyframes rise{to{transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:50;transition:background .4s,backdrop-filter .4s,transform .5s}
+.nav.solid{background:rgba(14,13,12,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav.hide{transform:translateY(-100%)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:28px;height:28px;color:var(--cu)}
+.brand b{font-family:var(--disp);font-stretch:115%;font-weight:800;font-size:17px;line-height:1.05;display:block}
+.brand small{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--bone2)}
+.links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--bone2)}
+.links a:hover{color:var(--bone)}
+.lang{border:1px solid rgba(237,232,224,.25);border-radius:999px;padding:7px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.12em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:14px 22px;font-weight:600;font-size:15px;transition:transform .3s,background .3s,color .3s;will-change:transform}
+.btn-cu{background:var(--cu);color:#140904}
+.btn-cu:hover{background:var(--cu2)}
+.btn-ghost{border:1px solid rgba(237,232,224,.3)}
+.btn-ghost:hover{background:var(--bone);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.nav .btn{padding:10px 18px;font-size:14px}
+@media(max-width:900px){.links,.nav .btn-ghost{display:none}.nav .wrap{height:62px}}
+
+/* hero */
+.hero{height:170vh;position:relative}
+.hero-stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.hero-media{position:absolute;inset:0;overflow:hidden;will-change:clip-path,transform}
+.hero-media video,.hero-media img{width:100%;height:100%;object-fit:cover}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,12,.55) 0%,rgba(14,13,12,.15) 35%,rgba(14,13,12,.85) 100%)}
+.hero-copy{position:absolute;inset:auto 0 0 0;padding-bottom:clamp(28px,7vh,72px);z-index:2}
+.hero h1{font-size:clamp(46px,9.6vw,150px)}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-top:28px;flex-wrap:wrap}
+.hero-row p{max-width:380px;color:var(--bone2);font-size:17px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-kick{margin-bottom:18px;color:var(--bone2);display:flex;align-items:center;gap:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(61,220,132,0)}100%{box-shadow:0 0 0 0 rgba(61,220,132,0)}}
+.scrollcue{position:absolute;right:20px;bottom:24px;z-index:3;writing-mode:vertical-rl;color:var(--bone2)}
+.scrollcue::after{content:"";display:block;width:1px;height:46px;background:var(--bone2);margin:10px auto 0;transform-origin:top;animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:700px){.scrollcue{display:none}.hero-row p{font-size:15px}}
+
+/* marquee */
+.marq{border-block:1px solid rgba(237,232,224,.12);overflow:hidden;padding:22px 0;background:var(--ink)}
+.marq-t{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite}
+.marq-t span{font-family:var(--disp);font-stretch:125%;font-weight:700;font-size:clamp(26px,4vw,48px);white-space:nowrap;display:flex;align-items:center;gap:48px}
+.marq-t span::after{content:"✦";color:var(--cu);font-size:.6em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{position:relative}
+.pad{padding:clamp(90px,14vh,160px) 0}
+.kick{color:var(--cu);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:28px;height:1px;background:var(--cu)}
+.h2{font-size:clamp(38px,6.4vw,96px)}
+
+/* manifesto */
+.mani p{font-family:var(--disp);font-stretch:110%;font-weight:600;font-size:clamp(28px,4.6vw,68px);line-height:1.08;letter-spacing:-.015em;max-width:1100px}
+.w{display:inline-block}
+
+/* work scene */
+.work{height:520vh}
+.work-stick{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.frame{position:absolute;inset:0;opacity:0}
+.frame:first-child{opacity:1}
+.frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.18)}
+.work-stick::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,12,.88) 0%,rgba(14,13,12,.35) 55%,rgba(14,13,12,.1) 100%),linear-gradient(0deg,rgba(14,13,12,.7),transparent 40%);pointer-events:none}
+.work-ui{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center}
+.work-count{font-family:var(--mono);color:var(--bone2);margin-bottom:18px}
+.work-count b{color:var(--cu);font-weight:500}
+.caps{position:relative;height:clamp(170px,26vw,300px)}
+.cap{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.1,1)}
+.cap.on{opacity:1;transform:none}
+.cap h3{font-size:clamp(44px,8vw,124px)}
+.cap p{color:var(--bone2);max-width:440px;margin-top:16px;font-size:17px}
+.work-bar{position:absolute;left:20px;right:20px;bottom:34px;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:1240px;margin:auto}
+.work-bar i{height:2px;background:rgba(237,232,224,.18);position:relative;overflow:hidden}
+.work-bar i::after{content:"";position:absolute;inset:0;background:var(--cu);transform:scaleX(var(--p,0));transform-origin:0}
+.work-bar span{display:block;margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.work-bar div.on span{color:var(--bone)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(237,232,224,.12)}
+.stat{padding:38px 24px 0 0}
+.stat b{display:block;font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:clamp(46px,6vw,90px);line-height:1;letter-spacing:-.03em}
+.stat b sup{font-size:.45em;color:var(--cu);vertical-align:top;margin-left:4px}
+.stat span{color:var(--bone2);font-size:14px;display:block;margin-top:10px}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.stat{padding:28px 12px 8px 0}}
+
+/* horizontal services */
+.hs{position:relative}
+.hs-stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(24px,5vh,48px)}
+.hs-head p{color:var(--bone2);max-width:340px}
+.track{display:flex;gap:18px;padding-left:max(20px,(100vw - 1240px)/2);padding-right:20px;width:max-content;will-change:transform}
+.card{width:clamp(270px,30vw,400px);height:clamp(360px,56vh,520px);border-radius:var(--r);background:var(--ink2);border:1px solid rgba(237,232,224,.08);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:26px;flex-shrink:0}
+.card .num{position:absolute;top:22px;left:26px;font-family:var(--mono);color:var(--cu)}
+.card .ic{position:absolute;top:18px;right:20px;width:54px;height:54px;border-radius:50%;background:rgba(224,102,47,.12);display:grid;place-items:center;color:var(--cu)}
+.card .ic svg{width:26px;height:26px}
+.card .bg{position:absolute;inset:0;opacity:.35;transition:opacity .5s,transform .8s}
+.card .bg img{width:100%;height:100%;object-fit:cover}
+.card .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,21,19,.2),var(--ink2) 72%)}
+.card:hover .bg{opacity:.6;transform:scale(1.05)}
+.card h3{position:relative;font-family:var(--disp);font-stretch:115%;font-weight:700;font-size:clamp(24px,2.4vw,32px);line-height:1.05;margin-bottom:10px}
+.card p{position:relative;color:var(--bone2);font-size:15px}
+.card.end{background:var(--cu);color:#140904;justify-content:space-between}
+.card.end h3{font-size:clamp(30px,3vw,42px)}
+.card.end p{color:#3a1a0b}
+.noanim .hs{height:auto!important}.noanim .hs-stick{position:static;height:auto;padding:90px 0;overflow-x:auto}
+
+/* owner */
+.owner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.owner-img{border-radius:var(--r);overflow:hidden;aspect-ratio:7/10;position:relative}
+.owner-img img{width:100%;height:118%;object-fit:cover;position:absolute;top:-9%}
+.owner-tag{position:absolute;left:16px;bottom:16px;background:rgba(14,13,12,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:10px 16px;font-size:13px;display:flex;gap:8px;align-items:center}
+.why{margin-top:34px;display:grid;gap:2px}
+.why li{list-style:none;padding:20px 0;border-top:1px solid rgba(237,232,224,.12);display:grid;grid-template-columns:44px 1fr;gap:10px}
+.why li b{display:block;font-size:18px;font-weight:600;margin-bottom:4px}
+.why li span{color:var(--bone2);font-size:15px}
+.why li i{font-style:normal;font-family:var(--mono);color:var(--cu);font-size:12px;padding-top:4px}
+@media(max-width:860px){.owner{grid-template-columns:1fr}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:14px;margin-top:50px}
+.g{position:relative;border-radius:18px;overflow:hidden;background:var(--ink2)}
+.g img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.g:hover img{transform:scale(1.06)}
+.g figcaption{position:absolute;left:14px;bottom:14px;right:14px;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.g figcaption span{font-family:var(--mono);font-size:10px;opacity:.8}
+.g1{grid-column:span 7;aspect-ratio:16/11}.g2{grid-column:span 5}.g3{grid-column:span 4;aspect-ratio:4/5}.g4{grid-column:span 4}.g5{grid-column:span 4}.g6{grid-column:span 12;aspect-ratio:21/8}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr}.g{grid-column:span 1!important;aspect-ratio:4/5!important}.g1,.g6{grid-column:span 2!important;aspect-ratio:16/11!important}}
+
+/* process */
+.proc{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,6vw,90px)}
+.proc-l{position:sticky;top:120px;align-self:start}
+.steps{position:relative;padding-left:44px}
+.steps .rail{position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:rgba(237,232,224,.12)}
+.steps .rail i{position:absolute;inset:0;background:var(--cu);transform-origin:top;transform:scaleY(0)}
+.step{padding:0 0 64px;position:relative}
+.step::before{content:"";position:absolute;left:-40px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--cu)}
+.step .mono{color:var(--cu)}
+.step h3{font-family:var(--disp);font-stretch:115%;font-weight:700;font-size:clamp(26px,3vw,40px);margin:10px 0}
+.step p{color:var(--bone2);max-width:460px}
+@media(max-width:860px){.proc{grid-template-columns:1fr}.proc-l{position:static}}
+
+/* promise */
+.promise{background:var(--cu);color:#140904;border-radius:clamp(22px,3vw,40px);padding:clamp(40px,7vw,100px);position:relative;overflow:hidden}
+.promise h2{font-size:clamp(46px,8.4vw,128px);max-width:900px}
+.promise p{max-width:520px;font-size:18px;margin-top:24px;color:#2b1206}
+.seal{position:absolute;right:clamp(16px,5vw,70px);top:clamp(16px,5vw,70px);width:clamp(110px,15vw,190px);aspect-ratio:1}
+.seal svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.seal b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:clamp(26px,3.6vw,46px);line-height:.9;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.chip{border:1px solid rgba(20,9,4,.3);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500;display:flex;gap:8px;align-items:center}
+.promise .btn{background:#140904;color:var(--bone);margin-top:32px}
+@media(max-width:700px){.seal{position:relative;right:auto;top:auto;margin-bottom:26px}}
+
+/* ai */
+.ai{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.ai-card{background:linear-gradient(160deg,var(--ink3),var(--ink2));border:1px solid rgba(237,232,224,.1);border-radius:28px;padding:30px;position:relative;overflow:hidden}
+.ai-card::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(224,102,47,.35),transparent 70%);top:-140px;right:-120px}
+.wave{display:flex;align-items:center;gap:4px;height:60px;margin:22px 0}
+.wave i{width:5px;border-radius:4px;background:var(--cu);animation:wv 1.1s ease-in-out infinite;height:20%}
+@keyframes wv{50%{height:100%}}
+.bub{background:rgba(237,232,224,.06);border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:15px;color:var(--bone);margin-bottom:10px;max-width:92%}
+.bub.me{margin-left:auto;background:var(--cu);color:#140904;border-radius:16px 16px 4px 16px}
+.ai ul{list-style:none;margin-top:24px;display:grid;gap:12px}
+.ai li{display:flex;gap:12px;color:var(--bone2)}
+.ai li::before{content:"";flex:0 0 8px;height:8px;margin-top:9px;border-radius:50%;background:var(--cu)}
+@media(max-width:860px){.ai{grid-template-columns:1fr}}
+
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px}
+.rev{background:var(--ink2);border:1px solid rgba(237,232,224,.08);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;justify-content:space-between;min-height:300px}
+.rev .stars{color:var(--brass);letter-spacing:3px;font-size:15px}
+.rev q{display:block;font-family:var(--disp);font-stretch:105%;font-weight:500;font-size:clamp(20px,1.8vw,24px);line-height:1.3;margin:18px 0 26px;quotes:"“" "”"}
+.rev b{display:block;font-weight:600}
+.rev span{color:var(--mute);font-size:14px}
+@media(max-width:900px){.revs{grid-template-columns:1fr}}
+
+/* area */
+.area{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.radar{aspect-ratio:1;max-width:460px;width:100%;margin:auto;position:relative;border-radius:50%;background:radial-gradient(circle,rgba(224,102,47,.12),transparent 65%)}
+.radar i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(224,102,47,.45);animation:ring 3.6s cubic-bezier(.2,.6,.3,1) infinite;opacity:0}
+.radar i:nth-child(2){animation-delay:1.2s}.radar i:nth-child(3){animation-delay:2.4s}
+@keyframes ring{0%{transform:scale(.15);opacity:1}100%{transform:scale(1);opacity:0}}
+.radar b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--cu);color:#140904;border-radius:999px;padding:10px 18px;font-weight:700;white-space:nowrap;box-shadow:0 0 40px rgba(224,102,47,.6)}
+.radar em{position:absolute;font-size:12px;color:var(--bone2);font-family:var(--mono);letter-spacing:.06em}
+.radar em::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bone2);margin-right:6px;vertical-align:middle}
+.cities{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.cities span{border:1px solid rgba(237,232,224,.18);border-radius:999px;padding:10px 16px;font-size:15px}
+@media(max-width:860px){.area{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:900px}
+.qa{border-top:1px solid rgba(237,232,224,.12)}
+.qa:last-child{border-bottom:1px solid rgba(237,232,224,.12)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;text-align:left;font-size:clamp(18px,2vw,24px);font-weight:500}
+.qa button i{flex:0 0 34px;height:34px;border-radius:50%;border:1px solid rgba(237,232,224,.25);position:relative;transition:transform .4s,background .3s}
+.qa button i::before,.qa button i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.qa button i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s}
+.qa.open button i{background:var(--cu);border-color:var(--cu);color:#140904}
+.qa.open button i::after{transform:translate(-50%,-50%) rotate(0)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.1,1)}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden;color:var(--bone2);max-width:680px}
+.qa .ans p{padding-bottom:26px}
+
+/* final cta */
+.final{text-align:center;padding:clamp(110px,18vh,200px) 0 80px;overflow:hidden}
+.final h2{font-size:clamp(54px,12vw,190px)}
+.final .big{display:inline-flex;margin-top:40px;font-size:clamp(20px,2.4vw,28px);padding:22px 36px}
+.final-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;margin-top:40px;color:var(--bone2);font-size:15px}
+.final-meta a:hover{color:var(--cu)}
+footer{border-top:1px solid rgba(237,232,224,.1);padding:34px 0 40px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* PLW pitch */
+.pitch{background:#f4efe7;color:#16130f;padding:56px 0 calc(56px + env(safe-area-inset-bottom));text-align:center}
+.pitch h2{font-family:var(--disp);font-stretch:115%;font-weight:800;font-size:clamp(26px,3.4vw,42px)}
+.pitch p{color:#5a5248;margin-top:8px}
+.pitch .row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pitch .btn{border:1px solid #16130f}
+.pitch .btn.yes{background:#1faa59;border-color:#1faa59;color:#fff}
+
+/* floating call */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:58px;height:58px;border-radius:50%;background:var(--cu);color:#140904;display:grid;place-items:center;box-shadow:0 10px 30px rgba(224,102,47,.45);transform:scale(0);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.fab.on{transform:scale(1)}
+.fab svg{width:24px;height:24px}
+
+.noanim .work{height:100svh}
+/* reveal states (only when animation library loaded) */
+.anim [data-rv]{opacity:0;transform:translateY(46px)}
+.anim .g{clip-path:inset(100% 0 0 0)}
+@media (prefers-reduced-motion:reduce){
+  .anim [data-rv]{opacity:1;transform:none}.anim .g{clip-path:none}
+  .marq-t,.seal svg,.radar i,.wave i{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    <div class="intro-name"><span>Aguilar</span>&nbsp;<span style="animation-delay:.12s;color:var(--cu)">Handyman</span></div>
+  </div>
+</div>
+<div class="prog" id="prog"></div>
+<div class="prev"><span class="es">Vista previa: este sitio todavía no está publicado.</span><span class="en">Preview: this site is not published yet.</span></div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      <span><b>Aguilar Handyman Services</b><small>WESTMINSTER, CA</small></span>
+    </a>
+    <nav class="links">
+      <a href="#services"><span class="es">Servicios</span><span class="en">Services</span></a>
+      <a href="#gallery"><span class="es">Trabajos</span><span class="en">Work</span></a>
+      <a href="#process"><span class="es">Proceso</span><span class="en">Process</span></a>
+      <a href="#reviews"><span class="es">Reseñas</span><span class="en">Reviews</span></a>
+      <a href="#faq"><span class="es">Preguntas</span><span class="en">FAQ</span></a>
+    </nav>
+    <button class="lang" id="lang" aria-label="Cambiar idioma / Change language"><span class="es">EN</span><span class="en">ES</span></button>
+    <a class="btn btn-ghost" href="tel:+17144922582">(714) 492-2582</a>
+    <a class="btn btn-cu" href="#contact"><span class="es">Cotizar</span><span class="en">Get a quote</span></a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-stick">
+    <div class="hero-media" id="heroMedia">
+      <video autoplay muted loop playsinline preload="auto" poster="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/hero.jpg">
+        <source src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/brand-film.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-copy" id="heroCopy">
+      <div class="wrap">
+        <div class="hero-kick mono"><i class="dot"></i><span class="es">Handyman en Westminster, CA · Disponible hoy</span><span class="en">Handyman in Westminster, CA · Available today</span></div>
+        <h1 class="disp">
+          <span class="es"><span class="ln"><span>Hable directamente</span></span><span class="ln"><span>con Rigo, <em>el dueño.</em></span></span></span>
+          <span class="en"><span class="ln"><span>Talk directly</span></span><span class="ln"><span>to Rigo, <em>the owner.</em></span></span></span>
+        </h1>
+        <div class="hero-row">
+          <p><span class="es">Reparaciones residenciales de confianza en Orange County. Un precio claro antes de empezar, en español o inglés.</span><span class="en">Trusted home repairs across Orange County. A clear price before any work starts, in English or Spanish.</span></p>
+          <div class="hero-ctas">
+            <a class="btn btn-cu mag" href="#contact"><span class="es">Solicitar cotización</span><span class="en">Request a quote</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+            <a class="btn btn-ghost mag" href="tel:+17144922582"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(714) 492-2582</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scrollcue mono"><span class="es">Deslice</span><span class="en">Scroll</span></div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="marq-t">
+  <span>Drywall</span><span class="es">Pintura</span><span class="en">Painting</span><span class="es">Puertas y ventanas</span><span class="en">Doors &amp; windows</span><span class="es">Ventiladores</span><span class="en">Ceiling fans</span><span class="es">Plomería</span><span class="en">Plumbing</span><span class="es">Concreto</span><span class="en">Concrete</span><span class="es">Cercas</span><span class="en">Fences</span><span class="es">Techos</span><span class="en">Roofing</span>
+  <span>Drywall</span><span class="es">Pintura</span><span class="en">Painting</span><span class="es">Puertas y ventanas</span><span class="en">Doors &amp; windows</span><span class="es">Ventiladores</span><span class="en">Ceiling fans</span><span class="es">Plomería</span><span class="en">Plumbing</span><span class="es">Concreto</span><span class="en">Concrete</span><span class="es">Cercas</span><span class="en">Fences</span><span class="es">Techos</span><span class="en">Roofing</span>
+</div></div>
+
+<!-- MANIFESTO -->
+<section class="pad mani">
+  <div class="wrap">
+    <div class="kick mono"><span class="es">Así trabaja Rigo</span><span class="en">How Rigo works</span></div>
+    <p data-words class="es">Cuéntele qué necesita o envíele fotos. Rigo atiende en español, revisa el trabajo y le da un <em>precio claro</em> antes de empezar.</p>
+    <p data-words class="en">Tell him what you need or send photos. Rigo answers in Spanish or English, looks at the job and gives you a <em>clear price</em> before he starts.</p>
+  </div>
+</section>
+
+<!-- WORK SCENE -->
+<section class="work" id="work">
+  <div class="work-stick">
+    <div class="frame"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/action1.jpg" alt=""></div>
+    <div class="frame"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/gal4.jpg" alt=""></div>
+    <div class="frame"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/gal2.jpg" alt=""></div>
+    <div class="frame"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/action2.jpg" alt=""></div>
+    <div class="work-ui"><div class="wrap">
+      <div class="work-count mono"><b id="wNum">01</b> / 04 · <span class="es">Manos a la obra</span><span class="en">Hands on the job</span></div>
+      <div class="caps">
+        <div class="cap on"><h3 class="disp">Drywall<em>.</em></h3><p><span class="es">Huecos, grietas y textura igualada. Cuando Rigo termina, no se nota que hubo un hueco.</span><span class="en">Holes, cracks and matched texture. When Rigo finishes, you can't tell there was ever a hole.</span></p></div>
+        <div class="cap"><h3 class="disp"><span class="es">Pintura</span><span class="en">Paint</span><em>.</em></h3><p><span class="es">Paredes, techos, molduras y exteriores. Líneas nítidas y un acabado que dura.</span><span class="en">Walls, ceilings, trim and exteriors. Crisp lines and a finish that lasts.</span></p></div>
+        <div class="cap"><h3 class="disp"><span class="es">Puertas</span><span class="en">Doors</span><em>.</em></h3><p><span class="es">Reemplazo, ajuste, cerraduras y burletes. Puertas que cierran como nuevas.</span><span class="en">Replacement, adjustment, locks and weatherstripping. Doors that close like new.</span></p></div>
+        <div class="cap"><h3 class="disp"><span class="es">Plomería</span><span class="en">Plumbing</span><em>.</em></h3><p><span class="es">Drenajes, llaves y reparaciones menores de tubería, con todo limpio al terminar.</span><span class="en">Drains, faucets and minor pipe repairs, with everything cleaned up after.</span></p></div>
+      </div>
+    </div></div>
+    <div class="work-bar" id="wBar">
+      <div class="on"><i></i><span>Drywall</span></div>
+      <div><i></i><span class="es">Pintura</span><span class="en">Paint</span></div>
+      <div><i></i><span class="es">Puertas</span><span class="en">Doors</span></div>
+      <div><i></i><span class="es">Plomería</span><span class="en">Plumbing</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="pad">
+  <div class="wrap">
+    <div class="kick mono" data-rv><span class="es">En números</span><span class="en">By the numbers</span></div>
+    <h2 class="disp h2" data-rv><span class="es">Doce años arreglando<br>Orange County.</span><span class="en">Twelve years fixing<br>Orange County.</span></h2>
+    <div class="stats" style="margin-top:50px">
+      <div class="stat" data-rv><b><span data-count="12">12</span><sup>+</sup></b><span class="es">Años de servicio</span><span class="en">Years of service</span></div>
+      <div class="stat" data-rv><b><span data-count="8500">8500</span><sup>+</sup></b><span class="es">Trabajos completados</span><span class="en">Jobs completed</span></div>
+      <div class="stat" data-rv><b><span data-count="4.9" data-dec="1">4.9</span><sup>★</sup></b><span class="es">Calificación en Google</span><span class="en">Google rating</span></div>
+      <div class="stat" data-rv><b>&lt;<span data-count="2">2</span><sup>h</sup></b><span class="es">Llegada de emergencia</span><span class="en">Emergency arrival</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES horizontal -->
+<section class="hs" id="services">
+  <div class="hs-stick">
+    <div class="wrap hs-head">
+      <div><div class="kick mono"><span class="es">Servicios</span><span class="en">Services</span></div><h2 class="disp h2"><span class="es">¿Qué reparamos?</span><span class="en">What we fix</span></h2></div>
+      <p><span class="es">Desde una llave que gotea hasta una lista completa. Rigo lo resuelve.</span><span class="en">From a dripping faucet to a full to-do list. Rigo handles it.</span></p>
+    </div>
+    <div class="track" id="track">
+      <a class="card" href="#contact"><div class="bg"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/action1.jpg" alt="" loading="lazy"></div><span class="num mono">01</span><h3><span class="es">Drywall y remiendos</span><span class="en">Drywall &amp; patching</span></h3><p><span class="es">Huecos, grietas, textura igualada, tablas completas. Acabado limpio siempre.</span><span class="en">Holes, cracks, matched texture, full sheets. Always a clean finish.</span></p></a>
+      <a class="card" href="#contact"><div class="bg"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/gal4.jpg" alt="" loading="lazy"></div><span class="num mono">02</span><h3><span class="es">Pintura interior y exterior</span><span class="en">Interior &amp; exterior paint</span></h3><p><span class="es">Paredes, techos, molduras y exteriores. Resultados nítidos y duraderos.</span><span class="en">Walls, ceilings, trim and exteriors. Crisp, lasting results.</span></p></a>
+      <a class="card" href="#contact"><div class="bg"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/gal2.jpg" alt="" loading="lazy"></div><span class="num mono">03</span><h3><span class="es">Puertas y ventanas</span><span class="en">Doors &amp; windows</span></h3><p><span class="es">Reemplazo, ajuste, cerraduras y burletes.</span><span class="en">Replacement, adjustment, locks and weatherstripping.</span></p></a>
+      <a class="card" href="#contact"><div class="bg"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/gal1.jpg" alt="" loading="lazy"></div><span class="num mono">04</span><h3><span class="es">Lámparas y ventiladores</span><span class="en">Lights &amp; ceiling fans</span></h3><p><span class="es">Instalación de ventiladores de techo, lámparas y enchufes. Seguro y rápido.</span><span class="en">Ceiling fans, light fixtures and outlets installed. Safe and fast.</span></p></a>
+      <a class="card" href="#contact"><div class="bg"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/action2.jpg" alt="" loading="lazy"></div><span class="num mono">05</span><h3><span class="es">Plomería y grifos</span><span class="en">Plumbing &amp; faucets</span></h3><p><span class="es">Destape de drenajes, instalación de llaves y reparaciones menores de tubería.</span><span class="en">Drain clearing, faucet installs and minor pipe repairs.</span></p></a>
+      <a class="card" href="#contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg></span><span class="num mono">06</span><h3><span class="es">Albañilería y concreto</span><span class="en">Masonry &amp; concrete</span></h3><p><span class="es">Grietas, escalones, losas pequeñas y reparación de bloques.</span><span class="en">Cracks, steps, small slabs and block repair.</span></p></a>
+      <a class="card" href="#contact"><div class="bg"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/gal3.jpg" alt="" loading="lazy"></div><span class="num mono">07</span><h3><span class="es">Cercas y portones</span><span class="en">Fences &amp; gates</span></h3><p><span class="es">Madera, malla ciclón, vinilo. Reparación o reemplazo parcial.</span><span class="en">Wood, chain-link, vinyl. Repair or partial replacement.</span></p></a>
+      <a class="card" href="#contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M12 13v3m0 2v.5"/></svg></span><span class="num mono">08</span><h3><span class="es">Goteras y techos</span><span class="en">Leaks &amp; roofs</span></h3><p><span class="es">Reparaciones puntuales, tapajuntas y trabajos menores en techo plano o de teja.</span><span class="en">Spot repairs, flashing and small jobs on flat or tile roofs.</span></p></a>
+      <a class="card" href="#contact"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="num mono">09</span><h3><span class="es">Reparaciones generales</span><span class="en">General repairs</span></h3><p><span class="es">Lo que tenga en la lista. Una llamada, un profesional de confianza.</span><span class="en">Whatever's on your list. One call, one trusted pro.</span></p></a>
+      <a class="card end" href="#contact"><span class="mono">10+ <span class="es">servicios</span><span class="en">services</span></span><div><h3><span class="es">¿Tiene una lista? Mándesela a Rigo.</span><span class="en">Got a list? Send it to Rigo.</span></h3><p><span class="es">Una foto basta para cotizar más rápido.</span><span class="en">One photo is enough for a faster quote.</span></p></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- OWNER -->
+<section class="pad">
+  <div class="wrap owner">
+    <div class="owner-img" data-rv><img id="ownerImg" src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/team.jpg" alt="El equipo de Aguilar Handyman Services" loading="lazy"><div class="owner-tag"><i class="dot"></i><span class="es">Rigo revisa cada proyecto</span><span class="en">Rigo checks every project</span></div></div>
+    <div>
+      <div class="kick mono" data-rv><span class="es">Por qué nos eligen</span><span class="en">Why people choose us</span></div>
+      <h2 class="disp h2" data-rv><span class="es">El dueño en<br>cada trabajo.</span><span class="en">The owner on<br>every job.</span></h2>
+      <ul class="why">
+        <li data-rv><i>01</i><div><b><span class="es">El dueño le contesta</span><span class="en">The owner picks up</span></b><span class="es">Sin operadores ni intermediarios. Rigo atiende y planifica el trabajo directamente.</span><span class="en">No operators, no middlemen. Rigo answers and plans the job himself.</span></div></li>
+        <li data-rv><i>02</i><div><b><span class="es">Precio antes de empezar</span><span class="en">Price before we start</span></b><span class="es">Usted aprueba la cotización primero. Sin sorpresas en la factura.</span><span class="en">You approve the quote first. No surprises on the bill.</span></div></li>
+        <li data-rv><i>03</i><div><b><span class="es">Servicio bilingüe</span><span class="en">Bilingual service</span></b><span class="es">En español o inglés, como usted prefiera.</span><span class="en">In English or Spanish, whichever you prefer.</span></div></li>
+        <li data-rv><i>04</i><div><b><span class="es">Revisión personal de calidad</span><span class="en">Personal quality check</span></b><span class="es">Rigo inspecciona cada trabajo en sitio antes de darlo por terminado.</span><span class="en">Rigo inspects every job on site before calling it done.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="pad" id="gallery" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick mono" data-rv><span class="es">Trabajos recientes</span><span class="en">Recent work</span></div>
+    <h2 class="disp h2" data-rv><span class="es">Proyectos reales,<br>resultados reales.</span><span class="en">Real projects,<br>real results.</span></h2>
+    <div class="gal">
+      <figure class="g g1"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/action1.jpg" alt="" loading="lazy"><figcaption><span class="es">Reparación y acabado de drywall</span><span class="en">Drywall repair &amp; finish</span><span>01</span></figcaption></figure>
+      <figure class="g g2"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/gal4.jpg" alt="" loading="lazy"><figcaption><span class="es">Pintura interior</span><span class="en">Interior painting</span><span>02</span></figcaption></figure>
+      <figure class="g g3"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/gal2.jpg" alt="" loading="lazy"><figcaption><span class="es">Instalación de puertas</span><span class="en">Door installation</span><span>03</span></figcaption></figure>
+      <figure class="g g4"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/gal1.jpg" alt="" loading="lazy"><figcaption><span class="es">Lámparas y ventiladores</span><span class="en">Lights &amp; fans</span><span>04</span></figcaption></figure>
+      <figure class="g g5"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/gal3.jpg" alt="" loading="lazy"><figcaption><span class="es">Cercas y portones</span><span class="en">Fences &amp; gates</span><span>05</span></figcaption></figure>
+      <figure class="g g6"><img src="https://gmtqevyjtflqpxxcrnpp.supabase.co/storage/v1/object/public/template-assets/template-assets/handyman/action2.jpg" alt="" loading="lazy"><figcaption><span class="es">Plomería y llaves de agua</span><span class="en">Plumbing &amp; faucets</span><span>06</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="pad" id="process" style="padding-top:0">
+  <div class="wrap proc">
+    <div class="proc-l">
+      <div class="kick mono"><span class="es">Proceso</span><span class="en">Process</span></div>
+      <h2 class="disp h2"><span class="es">Cómo<br>funciona.</span><span class="en">How it<br>works.</span></h2>
+      <p style="color:var(--bone2);margin-top:20px;max-width:360px"><span class="es">Del primer saludo al último detalle: preparación cuidadosa, buenos materiales y todo limpio al terminar.</span><span class="en">From hello to the last detail: careful prep, good materials and a clean space when we leave.</span></p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="rail"><i id="rail"></i></div>
+      <div class="step" data-rv><span class="mono"><span class="es">Paso</span><span class="en">Step</span> 01</span><h3><span class="es">Llame o escriba a Rigo</span><span class="en">Call or text Rigo</span></h3><p><span class="es">Mándele una foto o descríbale el problema. Así la cotización es más rápida.</span><span class="en">Send a photo or describe the problem. That makes the quote faster.</span></p></div>
+      <div class="step" data-rv><span class="mono"><span class="es">Paso</span><span class="en">Step</span> 02</span><h3><span class="es">Reciba un precio claro</span><span class="en">Get a clear price</span></h3><p><span class="es">Rigo revisa y le da el precio completo antes de empezar, sin sorpresas.</span><span class="en">Rigo looks it over and gives you the full price before starting, no surprises.</span></p></div>
+      <div class="step" data-rv><span class="mono"><span class="es">Paso</span><span class="en">Step</span> 03</span><h3><span class="es">Llegamos a tiempo</span><span class="en">We show up on time</span></h3><p><span class="es">Lun a vie, 7 a. m. a 7 p. m. Con herramientas y materiales listos.</span><span class="en">Mon to Fri, 7 AM to 7 PM. Tools and materials ready.</span></p></div>
+      <div class="step" data-rv style="padding-bottom:0"><span class="mono"><span class="es">Paso</span><span class="en">Step</span> 04</span><h3><span class="es">Trabajo revisado y listo</span><span class="en">Checked and done</span></h3><p><span class="es">Rigo inspecciona antes de irse. Usted da el visto bueno al trabajo terminado.</span><span class="en">Rigo inspects before leaving. You sign off on the finished work.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISE -->
+<section style="padding:0 0 clamp(90px,14vh,160px)">
+  <div class="wrap">
+    <div class="promise" data-rv>
+      <div class="seal">
+        <svg viewBox="0 0 200 200"><defs><path id="c" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text font-family="JetBrains Mono, monospace" font-size="13" letter-spacing="3.2" fill="#140904"><textPath href="#c">GARANTÍA · GUARANTEE · GARANTÍA · GUARANTEE · </textPath></text></svg>
+        <b>90<br><small style="font-size:.38em;letter-spacing:.05em"><span class="es">DÍAS</span><span class="en">DAYS</span></small></b>
+      </div>
+      <div class="mono" style="margin-bottom:18px"><span class="es">Nuestra promesa</span><span class="en">Our promise</span></div>
+      <h2 class="disp"><span class="es">Bien hecho<br>o es gratis.</span><span class="en">Done right<br>or it's free.</span></h2>
+      <p><span class="es">Si una reparación falla en 90 días, regresamos y la arreglamos sin costo. Le mandamos fotos al terminar.</span><span class="en">If a repair fails within 90 days, we come back and fix it at no cost. We send you photos when we finish.</span></p>
+      <div class="chips">
+        <span class="chip">✓ <span class="es">Personal asegurado</span><span class="en">Insured staff</span></span>
+        <span class="chip">✓ <span class="es">Responsabilidad civil</span><span class="en">General liability</span></span>
+        <span class="chip">✓ <span class="es">Compensación laboral</span><span class="en">Workers' comp</span></span>
+        <span class="chip">✓ <span class="es">Técnicos capacitados</span><span class="en">Trained techs</span></span>
+        <span class="chip">✓ <span class="es">Seguridad laboral</span><span class="en">Safety trained</span></span>
+        <span class="chip">✓ <span class="es">Antecedentes verificados</span><span class="en">Background checked</span></span>
+      </div>
+      <a class="btn mag" href="tel:+17144922582"><span class="es">Llamar a Rigo</span><span class="en">Call Rigo</span> · (714) 492-2582</a>
+    </div>
+  </div>
+</section>
+
+<!-- AI SECRETARY -->
+<section class="pad" style="padding-top:0">
+  <div class="wrap ai">
+    <div>
+      <div class="kick mono" data-rv><span class="es">Secretaria IA</span><span class="en">AI receptionist</span></div>
+      <h2 class="disp h2" data-rv><span class="es">Siempre alguien<br>contesta.</span><span class="en">Someone always<br>answers.</span></h2>
+      <ul data-rv>
+        <li><span class="es">Responde con la información de su negocio</span><span class="en">Answers with your business details</span></li>
+        <li><span class="es">Habla español, inglés, mandarín, francés, alemán y más</span><span class="en">Speaks Spanish, English, Mandarin, French, German and more</span></li>
+        <li><span class="es">Toma solicitudes de cita y pedidos, también fuera de horario</span><span class="en">Takes appointment requests and orders, after hours too</span></li>
+      </ul>
+      <a class="btn btn-ghost mag" style="margin-top:30px" href="https://familiamendeztube-cp-q9tc.bolt.host/preview/d60849897b97441fbb37f8bceec7a2f7b9d0a8e6c8664c39ac520a69ef6ec475/secretaria"><span class="es">Ver presentación completa</span><span class="en">See the full presentation</span> →</a>
+    </div>
+    <div class="ai-card" data-rv>
+      <div style="display:flex;align-items:center;gap:12px;position:relative"><div style="width:44px;height:44px;border-radius:50%;background:var(--cu);color:#140904;display:grid;place-items:center;font-weight:800">R</div><div><b>Rigo</b><div style="font-size:13px;color:var(--bone2)"><span class="es">Asistente virtual · en línea</span><span class="en">Virtual assistant · online</span></div></div></div>
+      <div class="wave" aria-hidden="true"></div>
+      <div class="bub"><span class="es">¡Hola! Soy Rigo, dueño de Aguilar Handyman Services. Cuénteme qué necesita o envíeme fotos.</span><span class="en">Hi! I'm Rigo, owner of Aguilar Handyman Services. Tell me what you need or send me photos.</span></div>
+      <div class="bub me"><span class="es">Tengo un hueco en la pared del baño.</span><span class="en">I have a hole in my bathroom wall.</span></div>
+      <div class="bub"><span class="es">Con gusto. Le doy un precio claro antes de empezar. ¿Me manda una foto?</span><span class="en">Happy to help. I'll give you a clear price before starting. Can you send a photo?</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="pad" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick mono" data-rv><span class="es">Reseñas · 5 / 5 verificadas</span><span class="en">Reviews · 5 / 5 verified</span></div>
+    <h2 class="disp h2" data-rv><span class="es">Lo que dicen<br>los clientes.</span><span class="en">What clients<br>say.</span></h2>
+    <div class="revs">
+      <figure class="rev" data-rv><div><div class="stars">★★★★★</div><q class="es">Rigo vino esa misma semana, arregló el drywall y lo pintó perfecto. No se notó que hubo un hueco.</q><q class="en">Rigo came that same week, fixed the drywall and painted it perfectly. You can't tell there was a hole.</q></div><div><b>María R.</b><span class="es">Dueña de casa en Westminster</span><span class="en">Homeowner in Westminster</span></div></figure>
+      <figure class="rev" data-rv><div><div class="stars">★★★★★</div><q class="es">Reparó la cerca, destapó el drenaje e instaló un ventilador de techo, todo en una visita. Muy buen precio.</q><q class="en">He fixed the fence, cleared the drain and installed a ceiling fan, all in one visit. Great price.</q></div><div><b>Ernesto V.</b><span class="es">Renta una casa en Garden Grove</span><span class="en">Renter in Garden Grove</span></div></figure>
+      <figure class="rev" data-rv><div><div class="stars">★★★★★</div><q class="es">Me encanta que Rigo mismo contesta. Explicó todo claramente y el trabajo quedó exactamente como prometió.</q><q class="en">I love that Rigo answers himself. He explained everything clearly and the work came out exactly as promised.</q></div><div><b>Sandra L.</b><span class="es">Dueña de casa en Huntington Beach</span><span class="en">Homeowner in Huntington Beach</span></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- AREA -->
+<section class="pad" style="padding-top:0">
+  <div class="wrap area">
+    <div class="radar" data-rv><i></i><i></i><i></i>
+      <em style="left:12%;top:24%">Anaheim</em><em style="left:58%;top:18%">Santa Ana</em><em style="left:6%;top:62%">Huntington Beach</em><em style="left:62%;top:70%">Costa Mesa</em><em style="left:30%;top:80%">Fountain Valley</em><em style="left:66%;top:42%">Garden Grove</em>
+      <b>Westminster, CA</b>
+    </div>
+    <div>
+      <div class="kick mono" data-rv><span class="es">Área de servicio</span><span class="en">Service area</span></div>
+      <h2 class="disp h2" data-rv><span class="es">Westminster<br>y alrededores.</span><span class="en">Westminster<br>and nearby.</span></h2>
+      <div class="cities" id="cities">
+        <span>Westminster</span><span>Santa Ana</span><span>Garden Grove</span><span>Huntington Beach</span><span>Fountain Valley</span><span>Anaheim</span><span>Costa Mesa</span><span>Stanton</span>
+      </div>
+      <p style="color:var(--bone2);margin-top:22px" data-rv><span class="es">Para Long Beach y Los Ángeles, consulte disponibilidad.</span><span class="en">For Long Beach and Los Angeles, ask about availability.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pad" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick mono" data-rv><span class="es">Preguntas</span><span class="en">FAQ</span></div>
+    <h2 class="disp h2" data-rv style="margin-bottom:40px"><span class="es">Preguntas frecuentes.</span><span class="en">Common questions.</span></h2>
+    <div class="faq">
+      <div class="qa" data-rv><button><span><span class="es">¿Qué zona atienden?</span><span class="en">What area do you cover?</span></span><i></i></button><div class="ans"><div><p><span class="es">Westminster, Santa Ana, Garden Grove, Huntington Beach, Fountain Valley, Anaheim, Costa Mesa y Stanton. Para Long Beach y Los Ángeles, consulte disponibilidad.</span><span class="en">Westminster, Santa Ana, Garden Grove, Huntington Beach, Fountain Valley, Anaheim, Costa Mesa and Stanton. For Long Beach and Los Angeles, ask about availability.</span></p></div></div></div>
+      <div class="qa" data-rv><button><span><span class="es">¿Cuál es su horario?</span><span class="en">What are your hours?</span></span><i></i></button><div class="ans"><div><p><span class="es">Lunes a viernes de 7:00 a. m. a 7:00 p. m. Los fines de semana estamos cerrados.</span><span class="en">Monday to Friday, 7:00 AM to 7:00 PM. Closed on weekends.</span></p></div></div></div>
+      <div class="qa" data-rv><button><span><span class="es">¿Cómo pido una cotización?</span><span class="en">How do I get a quote?</span></span><i></i></button><div class="ans"><div><p><span class="es">Llame o escriba a Rigo al (714) 492-2582. Mandar una foto agiliza mucho el proceso.</span><span class="en">Call or text Rigo at (714) 492-2582. Sending a photo speeds things up a lot.</span></p></div></div></div>
+      <div class="qa" data-rv><button><span><span class="es">¿Dan el precio antes de empezar?</span><span class="en">Do you give the price before starting?</span></span><i></i></button><div class="ans"><div><p><span class="es">Siempre. Usted ve y aprueba el precio completo antes de que empecemos, sin cobros inesperados.</span><span class="en">Always. You see and approve the full price before we start, with no unexpected charges.</span></p></div></div></div>
+      <div class="qa" data-rv><button><span><span class="es">¿Hacen proyectos grandes?</span><span class="en">Do you take on big projects?</span></span><i></i></button><div class="ans"><div><p><span class="es">Rigo se especializa en reparaciones residenciales y proyectos medianos. Contáctelo para hablar de lo que necesita.</span><span class="en">Rigo specializes in home repairs and mid-size projects. Reach out to talk about what you need.</span></p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <div class="kick mono" style="justify-content:center"><span class="es">Cotización gratis</span><span class="en">Free quote</span></div>
+    <h2 class="disp" data-rv><span class="es">¿Listo?<br><em>Llame a Rigo.</em></span><span class="en">Ready?<br><em>Call Rigo.</em></span></h2>
+    <a class="btn btn-cu big mag" href="tel:+17144922582" data-rv>(714) 492-2582</a>
+    <div class="final-meta" data-rv>
+      <a href="sms:+17144922582"><span class="es">Envíe fotos por SMS</span><span class="en">Text photos</span></a>
+      <a href="https://wa.me/17144922582">WhatsApp</a>
+      <a href="mailto:info@aguilarhandymanoc.com">info@aguilarhandymanoc.com</a>
+      <span><span class="es">Lun a vie · 7 a. m. a 7 p. m.</span><span class="en">Mon to Fri · 7 AM to 7 PM</span></span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Aguilar Handyman Services. <span class="es">Todos los derechos reservados.</span><span class="en">All rights reserved.</span></span><span>Westminster, California</span></div></footer>
+
+<section class="pitch">
+  <div class="wrap">
+    <h2>¿Le gusta este diseño para su negocio?</h2>
+    <p>Like this design for your business? · <span class="es">Esto es una vista previa de su sitio web.</span><span class="en">This is a preview of your website.</span></p>
+    <div class="row">
+      <a class="btn yes" href="https://wa.me/18884008759?text=%C2%A1Hola!%20Me%20gust%C3%B3%20el%20sitio%20web%20de%20%22Aguilar%20Handyman%20Services%22%20que%20me%20envi%C3%B3.%20S%C3%AD%20lo%20quiero.">Sí, quiero este sitio</a>
+      <a class="btn" href="https://wa.me/18884008759?text=%C2%A1Hola!%20Vi%20el%20sitio%20web%20de%20%22Aguilar%20Handyman%20Services%22.%20Me%20gustar%C3%ADa%20pedir%20algunos%20cambios%3A">Pedir cambios</a>
+      <a class="btn" href="https://wa.me/18884008759?text=%C2%A1Hola!%20Tengo%20una%20pregunta%20sobre%20el%20sitio%20web%20de%20%22Aguilar%20Handyman%20Services%22.">Hablar por WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<a class="fab" id="fab" href="tel:+17144922582" aria-label="Llamar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var H=document.documentElement, $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G=window.gsap&&window.ScrollTrigger&&!reduce;
+  H.classList.add(G?'anim':'noanim');
+
+  /* language */
+  try{var saved=localStorage.getItem('ah-lang');if(saved)H.lang=saved;}catch(e){}
+  $('#lang').addEventListener('click',function(){H.lang=H.lang==='es'?'en':'es';try{localStorage.setItem('ah-lang',H.lang)}catch(e){} if(G)ScrollTrigger.refresh();});
+
+  /* intro */
+  function hideIntro(){$('#intro').classList.add('out');setTimeout(function(){$('#intro').style.display='none'},1100);heroIn();}
+  var introDone=false;function once(){if(!introDone){introDone=true;hideIntro();}}
+  window.addEventListener('load',function(){setTimeout(once,700)});setTimeout(once,2200);
+
+  /* faq */
+  $$('.qa button').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode,o=q.classList.contains('open');$$('.qa.open').forEach(function(x){x.classList.remove('open')});if(!o)q.classList.add('open');setTimeout(function(){G&&ScrollTrigger.refresh()},550);});});
+
+  /* ai wave bars */
+  var wv=$('.wave');for(var i=0;i<34;i++){var b=document.createElement('i');b.style.animationDelay=(Math.random()*1.1).toFixed(2)+'s';b.style.animationDuration=(0.8+Math.random()*.7).toFixed(2)+'s';wv.appendChild(b);}
+
+  /* split words */
+  $$('[data-words]').forEach(function(p){
+    var out=[];p.childNodes.forEach(function(n){
+      if(n.nodeType===3){n.textContent.split(/(\s+)/).forEach(function(w){out.push(/^\s+$/.test(w)||!w?document.createTextNode(w):Object.assign(document.createElement('span'),{className:'w',textContent:w}))});}
+      else{var c=n.cloneNode(true);c.classList.add('w');out.push(c);}
+    });p.innerHTML='';out.forEach(function(n){p.appendChild(n)});
+  });
+
+  /* nav + fab + progress (always) */
+  var lastY=0;function onScroll(){var y=scrollY;$('#nav').classList.toggle('solid',y>40);$('#nav').classList.toggle('hide',y>lastY&&y>innerHeight*.9);lastY=y;$('#fab').classList.toggle('on',y>innerHeight*.8);var h=document.body.scrollHeight-innerHeight;$('#prog').style.transform='scaleX('+(h>0?y/h:0)+')';}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  function heroIn(){ if(!G)return; gsap.from('.hero h1 .ln>span',{yPercent:110,duration:1.2,ease:'expo.out',stagger:.12});gsap.from('.hero-kick,.hero-row',{opacity:0,y:24,duration:1,ease:'power3.out',delay:.35,stagger:.12}); }
+
+  if(!G){ /* work scene simple fallback */ return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* hero: video shrinks into a framed card */
+  gsap.timeline({scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom bottom',scrub:.6}})
+    .to('#heroMedia',{clipPath:'inset(7% 4% 7% 4% round 28px)',scale:.97,ease:'none'},0)
+    .to('#heroMedia video',{scale:1.12,ease:'none'},0)
+    .to('#heroCopy',{yPercent:-30,opacity:0,ease:'power1.in'},0);
+
+  /* manifesto words light up */
+  $$('[data-words]').forEach(function(p){
+    gsap.fromTo($$('.w',p),{opacity:.13},{opacity:1,stagger:.06,ease:'none',scrollTrigger:{trigger:p,start:'top 80%',end:'bottom 40%',scrub:true}});
+  });
+
+  /* work scene: photos zoom and crossfade while scrolling */
+  var frames=$$('.frame'),caps=$$('.cap'),bars=$$('#wBar>div'),n=frames.length;
+  var wt=gsap.timeline({scrollTrigger:{trigger:'#work',start:'top top',end:'bottom bottom',scrub:.8,
+    onUpdate:function(s){var p=s.progress*n,idx=Math.min(n-1,Math.floor(p));
+      caps.forEach(function(c,i){c.classList.toggle('on',i===idx)});
+      bars.forEach(function(b,i){b.classList.toggle('on',i===idx);b.querySelector('i').style.setProperty('--p',Math.max(0,Math.min(1,p-i)))});
+      $('#wNum').textContent=('0'+(idx+1)).slice(-2);}}});
+  frames.forEach(function(f,i){
+    var img=f.querySelector('img');
+    wt.to(img,{scale:1,x:i%2?'-3%':'3%',ease:'none',duration:1},i);
+    if(i<n-1){wt.fromTo(frames[i+1],{opacity:0,clipPath:'inset(0 0 0 100%)'},{opacity:1,clipPath:'inset(0 0 0 0%)',ease:'power2.inOut',duration:.35},i+.65);}
+  });
+
+  /* counters */
+  $$('[data-count]').forEach(function(el){
+    var end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),o={v:0};
+    ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:function(){gsap.to(o,{v:end,duration:2,ease:'power3.out',onUpdate:function(){el.textContent=dec?o.v.toFixed(dec):Math.round(o.v).toLocaleString('en-US')}})}});
+    el.textContent=dec?(0).toFixed(dec):'0';
+  });
+
+  /* horizontal services */
+  var sec=$('#services'),track=$('#track');
+  function sizeH(){sec.style.height=(track.scrollWidth-innerWidth+innerHeight)+'px';}
+  sizeH();ScrollTrigger.addEventListener('refreshInit',sizeH);
+  gsap.to(track,{x:function(){return -(track.scrollWidth-innerWidth)},ease:'none',scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:.6,invalidateOnRefresh:true}});
+  gsap.from('.card',{y:80,opacity:0,rotate:2,stagger:.06,duration:1,ease:'power3.out',scrollTrigger:{trigger:sec,start:'top 70%'}});
+
+  /* owner photo parallax */
+  gsap.to('#ownerImg',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'#ownerImg',start:'top bottom',end:'bottom top',scrub:true}});
+
+  /* generic reveals */
+  ScrollTrigger.batch('[data-rv]',{start:'top 88%',once:true,onEnter:function(b){gsap.to(b,{opacity:1,y:0,duration:1.1,ease:'expo.out',stagger:.09,overwrite:true})}});
+  ScrollTrigger.batch('.g',{start:'top 90%',once:true,onEnter:function(b){gsap.to(b,{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.inOut',stagger:.12})}});
+  gsap.from('#cities span',{opacity:0,y:20,scale:.9,stagger:.06,duration:.7,ease:'back.out(2)',scrollTrigger:{trigger:'#cities',start:'top 88%'}});
+
+  /* process rail draws */
+  gsap.to('#rail',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 65%',end:'bottom 60%',scrub:true}});
+
+  /* final headline scale-in */
+  gsap.from('.final h2',{scale:.8,ease:'none',scrollTrigger:{trigger:'.final',start:'top bottom',end:'center center',scrub:true}});
+
+  /* magnetic buttons (desktop) */
+  if(matchMedia('(hover:hover)').matches){$$('.mag').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4})});b.addEventListener('mouseleave',function(){gsap.to(b,{x:0,y:0,duration:.6,ease:'elastic.out(1,.4)'})});});}
+
+  addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
