@@ -4,4 +4,9 @@
 https://www.xobeautyspa.com/*  https://xobeautyspa.com/:splat  301!
 https://xobeautyspa.com/*      /xo-beauty-spa/:splat           200!
 
+# Animated client presentations (static pages in public/demos/).
+# Only the exact main preview link is rewritten; /secretaria and the rest stay in the app.
+/preview/d60849897b97441fbb37f8bceec7a2f7b9d0a8e6c8664c39ac520a69ef6ec475  /demos/aguilar-handyman.html  200
+/preview/bf081e50407c4db890152fdd964511462a09d8535c3b40d485f049751673493c  /demos/bello-appliance.html  200
+
 /*  /index.html  200
