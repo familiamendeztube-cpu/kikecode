@@ -219,28 +219,27 @@
   color: var(--muted);
 }
 
-/* 3 — services: horizontal panels (desktop), stacked (mobile) */
-@media (min-width: 760px) {
-  .pres-svc-wrap { height: 100dvh; }
-  .pres-svc-track { height: 100dvh; }
-  .pres-svc { height: 100dvh; }
-}
-@media (max-width: 759px) {
-  .pres-svc { min-height: 62vh; }
-}
+/* 3 — services: a flex ROW of full-viewport panels (desktop), stacked (mobile) */
 .pres-svc-wrap { overflow: hidden; }
 .pres-svc-track {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  width: max-content;
   will-change: transform;
 }
 .pres-svc {
   position: relative;
-  min-height: 100dvh;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   flex: 0 0 100vw;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
+}
+@media (max-width: 759px) {
+  .pres-svc { min-height: 62vh; height: auto; flex: 0 0 auto; width: 100%; }
+  .pres-svc-track { width: 100%; flex-direction: column; }
 }
 .pres-svc-photo {
   position: absolute;

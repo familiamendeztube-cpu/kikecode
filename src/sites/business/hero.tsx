@@ -1,6 +1,6 @@
 import { useContext, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { Phone, ArrowRight, Play, Pause, X, Check, MessageCircle } from "lucide-react";
+import { Phone, ArrowRight, Play, Pause, X, Check, MessageCircle, Clapperboard } from "lucide-react";
 import type { Lang } from "@/templates/types";
 import { ChangePhotoButton } from "@/editor/editable";
 import { pick } from "@/lib/i18n";
@@ -136,7 +136,7 @@ function titleSize(text: string): string {
 }
 
 /* HERO — the photo (redrawn by the shader where it can) or the looping film, full screen. */
-export function Hero({ template, brand, p, t, lang }: SiteProps) {
+export function Hero({ template, brand, p, t, lang, draftToken }: SiteProps) {
   const media = template.media;
   const HeroIcon = brand.heroIcon;
   const stage = useRef<HTMLElement | null>(null);
@@ -194,6 +194,7 @@ export function Hero({ template, brand, p, t, lang }: SiteProps) {
               <a href={template.inventory ? "#inventory" : "#contact"} className="btn">{h.cta1} <ArrowRight /></a>
               <a href={brand.phoneHref} className="btn ghost"><Phone /> {brand.phone}</a>
               {template.videoGallery && <a href="#videos" className="btn ghost"><Play /> {pick(lang, "Watch videos", "Ver videos")}</a>}
+              {draftToken && <a href={`/preview/${draftToken}/presentacion`} className="btn ghost"><Clapperboard /> {pick(lang, "View animated presentation", "Ver presentación animada")}</a>}
             </div>
           </div>
           {h.badges.length > 0 && (

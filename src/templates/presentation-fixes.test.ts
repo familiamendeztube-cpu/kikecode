@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { applyConfirmedAreas } from "./presentation-fixes";
 import handyman from "./handyman";
 
-const AGUILAR_ID = "d60849897b97441fbb37f8bceec7a2f7b9d0a8e6c8664c39ac520a69ef6ec475";
+const AGUILAR_ID = "32ec73ed-e6af-47db-823d-70490c8956c1";
 
 describe("applyConfirmedAreas", () => {
   it("replaces the handyman template's Houston suburbs with the confirmed Orange County cities", () => {

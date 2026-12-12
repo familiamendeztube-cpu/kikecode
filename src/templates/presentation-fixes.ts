@@ -8,7 +8,8 @@ import type { BusinessTemplate, TemplateFacts } from "./types";
 
   Names only the owner confirmed — nothing invented. Applied where sites load
   (lib/saved-site.ts), so the preview page and the presentation both show them.
-  registry.test.ts keeps the id list checked.
+  Keyed by the record's own id (kike_sites.id — NOT its preview token). The test
+  pins the list; update it together with this file.
 */
 
 const AGUILAR_AREAS = [
@@ -21,9 +22,9 @@ const BELLO_AREAS = ["Miami", "Hialeah", "Doral", "Kendall"];
 /** Service areas staff confirmed, by site id (kike_sites.id). */
 const AREA_FIXES: Record<string, string[]> = {
   // Aguilar Handyman Services — Orange County cities from its FAQ (verified with the owner).
-  d60849897b97441fbb37f8bceec7a2f7b9d0a8e6c8664c39ac520a69ef6ec475: AGUILAR_AREAS,
+  "32ec73ed-e6af-47db-823d-70490c8956c1": AGUILAR_AREAS,
   // Bello Appliance — Miami plus the suburbs its FAQ names.
-  bf081e50407c4db890152fdd964511462a09d8535c3b40d485f049751673493c: BELLO_AREAS,
+  "85a9661e-e57d-42bd-b229-673b75cf5b94": BELLO_AREAS,
 };
 
 /** A template whose service area is the business's own confirmed list, when one exists. */

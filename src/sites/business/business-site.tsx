@@ -39,7 +39,7 @@ export default function BusinessSite({ template, draftToken }: { template: Busin
   const { brand, assistant } = template;
   // The design's tokens from the brand's colors, each moved just far enough to read (theme.ts).
   const style = useMemo(() => ({ ...siteTheme(brand.palette), ["--pv" as never]: `${banner}px` }), [brand.palette, banner]);
-  const site: SiteProps = { template, brand, p: readablePalette(brand.palette), t: template.content[lang], lang };
+  const site: SiteProps = { template, brand, p: readablePalette(brand.palette), t: template.content[lang], lang, draftToken };
 
   return (
     <div ref={setRoot} className={`bz${template.availability ? " has-bar" : ""}`} style={style}>

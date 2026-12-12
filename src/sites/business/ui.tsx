@@ -15,6 +15,8 @@ export type SiteProps = {
   p: BrandPalette;
   t: LocalizedContent;
   lang: Lang;
+  /** The preview link's token, on a draft's preview page only. */
+  draftToken?: string | null;
 };
 
 /* Photo with an elegant, brand-tinted "Original photo pending" placeholder when

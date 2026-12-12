@@ -22,6 +22,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 type Variant = "handyman" | "appliance";
 
+/*
+  Word split that keeps real spaces: inline-block word spans separated by plain
+  space text nodes (a space INSIDE an inline-block span collapses; between spans
+  it renders). `splitWords` returns spans for animating; `joinWords` renders the
+  same words with the spaces as real text nodes between them.
+*/
+function splitWords(text: string): { w: string; key: number }[] {
+  return text.split(/\s+/).filter(Boolean).map((w, key) => ({ w, key }));
+}
+function joinWords(text: string, render: (w: string, key: number) => React.ReactNode): React.ReactNode[] {
+  const words = splitWords(text);
+  return words.flatMap(({ w, key }, i) => [
+    i > 0 ? " " : null,
+    render(w, key),
+  ]);
+}
+
 type ChapterCopy = {
   hint: string;
   promiseTitle: string;
@@ -155,23 +172,22 @@ function usePresentationMotion(
     if (reduce) return;
 
     let lenis: import("lenis").default | null = null;
-    let frame = 0;
     let cancelled = false;
+    const tick = (time: number) => { lenis?.raf(time * 1000); };
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
     void import("lenis").then(({ default: Lenis }) => {
       if (cancelled) return;
       lenis = new Lenis({ lerp: 0.11, allowNestedScroll: true });
-      const tick = (t: number) => {
-        lenis?.raf(t);
-        frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
       lenis.on("scroll", ScrollTrigger.update);
     });
 
     const ctx = gsap.context((self) => {
       const q = (sel: string) => gsap.utils.toArray<HTMLElement>(sel, el);
 
-      /* 1 — opening: letters rise in, then the photo unmasks with a slow push-in */
+      /* 1 — opening: the name writes on FIRST; then the photo unmasks from
+         behind it (starts as a thin strip centered, opens to full-bleed). The
+         letters must be legible before the photo arrives, never overlapped. */
       self.add(() => {
         const letters = q("[data-open-title] .ltr");
         const mask = el.querySelector<HTMLElement>("[data-openmask]");
@@ -182,9 +198,13 @@ function usePresentationMotion(
             { opacity: 1, y: 0, duration: 0.7, stagger: 0.045, ease: "power3.out", delay: 0.15 });
         }
         if (mask && img) {
-          gsap.fromTo(mask, { clipPath: "inset(46% 30% 46% 30% round 18px)", opacity: 0.2 },
-            { clipPath: "inset(0% 0% 0% 0% round 0px)", opacity: 1, duration: 1.6, ease: "power2.inOut", delay: 0.35 });
-          gsap.fromTo(img, { scale: 1 }, { scale: 1.15, ease: "none",
+          gsap.set(mask, { zIndex: 0 });
+          gsap.set(el.querySelector("[data-open-title]"), { zIndex: 2 });
+          gsap.fromTo(mask,
+            { clipPath: "inset(44% 42% 44% 42% round 12px)", opacity: 0 },
+            { clipPath: "inset(0% 0% 0% 0% round 0px)", opacity: 1, duration: 1.4, ease: "power2.inOut", delay: 1.1 });
+          gsap.fromTo(img, { scale: 1.28 }, { scale: 1, duration: 1.4, ease: "power2.inOut", delay: 1.1 });
+          gsap.to(img, { scale: 1.15, ease: "none",
             scrollTrigger: { trigger: el.querySelector("[data-ch='open']"), start: "top top", end: "bottom top", scrub: 0.6 } });
         }
       });
@@ -205,30 +225,48 @@ function usePresentationMotion(
             scrollTrigger: { trigger: h, start: "top 80%", end: "top 30%", scrub: 0.6 } });
       });
 
-      /* 3 — services: pinned horizontal scroll on wide screens, stacked on phones */
+      /* 3 — services: a flex ROW of 100vw panels, slid left under a pin. The
+         tween uses function values + invalidateOnRefresh so a resize re-reads
+         the true panel count and viewport width. */
       const track = el.querySelector<HTMLElement>("[data-svctrack]");
       const panels = q(".pres-svc");
       const horizontal = window.matchMedia("(min-width: 760px)").matches;
+      let servicesTween: gsap.core.Tween | null = null;
       if (track && panels.length > 1 && horizontal) {
-        gsap.to(track, {
-          xPercent: -100 * (panels.length - 1),
+        servicesTween = gsap.to(track, {
+          x: () => -(panels.length - 1) * window.innerWidth,
           ease: "none",
           scrollTrigger: {
             trigger: track.parentElement,
             start: "top top",
-            end: () => `+=${window.innerWidth * (panels.length - 1)}`,
+            end: () => `+=${(panels.length - 1) * window.innerWidth}`,
             pin: true,
             scrub: 0.6,
             invalidateOnRefresh: true,
+            anticipatePin: 1,
           },
         });
       }
-      /* each panel's photo develops from sketch (grayscale) into color */
+      /* each panel's photo develops from sketch (grayscale) into color, driven
+         by that panel's position INSIDE the horizontal track (containerAnimation:
+         a vertical trigger never fires for panels off to the side) */
       panels.forEach((panel) => {
         const color = panel.querySelector<HTMLElement>("[data-svccolor]");
         if (!color) return;
-        gsap.fromTo(color, { opacity: 0 }, { opacity: 1, ease: "none",
-          scrollTrigger: { trigger: panel, start: "top 70%", end: "top 15%", scrub: 0.6 } });
+        if (servicesTween) {
+          gsap.fromTo(color, { opacity: 0 }, { opacity: 1, ease: "none",
+            scrollTrigger: {
+              trigger: panel,
+              containerAnimation: servicesTween,
+              start: "left 78%",
+              end: "left 30%",
+              scrub: 0.6,
+            } });
+        } else {
+          // Vertical stack (mobile): the panel scrolls through normally.
+          gsap.fromTo(color, { opacity: 0 }, { opacity: 1, ease: "none",
+            scrollTrigger: { trigger: panel, start: "top 70%", end: "top 15%", scrub: 0.6 } });
+        }
       });
       void variant; // the frost particles are pure CSS; the variant only gates them in JSX
 
@@ -322,12 +360,17 @@ function usePresentationMotion(
     const refresh = () => ScrollTrigger.refresh();
     if (document.readyState !== "complete") window.addEventListener("load", refresh, { once: true });
     const t = window.setTimeout(refresh, 1200);
+    // Photos arriving late change panel/stack heights: refresh as each loads.
+    el.querySelectorAll("img").forEach((img) => {
+      if (!img.complete) img.addEventListener("load", refresh, { once: true });
+    });
+    if (document.fonts?.ready) void document.fonts.ready.then(refresh);
 
     return () => {
       cancelled = true;
       window.clearTimeout(t);
       window.removeEventListener("load", refresh);
-      cancelAnimationFrame(frame);
+      gsap.ticker.remove(tick);
       lenis?.destroy();
       ctx.revert();
     };
@@ -463,9 +506,9 @@ function PresentationBody({
         {/* 2 — THE PROMISE: giant type that splits apart on scroll */}
         <section className="pres-promise" data-ch="promise">
           <div>
-            <p className="kicker" data-fade>{pick(lang, "Nuestra promesa", "Our promise")}</p>
-            <h2 data-split>{(v?.promiseTitle ?? c.promiseTitle).split(" ").map((w, i) => (
-              <span key={`${w}-${i}`} className="w">{w}{" "}</span>
+            <p className="kicker" data-fade>{pick(lang, "Our promise", "Nuestra promesa")}</p>
+            <h2 data-split>{joinWords(v?.promiseTitle ?? c.promiseTitle, (w, key) => (
+              <span key={key} className="w">{w}</span>
             ))}</h2>
             <p data-fade>{v?.promiseSub ?? c.promiseSub}</p>
           </div>
@@ -538,7 +581,7 @@ function PresentationBody({
             <h2 data-fade>
               {template.facts
                 ? pick(lang, template.facts.guaranteeEn.title, template.facts.guaranteeEs.title)
-                : pick(lang, "Trabajo garantizado", "Work guaranteed")}
+                : pick(lang, "Work guaranteed", "Trabajo garantizado")}
               <span className="sweep" aria-hidden="true"><i data-sweep /></span>
             </h2>
             <p data-fade>
@@ -556,7 +599,7 @@ function PresentationBody({
             {chapters.reviews.map((r, i) => (
               <figure key={`${r.name}-${i}`} data-revquote style={{ margin: 0 }}>
                 <blockquote>
-                  {r.quote.split(" ").map((w, k) => <span key={`${w}-${k}`} className="w">{w}{" "}</span>)}
+                  {joinWords(r.quote, (w, key) => <span key={key} className="w">{w}</span>)}
                 </blockquote>
                 <figcaption>{r.name} <span>· {r.role}</span></figcaption>
               </figure>
